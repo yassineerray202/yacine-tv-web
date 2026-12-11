@@ -16,6 +16,8 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import PlainTextResponse, StreamingResponse
 
+from providers import ostora_live_entries, syria_live_entries
+
 BASE_KEY = os.getenv("YACINE_RESPONSE_KEY", "c!xZj+N9&G@Ev@vw")
 DEFAULT_BASES = [
     # These are the two static endpoints used by the uploaded YacineTVProvider source.
@@ -233,41 +235,131 @@ def channel_streams(channel_id: str, request: Request) -> dict[str, Any]:
     payload = api_request(f"channel/{channel_id}")
     return {"data": normalise_streams(payload, request)}
 
-@app.get("/playlist.m3u")
-def playlist(request: Request) -> PlainTextResponse:
-    categories_payload = api_request("categories")
-    categories_data = [normalise_category(item) for item in data_list(categories_payload)]
-    lines = ["#EXTM3U"]
-    total = 0
+def collect_yacine_entries(request: Request) -> list[dict[str, Any]]:
+    categories_data = [normalise_category(item) for item in data_list(api_request("categories"))]
+    entries: list[dict[str, Any]] = []
     for category in categories_data:
         if not category["id"]:
             continue
-        channels_payload = api_request(f"categories/{category['id']}/channels")
-        for raw_channel in data_list(channels_payload):
-            channel_data = normalise_channel(raw_channel, category["id"])
-            if not channel_data["id"]:
+        channels = data_list(api_request(f"categories/{category['id']}/channels"))
+        for raw_channel in channels:
+            channel = normalise_channel(raw_channel, category["id"])
+            if not channel["id"]:
                 continue
-            streams_payload = api_request(f"channel/{channel_data['id']}")
-            for stream_index, stream in enumerate(data_list(streams_payload), start=1):
+            streams = data_list(api_request(f"channel/{channel['id']}"))
+            for index, stream in enumerate(streams, start=1):
                 source_url = clean_text(stream.get("url")).replace("www.elahmad.coo", "www.elahmad.com")
                 if not source_url.startswith(("http://", "https://")):
                     continue
-                headers = clean_headers(stream.get("headers"))
-                token = register_playback(source_url, headers)
-                name = clean_text(channel_data["name"], "Channel")
-                server = clean_text(stream.get("name"), f"Server {stream_index}")
-                display_name = name if len(data_list(streams_payload)) == 1 else f"{name} - {server}"
-                logo = clean_text(channel_data.get("logo"))
-                lines.append(
-                    f'#EXTINF:-1 tvg-id="{clean_text(channel_data["id"])}" '
-                    f'tvg-name="{name}" tvg-logo="{logo}" '
-                    f'group-title="{clean_text(category["name"])}",{display_name}'
-                )
-                lines.append(public_url(request, f"play/{token}"))
-                total += 1
-    if total == 0:
-        raise HTTPException(status_code=502, detail="The API returned no stream entries.")
+                token = register_playback(source_url, clean_headers(stream.get("headers")))
+                entries.append({
+                    "provider": "Yacine TV",
+                    "id": channel["id"],
+                    "name": clean_text(channel["name"], "Channel") if len(streams) == 1 else
+                            clean_text(channel["name"], "Channel") + " - " + clean_text(stream.get("name"), f"Server {index}"),
+                    "group": category["name"],
+                    "logo": clean_text(channel.get("logo")),
+                    "url": public_url(request, f"play/{token}"),
+                    "headers": {},
+                })
+    return entries
+
+
+@app.get("/providers")
+def provider_status() -> dict[str, Any]:
+    """Configuration and capability status; never exposes account secrets."""
+    ostora_configured = all(os.getenv(key, "").strip() for key in (
+        "OSTORA_XTREAM_BASE_URL", "OSTORA_XTREAM_USERNAME", "OSTORA_XTREAM_PASSWORD"
+    ))
+    return {
+        "providers": [
+            {"id": "yacine", "name": "Yacine TV", "mode": "plugin-api",
+             "status": "configured", "catalogue": "/categories", "playlist": "/playlist.m3u?provider=yacine"},
+            {"id": "ostora", "name": "Ostora", "mode": "xtream-compatible",
+             "status": "configured" if ostora_configured else "needs_configuration",
+             "playlist": "/playlist.m3u?provider=ostora",
+             "required_environment": ["OSTORA_XTREAM_BASE_URL", "OSTORA_XTREAM_USERNAME", "OSTORA_XTREAM_PASSWORD"]},
+            {"id": "syria-live", "name": "Syria Live", "mode": "public-page-direct-media",
+             "status": "configured" if os.getenv("SYRIA_LIVE_BASE_URL", "https://getkoora.quest").strip() else "needs_configuration",
+             "playlist": "/playlist.m3u?provider=syria-live",
+             "capability": "Only publicly exposed direct HLS/DASH URLs; signed/obfuscated player tokens are not generated."},
+        ],
+        "playlist": "/playlist.m3u",
+        "note": "Provider configuration does not guarantee upstream availability. Check the playlist response for live results.",
+    }
+
+
+@app.get("/playlist.m3u")
+def playlist(request: Request, provider: str = "all") -> PlainTextResponse:
+    """Build a fresh combined M3U from whichever configured providers respond."""
+    selected = provider.strip().lower()
+    valid = {"all", "yacine", "ostora", "syria-live"}
+    if selected not in valid:
+        raise HTTPException(status_code=400, detail="provider must be all, yacine, ostora, or syria-live")
+
+    entries: list[dict[str, Any]] = []
+    failures: list[str] = []
+    if selected in ("all", "yacine"):
+        try:
+            entries.extend(collect_yacine_entries(request))
+        except Exception as exc:
+            failures.append("Yacine TV: " + str(getattr(exc, "detail", exc))[:220])
+    if selected in ("all", "ostora"):
+        try:
+            ostora_entries, _ = ostora_live_entries()
+            entries.extend(ostora_entries)
+        except Exception as exc:
+            failures.append("Ostora: " + str(exc)[:220])
+    if selected in ("all", "syria-live"):
+        try:
+            syria_entries, _ = syria_live_entries()
+            entries.extend(syria_entries)
+        except Exception as exc:
+            failures.append("Syria Live: " + str(exc)[:220])
+
+    # De-duplicate by stream URL while preserving provider order.
+    unique: dict[str, dict[str, Any]] = {}
+    for item in entries:
+        url = _safe_playlist_url(item.get("url"))
+        if url:
+            item["url"] = url
+            unique.setdefault(url, item)
+
+    if not unique:
+        detail = "No direct stream URLs were returned by the selected providers. "
+        detail += "Check /providers and configure the required provider access. "
+        if failures:
+            detail += "Diagnostics: " + " | ".join(failures)
+        raise HTTPException(status_code=503, detail=detail)
+
+    lines = ["#EXTM3U"]
+    for item in unique.values():
+        name = clean_text(item.get("name"), "Live channel").replace('"', "'")
+        group = clean_text(item.get("group"), clean_text(item.get("provider"), "Live TV")).replace('"', "'")
+        logo = clean_text(item.get("logo")).replace('"', "'")
+        channel_id = clean_text(item.get("id"), name).replace('"', "'")
+        lines.append(
+            f'#EXTINF:-1 tvg-id="{channel_id}" tvg-name="{name}" '
+            f'tvg-logo="{logo}" group-title="{group}",{name}'
+        )
+        headers = item.get("headers") if isinstance(item.get("headers"), dict) else {}
+        for key, value in headers.items():
+            header_value = clean_text(value)
+            if str(key).lower() == "user-agent":
+                lines.append("#EXTVLCOPT:http-user-agent=" + header_value)
+            elif str(key).lower() == "referer":
+                lines.append("#EXTVLCOPT:http-referrer=" + header_value)
+            else:
+                lines.append("#EXTVLCOPT:http-header=" + clean_text(key) + "=" + header_value)
+        lines.append(item["url"])
+
     return PlainTextResponse("\n".join(lines) + "\n", media_type="audio/x-mpegurl")
+
+
+def _safe_playlist_url(value: Any) -> str:
+    url = clean_text(value)
+    return url if url.startswith(("http://", "https://")) else ""
+
 
 @app.api_route("/play/{token}", methods=["GET", "HEAD"])
 @app.api_route("/play/{token}/{subpath:path}", methods=["GET", "HEAD"])
