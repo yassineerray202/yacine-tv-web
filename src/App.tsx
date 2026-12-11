@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { ChangeEvent } from "react";
 import { Activity, Download, Upload, ChevronRight, CircleHelp, Compass, FolderOpen, Heart, History, Home, LoaderCircle, MonitorPlay, Search, Settings, ShieldCheck, Tv2, Wifi, X } from "lucide-react";
 import Player from "./components/Player";
 import { provider, providerBaseUrl } from "./lib/provider";
@@ -108,7 +109,7 @@ export default function App() {
   const sectionTitle = active === "home" ? "Your channels" : nav.find(n => n.id === active)?.label || "Settings";
   const currentCategory = (id: string) => categories.find(c => c.id === id)?.name || "Uncategorized";
 
-  const importCatalogFile = async (event: React.ChangeEvent<HTMLInputElement>) => {
+  const importCatalogFile = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (!file) return;
     try {
