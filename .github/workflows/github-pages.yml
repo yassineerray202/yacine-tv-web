@@ -64,7 +64,7 @@ jobs:
 
       - name: Build website
         run: |
-          npm ci
+          npm install
           npm run build
 
       - name: Configure GitHub Pages
