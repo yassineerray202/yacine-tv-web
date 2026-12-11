@@ -1,107 +1,77 @@
-# Yacine TV Web — multi-provider M3U bridge
+# Yacine TV Web — GitHub Pages M3U publisher
 
-This repository provides a web player and a server-side playlist generator for three provider integrations: Yacine TV, Ostora, and Syria Live.
+This repository publishes the static website and a refreshable M3U playlist directly through **GitHub Pages**. No Render service or separate Python hosting service is used for the published playlist.
 
-## Stable playlist endpoint
+## Playlist URL
 
-After deploying the API service, use:
-
-```
-https://YOUR-API-HOST/playlist.m3u
-```
-
-That is the combined playlist endpoint. Optional provider-specific playlists:
-
-- `/playlist.m3u?provider=yacine`
-- `/playlist.m3u?provider=ostora`
-- `/playlist.m3u?provider=syria-live`
-
-Provider diagnostics:
+After the first successful **Build and publish GitHub Pages playlist** workflow run, the playlist is available at:
 
 ```
-https://YOUR-API-HOST/providers
+https://yassineerray202.github.io/yacine-tv-web/playlist.m3u
 ```
 
-The endpoint discovers channels and resolves current stream URLs at request time. It does not commit temporary stream URLs to GitHub. If a provider is unavailable or returns no direct media URLs, that provider contributes no entries; the bridge does not invent placeholder channels.
+The workflow refreshes the playlist every 30 minutes and can also be started manually from the GitHub **Actions** tab.
 
-## Provider adapters
+## How it works
 
-### Yacine TV
+1. GitHub Actions runs `scripts/generate_playlist.py`.
+2. The generator requests the currently available Yacine TV catalogue and stream URLs, and checks the optional Ostora and Syria Live adapters.
+3. It writes `public/playlist.m3u`.
+4. Vite builds the site with that playlist included in `dist/playlist.m3u`.
+5. GitHub Pages publishes the site and playlist together.
 
-The adapter follows the provider flow found in the supplied CloudStream source: fetch categories, fetch each category's channels, and request each channel's stream list when building the playlist. The existing bridge handles the provider's timestamp-header response format and proxies stream requests with the stream-supplied headers.
+The playlist URL remains stable. The channel list is a snapshot refreshed by the scheduled workflow, not a live API request on every IPTV-player refresh. Provider streams can still expire or go offline between refreshes.
 
-The upstream API hosts can change or become unavailable. This integration does not call Firebase Remote Config as the official app, impersonate the official Android app, or bypass DRM. If the provider changes its API or requires an unavailable authorization flow, the Yacine adapter reports an upstream error rather than fabricating results.
+## Optional GitHub Actions settings
 
-### Ostora
+For Ostora, add these under **Repository → Settings → Secrets and variables → Actions → New repository secret**:
 
-The Ostora adapter supports a standard Xtream-compatible account configured by the repository owner at deployment time. It calls `player_api.php` for live categories and live streams, then builds the corresponding live stream URLs.
+- `OSTORA_XTREAM_BASE_URL`
+- `OSTORA_XTREAM_USERNAME`
+- `OSTORA_XTREAM_PASSWORD`
 
-Set these environment variables on the API service:
+Optional variables:
 
-- `OSTORA_XTREAM_BASE_URL` — current authorized server base URL, without `/player_api.php`.
-- `OSTORA_XTREAM_USERNAME` — current account username.
-- `OSTORA_XTREAM_PASSWORD` — current account password.
-- `OSTORA_STREAM_EXTENSION` — optional; defaults to `ts`.
+- `OSTORA_STREAM_EXTENSION` — defaults to `ts`.
+- `SYRIA_LIVE_BASE_URL` — defaults to the public site configured in the adapter.
+- `YACINE_API_FALLBACKS` — comma-separated Yacine API base URLs, if the provider changes them.
 
-No old server address, username, or password from previous conversations or uploaded catalogues is embedded in this repository. Configure only a current account you are authorized to use. Credentials are never returned by `/providers`, although standard Xtream M3U stream URLs necessarily contain account credentials.
+Optional secrets:
 
-### Syria Live
+- `YACINE_API_BASE_URL`
+- `YACINE_RESPONSE_KEY` — only if the provider's response key has legitimately changed and you have the correct authorized value.
 
-The adapter reads the public match pages identified by the supplied CloudStream provider source (default base: `https://getkoora.quest`) and includes only direct HLS (`.m3u8`) or DASH (`.mpd`) URLs openly present in a public match page or its iframe.
+Never put account credentials in source files or commit them to Git.
 
-It intentionally does not reproduce the plugin's private signed-token generation, decode obfuscated player configuration, forge signatures, or bypass stream access controls. If the website only exposes signed/obfuscated player configuration rather than a public direct media URL, the adapter reports no direct streams for that page.
+## Provider limitations
 
-Optional environment variable:
+- **Yacine TV:** The workflow follows the public category → channels → stream-list API flow already implemented in this project. If the upstream API host is unreachable or changes its access requirements, Yacine channels will not appear until the provider endpoint is reachable again.
+- **Ostora:** Requires a current Xtream-compatible account you are authorized to use, configured with the repository secrets above.
+- **Syria Live:** Only openly published direct HLS/DASH URLs are included. The generator does not forge signed tokens, decode protected player configurations, or bypass access controls.
 
-- `SYRIA_LIVE_BASE_URL` — public site base URL, if the provider changes its website domain.
+## Important GitHub Pages limitation
 
-## API routes
+GitHub Pages is static hosting. It cannot run the FastAPI backend or a server-side playback proxy. This GitHub Pages playlist therefore contains direct provider stream URLs and any supported M3U header directives. Streams that require a custom server-side proxy or protected playback flow cannot be made playable by GitHub Pages alone.
 
-- `GET /health` — service health.
-- `GET /health/upstream` — checks the Yacine upstream API.
-- `GET /providers` — provider configuration and playlist routes; never returns account secrets.
-- `GET /categories` — Yacine categories for the web player.
-- `GET /categories/{id}/channels` — Yacine category channels.
-- `GET /channel/{id}` — current Yacine stream sources for a channel.
-- `GET /playlist.m3u` — combined dynamic M3U.
-- `GET /playlist.m3u?provider=...` — provider-specific M3U.
-- `GET /play/{token}` — short-lived playback proxy for Yacine streams.
+## Manual refresh
 
-## Deploy
+1. Open the repository on GitHub.
+2. Select **Actions**.
+3. Open **Build and publish GitHub Pages playlist**.
+4. Press **Run workflow** and wait for the deployment job to succeed.
 
-1. Connect this repository to Render.
-2. Create a Blueprint deployment from `render.yaml`.
-3. Wait for both the API and static website services to deploy.
-4. Open the API service's `/health` endpoint.
-5. Open `/providers` to check provider configuration.
-6. Add current Ostora account settings to the API service environment if you want Ostora included.
-7. Add the API service's public host plus `/playlist.m3u` to your IPTV player.
-
-The repository's GitHub Pages workflow can publish the static frontend, but GitHub Pages cannot run the Python API. The dynamic M3U endpoint requires the Render API service (or another Python host).
+The scheduled workflow also refreshes the playlist every 30 minutes.
 
 ## Local development
 
-Backend:
-
 ```bash
-cd backend
-pip install -r requirements.txt
-uvicorn main:app --reload --port 8000
+npm ci
+npm run build
 ```
 
-Frontend:
+To test the playlist generator locally:
 
 ```bash
-npm install
-VITE_PROVIDER_API_BASE_URL=http://localhost:8000 npm run dev
+pip install -r backend/requirements.txt
+python scripts/generate_playlist.py
 ```
-
-Tests:
-
-```bash
-python -m unittest discover -s backend -p "test_*.py"
-```
-
-## Reliability notes
-
-The playlist URL remains stable, but the underlying provider streams can expire, go offline, change domains, or require access that is not available to this bridge. Fetching the playlist again obtains fresh entries from providers that are currently reachable. A successful API deployment does not by itself prove that any particular channel is playable; test the generated M3U in the target IPTV player.
