@@ -21,7 +21,7 @@ from providers import ostora_live_entries, syria_live_entries
 BASE_KEY = os.getenv("YACINE_RESPONSE_KEY") or "c!xZj+N9&G@Ev@vw"
 DEFAULT_BASES = [
     # Observed in the supplied CloudStream PCAP; channel endpoints returned fresh HLS URLs.
-    "https://def90.ycnapi.com/api",
+    "http://def90.ycnapi.com/api",
     "https://def11.ycnapi.com/api",
     "https://deft.yacinelive.com/api",
 ]
