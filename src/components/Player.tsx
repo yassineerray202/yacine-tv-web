@@ -7,24 +7,29 @@ type Props = { source?: StreamSource; channelName?: string; loading: boolean; er
 export default function Player({ source, channelName, loading, error, onRetry }: Props) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(false);
+  const [playbackError, setPlaybackError] = useState("");
   useEffect(() => {
     const video = videoRef.current;
+    setPlaybackError("");
     if (!video || !source?.url) return;
     let hls: Hls | undefined;
     if (video.canPlayType("application/vnd.apple.mpegurl")) video.src = source.url;
     else if (Hls.isSupported()) {
       hls = new Hls({ enableWorker: true, backBufferLength: 30 });
       hls.loadSource(source.url); hls.attachMedia(video);
-      hls.on(Hls.Events.ERROR, (_event, data) => { if (data.fatal) onRetry(); });
-    }
+      hls.on(Hls.Events.ERROR, (_event, data) => {
+        if (data.fatal) setPlaybackError("The stream could not be played. It may have expired or the source may be unavailable.");
+      });
+    } else setPlaybackError("HLS playback is not supported by this browser.");
     return () => { hls?.destroy(); video.pause(); video.removeAttribute("src"); video.load(); };
   }, [source?.url]);
   const fullscreen = () => { const el = videoRef.current; if (el?.requestFullscreen) void el.requestFullscreen(); };
+  const message = error || playbackError;
   return <section className="player-shell">
     <div className="player-video">
       <video ref={videoRef} controls playsInline muted={muted} />
-      {(!source || loading || error) && <div className="player-overlay">
-        {loading ? <><span className="spinner" /><p>Connecting to stream…</p></> : error ? <><AlertCircle size={30}/><p>{error}</p><button className="btn btn-primary" onClick={onRetry}><RotateCcw size={15}/> Try again</button></> : <><Play size={34}/><p>Select a channel to start watching</p></>}
+      {(!source || loading || message) && <div className="player-overlay">
+        {loading ? <><span className="spinner" /><p>Connecting to stream…</p></> : message ? <><AlertCircle size={30}/><p>{message}</p><button className="btn btn-primary" onClick={onRetry}><RotateCcw size={15}/> Try again</button></> : <><Play size={34}/><p>Select a channel to start watching</p></>}
       </div>}
       <div className="player-top"><span className="live-dot"/> LIVE <span className="player-channel">{channelName || "No channel selected"}</span><button aria-label="Fullscreen" onClick={fullscreen}><Maximize2 size={17}/></button></div>
       <button className="mute-btn" onClick={() => setMuted(v => !v)} aria-label="Toggle mute"><Volume2 size={17}/>{muted ? "Muted" : "Audio"}</button>
