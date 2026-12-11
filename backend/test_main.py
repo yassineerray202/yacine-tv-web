@@ -2,7 +2,8 @@ import base64
 import json
 import unittest
 
-from main import API_BASES, data_list, decode_response, normalise_category, normalise_channel
+from starlette.requests import Request
+from main import API_BASES, data_list, decode_response, normalise_category, normalise_channel, rewrite_dash_manifest, playback_targets
 
 class ApiDecodeTests(unittest.TestCase):
     def test_decodes_timestamp_keyed_response(self):
@@ -22,8 +23,21 @@ class ApiDecodeTests(unittest.TestCase):
             {"id": "9", "name": "Channel 9", "categoryId": "4", "logo": "logo.png"},
         )
 
-    def test_apk_discovered_api_host_is_in_candidates(self):
-        self.assertIn("https://def33.ycnapi.com/api", API_BASES)
+    def test_source_code_api_hosts_are_in_candidates(self):
+        self.assertIn("https://def11.ycnapi.com/api", API_BASES)
+        self.assertIn("https://deft.yacinelive.com/api", API_BASES)
+
+    def test_dash_manifest_base_url_is_routed_through_proxy(self):
+        request = Request({
+            "type": "http", "method": "GET", "scheme": "https",
+            "server": ("site.example", 443), "client": ("127.0.0.1", 1234),
+            "headers": [(b"host", b"site.example")], "query_string": b"",
+        })
+        manifest = '<MPD xmlns="urn:mpeg:dash:schema:mpd:2011"><Period><AdaptationSet><Representation><SegmentTemplate media="seg-$Number$.m4s" initialization="init.mp4"/></Representation></AdaptationSet></Period></MPD>'
+        rewritten = rewrite_dash_manifest(manifest, "https://cdn.example/live/index.mpd", {"Referer": "https://site.example/"}, request)
+        self.assertIn("https://site.example/play/", rewritten)
+        self.assertIn('media="seg-$Number$.m4s"', rewritten)
+        self.assertTrue(playback_targets)
 
 if __name__ == "__main__":
     unittest.main()
