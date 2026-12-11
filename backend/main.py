@@ -18,14 +18,9 @@ from fastapi.responses import PlainTextResponse, StreamingResponse
 
 BASE_KEY = os.getenv("YACINE_RESPONSE_KEY", "c!xZj+N9&G@Ev@vw")
 DEFAULT_BASES = [
-    # Additional API host discovered in the uploaded Yacine TV Black v3.4 APK.
-    "https://def33.ycnapi.com/api",
+    # These are the two static endpoints used by the uploaded YacineTVProvider source.
     "https://def11.ycnapi.com/api",
     "https://deft.yacinelive.com/api",
-    "https://def.yacinelive.com/api",
-    "https://v3.yacinelive.com/api",
-    "https://v31.yacinelive.com/api",
-    "http://ver3.yacinelive.com/api",
 ]
 configured_base = os.getenv("YACINE_API_BASE_URL", "").strip().rstrip("/")
 fallbacks = [x.strip().rstrip("/") for x in os.getenv("YACINE_API_FALLBACKS", ",".join(DEFAULT_BASES)).split(",") if x.strip()]
