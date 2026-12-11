@@ -274,13 +274,13 @@ def provider_status() -> dict[str, Any]:
     return {
         "providers": [
             {"id": "yacine", "name": "Yacine TV", "mode": "plugin-api",
-             "status": "configured", "catalogue": "/categories", "playlist": "/playlist.m3u?provider=yacine"},
+             "status": "configured_unverified", "catalogue": "/categories", "playlist": "/playlist.m3u?provider=yacine"},
             {"id": "ostora", "name": "Ostora", "mode": "xtream-compatible",
-             "status": "configured" if ostora_configured else "needs_configuration",
+             "status": "credentials_configured_unverified" if ostora_configured else "needs_configuration",
              "playlist": "/playlist.m3u?provider=ostora",
              "required_environment": ["OSTORA_XTREAM_BASE_URL", "OSTORA_XTREAM_USERNAME", "OSTORA_XTREAM_PASSWORD"]},
             {"id": "syria-live", "name": "Syria Live", "mode": "public-page-direct-media",
-             "status": "configured" if os.getenv("SYRIA_LIVE_BASE_URL", "https://getkoora.quest").strip() else "needs_configuration",
+             "status": "site_configured_unverified" if os.getenv("SYRIA_LIVE_BASE_URL", "https://getkoora.quest").strip() else "needs_configuration",
              "playlist": "/playlist.m3u?provider=syria-live",
              "capability": "Only publicly exposed direct HLS/DASH URLs; signed/obfuscated player tokens are not generated."},
         ],
