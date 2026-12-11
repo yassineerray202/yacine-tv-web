@@ -19,6 +19,9 @@ BASE_KEY = os.getenv("YACINE_RESPONSE_KEY", "c!xZj+N9&G@Ev@vw")
 DEFAULT_BASES = [
     "https://def11.ycnapi.com/api",
     "https://deft.yacinelive.com/api",
+    "https://def.yacinelive.com/api",
+    "https://v3.yacinelive.com/api",
+    "https://v31.yacinelive.com/api",
     "http://ver3.yacinelive.com/api",
 ]
 configured_base = os.getenv("YACINE_API_BASE_URL", "").strip().rstrip("/")
@@ -63,7 +66,7 @@ def api_request(path: str) -> dict[str, Any]:
             active_base = base
             return payload
         except Exception as exc:
-            errors.append(f"{base}: {type(exc).__name__}")
+            errors.append(f"{base}: {type(exc).__name__}: {str(exc)[:180]}")
     raise HTTPException(
         status_code=502,
         detail="Yacine upstream API is unavailable or returned an unreadable response. "
