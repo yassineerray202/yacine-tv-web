@@ -244,7 +244,11 @@ def collect_yacine_entries(request: Request) -> list[dict[str, Any]]:
     for category in categories_data:
         if not category["id"]:
             continue
-        channels = data_list(api_request(f"categories/{category['id']}/channels"))
+        try:
+            channels = data_list(api_request(f"categories/{category['id']}/channels"))
+        except Exception as exc:
+            print(f"Skipping Yacine category {category['id']}: {type(exc).__name__}")
+            continue
         for raw_channel in channels:
             channel = normalise_channel(raw_channel, category["id"])
             if not channel["id"]:
