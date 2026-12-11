@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import Hls from "hls.js";
-import dashjs from "dashjs";
+import * as dashjs from "dashjs";
 import { AlertCircle, Maximize2, Play, RotateCcw, Volume2 } from "lucide-react";
 import type { StreamSource } from "../types";
 
