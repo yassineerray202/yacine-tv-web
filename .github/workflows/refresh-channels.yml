@@ -1,0 +1,32 @@
+name: Check and refresh channel links
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 */2 * * *"
+permissions:
+  contents: write
+concurrency:
+  group: channel-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Import fresh feed (if configured), check streams and regenerate M3U
+        env:
+          CHANNEL_REFRESH_FEED_URL: ${{ secrets.CHANNEL_REFRESH_FEED_URL }}
+          CHANNEL_CHECK_TIMEOUT: "12"
+        run: python scripts/update_catalog.py
+      - name: Commit generated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/channels.json public/yacine.m3u data/channel_status.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: refresh channel catalogue and M3U"
+            git push
+          fi
