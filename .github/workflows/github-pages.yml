@@ -14,10 +14,10 @@ on:
       - "vite.config.ts"
       - ".github/workflows/github-pages.yml"
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "*/30 * * * *"
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -56,6 +56,18 @@ jobs:
           OSTORA_STREAM_EXTENSION: ${{ vars.OSTORA_STREAM_EXTENSION }}
           SYRIA_LIVE_BASE_URL: ${{ vars.SYRIA_LIVE_BASE_URL }}
         run: python scripts/generate_playlist.py
+
+      - name: Commit refreshed M3U to the repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/playlist.m3u
+          if git diff --cached --quiet; then
+            echo "Playlist is unchanged; no commit needed."
+          else
+            git commit -m "Refresh generated M3U playlist [skip ci]"
+            git push
+          fi
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
