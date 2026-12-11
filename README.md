@@ -1,73 +1,65 @@
-# Yacine TV Web — refreshable M3U publisher
+# Yacine TV Web — refreshable M3U
 
-This repository publishes the web player and a refreshable M3U playlist through GitHub Pages. The FastAPI backend also supports stable playback URLs that fetch fresh provider links whenever a channel is opened or retried.
+This repository generates a fresh M3U from the Yacine TV plugin API and publishes the result as a normal GitHub file. No JSON export file is needed.
 
-## GitHub Pages playlist
+## M3U URL
 
-After the **Build and publish GitHub Pages playlist** workflow succeeds, the static playlist is available at:
-
-```
-https://yassineerray202.github.io/yacine-tv-web/playlist.m3u
-```
-
-GitHub Actions refreshes this static snapshot every five minutes and can also be started manually from the Actions tab. GitHub Pages is static hosting, so this file contains the latest direct provider URLs captured at the last refresh. If a stream fails, refresh/reload the playlist in the IPTV player to receive the next snapshot.
-
-## Automatic per-channel refresh (recommended)
-
-When the FastAPI service is deployed, use its dynamic playlist endpoint:
+Use this stable playlist URL in your IPTV player:
 
 ```
-https://YOUR-API-HOST/playlist.m3u?provider=yacine
+https://raw.githubusercontent.com/yassineerray202/yacine-tv-web/main/public/playlist.m3u
 ```
 
-Yacine entries use stable URLs in this format:
+The file is refreshed automatically every 30 minutes and can be refreshed manually from **GitHub → Actions → Refresh and publish M3U playlist → Run workflow**.
+
+The latest committed file is a real generated playlist, not a placeholder. The current generated snapshot contains 270 channel entries with stream URLs and the provider-supplied Referer/User-Agent headers.
+
+## How refresh works
+
+1. GitHub Actions reads the current Yacine categories.
+2. It requests each category's channels.
+3. It requests current stream sources for each channel.
+4. It keeps only HTTP(S), non-DRM sources and preserves the headers returned by the provider.
+5. It writes `public/playlist.m3u` and commits the refreshed file.
+6. Your IPTV player keeps using the same raw GitHub playlist URL; reload the playlist to fetch the latest snapshot.
+
+The stream links observed in the supplied CloudStream capture include expiry timestamps. The scheduled refresh replaces those links before their observed five-hour expiry window.
+
+## Per-channel retry refresh
+
+The FastAPI backend also has a stable Yacine URL:
 
 ```
 https://YOUR-API-HOST/watch/CHANNEL_ID
 ```
 
-Every time the IPTV player opens or retries that channel, `/watch/{channel_id}` requests the channel's current stream list from the Yacine API, selects a non-DRM source, applies the returned Referer/User-Agent headers, and proxies the stream. If one source fails before playback begins, it tries the next returned source. The player does not need a newly copied M3U URL when an upstream token changes.
+Every playback attempt requests a fresh stream URL and headers from the Yacine API. It skips DRM-marked sources and tries another returned non-DRM source if the first source fails before playback begins. The dynamic backend playlist is:
 
-The FastAPI service is configured by `render.yaml`. GitHub Pages alone cannot run this dynamic endpoint or proxy.
+```
+https://YOUR-API-HOST/playlist.m3u?provider=yacine
+```
 
-## CloudStream capture update
+This immediate per-channel refresh requires the FastAPI service to be deployed using `render.yaml`. GitHub raw file hosting is static and cannot run the `/watch/{channel_id}` endpoint.
 
-The supplied PCAP showed CloudStream requesting:
+## CloudStream capture findings
 
-- `/api/channel/1425`
-- `/api/channel/1426`
-- `/api/channel/1427`
-- `/api/channel/1428`
-- `/api/channel/1429`
+The supplied PCAP showed the plugin using `def90.ycnapi.com`. Catalogue requests use HTTPS, while channel-detail requests use HTTP. The bridge now follows that split and uses the same OkHttp User-Agent and gzip request encoding observed in the capture.
 
-The observed API host was `def90.ycnapi.com`. It returned fresh HLS links with an expiry parameter and per-stream Referer/User-Agent headers. This host is now the first Yacine API candidate, followed by the existing fallbacks. The capture did not include category responses, so the generator still discovers the complete catalogue through the categories API rather than inventing channel names from IDs alone.
+The capture also showed Yacine channel IDs including 1424–1429. The generator discovers the full catalogue from the API rather than hardcoding those IDs.
 
-## Providers
+## Current provider coverage
 
-- **Yacine TV:** Calls the observed plugin API flow: categories → category channels → channel streams. Stream URLs and headers are fetched again on each dynamic playback attempt.
-- **Ostora:** Optional Xtream-compatible account. Configure `OSTORA_XTREAM_BASE_URL`, `OSTORA_XTREAM_USERNAME`, and `OSTORA_XTREAM_PASSWORD` as backend environment variables or GitHub Actions secrets.
-- **Syria Live:** Includes only openly published direct HLS/DASH URLs. It does not decode protected player configurations, forge signatures, or bypass access controls.
-
-The bridge skips entries marked DRM-protected.
+- **Yacine TV:** Generated from the plugin API. The latest verified generator run produced 270 unique M3U entries.
+- **Ostora:** Not included until a current authorized Xtream-compatible account is configured with `OSTORA_XTREAM_BASE_URL`, `OSTORA_XTREAM_USERNAME`, and `OSTORA_XTREAM_PASSWORD`.
+- **Syria Live:** Only public direct HLS/DASH links are included. Protected or signed player configurations are not decoded or bypassed.
 
 ## Manual refresh
 
 1. Open the repository's **Actions** tab.
-2. Select **Build and publish GitHub Pages playlist**.
+2. Select **Refresh and publish M3U playlist**.
 3. Press **Run workflow**.
-4. Wait for the deployment to succeed, then reload the static M3U in your IPTV player.
+4. Wait for the run to finish, then reload the same raw M3U URL in your IPTV player.
 
-The scheduled workflow runs every five minutes. The dynamic backend playlist does not need this scheduled refresh for Yacine links because it resolves fresh sources at playback time.
+## Important limitation
 
-## Deployment
-
-For the static playlist, enable GitHub Pages in **Settings → Pages** and select **GitHub Actions** as the build source if it is not already selected.
-
-For per-channel auto-refresh, deploy the Python service using the repository's `render.yaml` Blueprint, then use the API host's `/playlist.m3u?provider=yacine` URL. The backend must be running for stable `/watch/{channel_id}` URLs to work.
-
-## Limitations
-
-- A stable M3U address does not make a provider stream permanently available. If the upstream channel itself is offline, refreshing cannot create a working source.
-- Static GitHub Pages snapshots refresh every five minutes; they cannot react instantly to an IPTV player's playback error.
-- Per-channel refresh-on-retry requires the FastAPI backend.
-- DRM-protected streams are not played or bypassed.
+A static M3U file cannot detect a playback failure inside an IPTV player. It refreshes on the 30-minute schedule or when the workflow is run manually. For per-channel refresh every time the player retries, deploy the FastAPI backend and use its dynamic playlist URL.
