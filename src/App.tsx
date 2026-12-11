@@ -1,0 +1,90 @@
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { Activity, Bookmark, ChevronRight, CircleHelp, Compass, FolderOpen, Heart, History, Home, LoaderCircle, MonitorPlay, Search, Settings, ShieldCheck, Tv2, Wifi, X } from "lucide-react";
+import Player from "./components/Player";
+import { provider } from "./lib/provider";
+import { readState, recordRecent, toggleFavorite, writeState } from "./lib/storage";
+import type { Category, Channel, NavKey, StreamSource } from "./types";
+
+const nav: { id: NavKey; label: string; icon: typeof Home }[] = [
+  { id: "home", label: "Overview", icon: Home }, { id: "live", label: "Live TV", icon: MonitorPlay },
+  { id: "categories", label: "Categories", icon: FolderOpen }, { id: "favorites", label: "Favorites", icon: Heart },
+  { id: "recent", label: "Recently watched", icon: History }
+];
+export default function App() {
+  const [active, setActive] = useState<NavKey>("home");
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [channels, setChannels] = useState<Channel[]>([]);
+  const [selected, setSelected] = useState<Channel>();
+  const [sources, setSources] = useState<StreamSource[]>([]);
+  const [sourceIndex, setSourceIndex] = useState(0);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [catalogError, setCatalogError] = useState("");
+  const [search, setSearch] = useState("");
+  const [state, setState] = useState(readState);
+  const [categoryFilter, setCategoryFilter] = useState("all");
+  const [refreshing, setRefreshing] = useState(false);
+
+  const loadCatalog = useCallback(async () => {
+    setRefreshing(true); setCatalogError("");
+    try {
+      const cats = await provider.getCategories();
+      const lists = await Promise.all(cats.map(c => provider.getChannels(c.id)));
+      const merged = new Map<string, Channel>();
+      lists.flat().forEach(c => merged.set(c.id, c));
+      setCategories(cats); setChannels([...merged.values()]);
+    } catch (e) { setCatalogError(e instanceof Error ? e.message : "Unable to load channel catalogue."); }
+    finally { setRefreshing(false); }
+  }, []);
+  useEffect(() => { void loadCatalog(); }, [loadCatalog]);
+  useEffect(() => { writeState(state); }, [state]);
+
+  const play = async (channel: Channel) => {
+    setSelected(channel); setSources([]); setSourceIndex(0); setError(""); setLoading(true);
+    setState(s => recordRecent(channel.id, s));
+    try {
+      const result = await provider.getStream(channel.id);
+      if (!result.length) throw new Error("No stream source was returned for this channel.");
+      setSources(result);
+    } catch (e) { setError(e instanceof Error ? e.message : "Stream could not be loaded."); }
+    finally { setLoading(false); }
+  };
+  const visible = useMemo(() => {
+    let result = channels;
+    if (active === "favorites") result = result.filter(c => state.favorites.includes(c.id));
+    if (active === "recent") result = state.recent.map(id => channels.find(c => c.id === id)).filter((c): c is Channel => Boolean(c));
+    if (categoryFilter !== "all" && (active === "live" || active === "categories")) result = result.filter(c => c.categoryId === categoryFilter);
+    if (search.trim()) result = result.filter(c => c.name.toLowerCase().includes(search.toLowerCase()));
+    return result;
+  }, [channels, active, state, categoryFilter, search]);
+  const currentSource = sources[sourceIndex];
+  const toggle = (id: string) => setState(s => toggleFavorite(id, s));
+  const sectionTitle = active === "home" ? "Your channels" : nav.find(n => n.id === active)?.label || "Settings";
+  const currentCategory = (id: string) => categories.find(c => c.id === id)?.name || "Uncategorized";
+
+  return <div className="app">
+    <aside className="sidebar">
+      <div className="brand"><div className="brand-mark"><Tv2 size={22}/></div><div><b>YACINE<span>TV</span></b><small>LIVE ENTERTAINMENT</small></div></div>
+      <div className="side-label">MENU</div>
+      <nav>{nav.map(item => <button key={item.id} className={active === item.id ? "nav-item active" : "nav-item"} onClick={() => setActive(item.id)}><item.icon size={18}/>{item.label}{item.id === "favorites" && state.favorites.length > 0 && <em>{state.favorites.length}</em>}</button>)}</nav>
+      <div className="sidebar-bottom"><div className="side-label">SYSTEM</div><button className={active === "settings" ? "nav-item active" : "nav-item"} onClick={() => setActive("settings")}><Settings size={18}/>Settings</button><div className="connection"><span className="live-dot"/> Provider connection <b>{catalogError ? "Setup needed" : categories.length ? "Connected" : "Not configured"}</b></div><div className="profile"><div className="avatar">Y</div><div><b>Yacine TV</b><small>Web edition</small></div></div></div>
+    </aside>
+    <main className="main">
+      <header className="topbar"><div className="breadcrumb">Workspace <ChevronRight size={14}/> <b>{sectionTitle}</b></div><div className="top-actions"><label className="searchbox"><Search size={17}/><input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search channels…"/>{search && <button onClick={() => setSearch("")}><X size={14}/></button>}<kbd>⌘ K</kbd></label><button className="icon-btn" title="Refresh catalogue" onClick={() => void loadCatalog()} disabled={refreshing}>{refreshing ? <LoaderCircle className="spin" size={18}/> : <Activity size={18}/>}</button></div></header>
+      <div className="content">
+        {active === "settings" ? <section className="settings-page"><div className="eyebrow">PREFERENCES</div><h1>Settings</h1><p className="muted">Manage your local viewing preferences and provider connection.</p><div className="settings-card"><div className="settings-icon"><Wifi/></div><div><b>Provider API</b><p>Configure an authorized server adapter using the deployment environment variables.</p><code>VITE_PROVIDER_API_BASE_URL</code></div><span className={catalogError ? "status-pill warn" : "status-pill"}>{catalogError ? "Needs setup" : "Checking"}</span></div><div className="settings-card"><div className="settings-icon"><ShieldCheck/></div><div><b>Privacy</b><p>Favorites and recently watched channels are stored locally in this browser.</p></div><span className="status-pill">Local only</span></div></section> :
+        <>
+          <section className="welcome"><div><div className="eyebrow"><span className="live-dot"/> YOUR LIVE TV HUB</div><h1>{active === "home" ? <>Entertainment, <span>all in one place.</span></> : sectionTitle}</h1><p>Discover your channels and jump straight into the action.</p></div><div className="welcome-art"><div className="art-ring ring-one"/><div className="art-ring ring-two"/><Tv2 size={78}/><span className="art-live">LIVE</span></div></section>
+          {active === "home" && <section className="player-section"><div className="section-heading"><div><div className="eyebrow">NOW PLAYING</div><h2>Live player</h2></div>{selected && <span className="playing-label"><span className="live-dot"/> {selected.name}</span>}</div><Player source={currentSource} channelName={selected?.name} loading={loading} error={error} onRetry={() => selected && void play(selected)}/>{sources.length > 1 && <div className="source-row"><span>Available sources</span>{sources.map((s, i) => <button key={s.url} className={i === sourceIndex ? "source active" : "source"} onClick={() => setSourceIndex(i)}>{s.name || `Source ${i + 1}`}</button>)}</div>}</section>}
+          {active === "categories" && <div className="category-strip">{categories.map(c => <button key={c.id} className={categoryFilter === c.id ? "category-chip selected" : "category-chip"} onClick={() => setCategoryFilter(categoryFilter === c.id ? "all" : c.id)}>{c.name}</button>)}</div>}
+          <section className="catalog-section"><div className="section-heading"><div><div className="eyebrow">{active === "favorites" ? "YOUR COLLECTION" : active === "recent" ? "PICK UP WHERE YOU LEFT OFF" : "CHANNEL DIRECTORY"}</div><h2>{active === "home" ? "Browse channels" : sectionTitle} <span className="count">{visible.length}</span></h2></div><button className="text-btn" onClick={() => { setActive("live"); setCategoryFilter("all"); }}>View all <ChevronRight size={15}/></button></div>
+            {catalogError ? <div className="empty-state"><CircleHelp size={30}/><h3>Connect your channel provider</h3><p>{catalogError}</p><p className="hint">This project starts with an empty catalogue rather than showing invented or placeholder channels. Add a server-side adapter for an API you are authorized to use.</p><button className="btn btn-primary" onClick={() => setActive("settings")}>View setup instructions</button></div> :
+            visible.length === 0 ? <div className="empty-state"><Compass size={30}/><h3>{channels.length ? "Nothing here yet" : "Waiting for your channels"}</h3><p>{channels.length ? "Try another category or search term." : "When the authorized provider adapter is configured, your real categories and channels will appear here."}</p></div> :
+            <div className="channel-grid">{visible.map(channel => <article className={selected?.id === channel.id ? "channel-card playing" : "channel-card"} key={channel.id}><button className="channel-main" onClick={() => void play(channel)}><div className="channel-logo">{channel.logo ? <img src={channel.logo} alt="" loading="lazy" onError={e => { e.currentTarget.style.display = "none"; }}/> : <Tv2 size={27}/>}</div><div className="channel-info"><b>{channel.name}</b><small>{currentCategory(channel.categoryId)}</small></div><span className="play-indicator"><MonitorPlay size={16}/></span></button><button className={state.favorites.includes(channel.id) ? "favorite favorited" : "favorite"} aria-label="Toggle favorite" onClick={() => toggle(channel.id)}><Heart size={16} fill={state.favorites.includes(channel.id) ? "currentColor" : "none"}/></button></article>)}</div>}
+          </section>
+        </>}
+      </div>
+      <footer><span>YACINE TV <i>•</i> WEB EDITION</span><span>Built for a better live TV experience</span></footer>
+    </main>
+  </div>;
+}
