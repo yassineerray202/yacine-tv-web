@@ -61,3 +61,25 @@ python -m unittest discover -s backend -p "test_*.py"
 ## Important limitations
 
 This repository cannot guarantee that the upstream Yacine API remains online or that every stream is authorized, available, or compatible with every IPTV player. The API health endpoint is the definitive runtime check after deployment. No stream link can be renewed if the upstream API stops providing it.
+
+
+## Import a real Yacine TV export
+
+The website now has an **Import JSON** icon in the top bar and a matching control in Settings.
+
+1. In the Yacine TV CloudStream plugin, open its settings and use **تصدير القنوات بصيغة JSON**.
+2. Save the generated `yacine_channels.json` file on your device.
+3. Open the website and choose **Import JSON** (upload icon).
+4. Select the exported JSON file. The categories, channel names, logos and available stream sources are saved in that browser.
+5. Choose a channel to try playback. HLS.js sends source headers where the browser permits them. Some browsers forbid headers such as User-Agent and Referer; those streams may need VLC or another compatible player.
+6. Use the **M3U** icon to download a playlist. It includes the source URLs and VLC header directives when those headers were present in the export.
+
+The imported catalogue is saved in the current browser's local storage. It is not automatically uploaded to GitHub or shared with other devices. Import the file separately on another browser/device. The M3U is generated from the imported data in the browser and is a downloaded file, not a permanent hosted playlist URL.
+
+## GitHub Pages
+
+A deployment workflow is included at `.github/workflows/deploy-pages.yml`. In the repository's **Settings → Pages**, choose **GitHub Actions** as the build and deployment source if it is not already selected. The workflow then publishes the static website at:
+
+`https://yassineerray202.github.io/yacine-tv-web/`
+
+The static GitHub Pages site supports local JSON import and M3U file export. It cannot run the Python API backend; use the Render Blueprint for the optional server-side API and proxy service.
