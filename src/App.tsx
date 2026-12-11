@@ -125,9 +125,9 @@ export default function App() {
     }
   };
 
-  const downloadM3u = () => {
+  const downloadM3u = (selectedChannels: Channel[] = channels, filename = "yacine-tv.m3u") => {
     const lines = ["#EXTM3U"];
-    for (const channel of channels) {
+    for (const channel of selectedChannels) {
       for (const [index, stream] of (channel.streams || []).entries()) {
         const clean = (value: string) => value.replace(/[\r\n"]/g, " ").trim();
         const displayName = (channel.streams?.length ?? 0) > 1 ? channel.name + " - " + (stream.name || "Source " + (index + 1)) : channel.name;
@@ -148,7 +148,7 @@ export default function App() {
     const blob = new Blob([lines.join("\n") + "\n"], { type: "audio/x-mpegurl;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
-    link.href = url; link.download = "yacine-tv.m3u"; link.click();
+    link.href = url; link.download = filename; link.click();
     URL.revokeObjectURL(url);
   };
 
@@ -170,7 +170,7 @@ export default function App() {
           <section className="catalog-section"><div className="section-heading"><div><div className="eyebrow">{active === "favorites" ? "YOUR COLLECTION" : active === "recent" ? "PICK UP WHERE YOU LEFT OFF" : "CHANNEL DIRECTORY"}</div><h2>{active === "home" ? "Browse channels" : sectionTitle} <span className="count">{visible.length}</span></h2></div><button className="text-btn" onClick={() => { setActive("live"); setCategoryFilter("all"); }}>View all <ChevronRight size={15}/></button></div>
             {catalogError ? <div className="empty-state"><CircleHelp size={30}/><h3>Connect your channel provider</h3><p>{catalogError}</p><p className="hint">This project starts with an empty catalogue rather than showing invented or placeholder channels. Add a server-side adapter for an API you are authorized to use.</p><button className="btn btn-primary" onClick={() => setActive("settings")}>View setup instructions</button></div> :
             visible.length === 0 ? <div className="empty-state"><Compass size={30}/><h3>{channels.length ? "Nothing here yet" : "Waiting for your channels"}</h3><p>{channels.length ? "Try another category or search term." : "When the authorized provider adapter is configured, your real categories and channels will appear here."}</p></div> :
-            <div className="channel-grid">{visible.map(channel => <article className={selected?.id === channel.id ? "channel-card playing" : "channel-card"} key={channel.id}><button className="channel-main" onClick={() => void play(channel)}><div className="channel-logo">{channel.logo ? <img src={channel.logo} alt="" loading="lazy" onError={e => { e.currentTarget.style.display = "none"; }}/> : <Tv2 size={27}/>}</div><div className="channel-info"><b>{channel.name}</b><small>{currentCategory(channel.categoryId)}</small></div><span className="play-indicator"><MonitorPlay size={16}/></span></button><button className={state.favorites.includes(channel.id) ? "favorite favorited" : "favorite"} aria-label="Toggle favorite" onClick={() => toggle(channel.id)}><Heart size={16} fill={state.favorites.includes(channel.id) ? "currentColor" : "none"}/></button></article>)}</div>}
+            <div className="channel-grid">{visible.map(channel => <article className={selected?.id === channel.id ? "channel-card playing" : "channel-card"} key={channel.id}><button className="channel-main" onClick={() => void play(channel)}><div className="channel-logo">{channel.logo ? <img src={channel.logo} alt="" loading="lazy" onError={e => { e.currentTarget.style.display = "none"; }}/> : <Tv2 size={27}/>}</div><div className="channel-info"><b>{channel.name}</b><small>{currentCategory(channel.categoryId)}</small></div><span className="play-indicator"><MonitorPlay size={16}/></span></button><button className={state.favorites.includes(channel.id) ? "favorite favorited" : "favorite"} aria-label="Toggle favorite" onClick={() => toggle(channel.id)}><Heart size={16} fill={state.favorites.includes(channel.id) ? "currentColor" : "none"}/></button>{channel.streams?.length ? <button className="favorite" title="Download this channel as M3U" aria-label={"Download " + channel.name + " as M3U"} onClick={() => downloadM3u([channel], channel.name.replace(/[^a-z0-9_-]+/gi, "-") + ".m3u")}><Download size={15}/></button> : null}</article>)}</div>}
           </section>
         </>}
       </div>
