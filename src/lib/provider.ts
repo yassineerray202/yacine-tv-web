@@ -1,35 +1,40 @@
 import type { Category, Channel, ProviderAdapter, StreamSource } from "../types";
-const base = import.meta.env.VITE_PROVIDER_API_BASE_URL?.replace(/\/$/, "");
-const token = import.meta.env.VITE_PROVIDER_API_TOKEN;
-type Catalog = { format?: string; categories: Category[]; channels: Channel[] };
-let catalogPromise: Promise<Catalog> | undefined;
-async function staticCatalog(): Promise<Catalog> {
-  if (!catalogPromise) catalogPromise = fetch("/channels.json", { cache: "no-store" }).then(async r => {
-    if (!r.ok) throw new Error("Channel catalogue is not published yet. Import your yacine_channels.json file first.");
-    return r.json() as Promise<Catalog>;
-  }).catch(e => { catalogPromise = undefined; throw e; });
-  return catalogPromise;
-}
-async function request<T>(path: string): Promise<T> {
-  if (!base) throw new Error("Provider API is not configured.");
-  const response = await fetch(`${base}/${path.replace(/^\//, "")}`, { headers: { Accept: "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) } });
-  if (!response.ok) throw new Error(`Provider request failed (${response.status}).`);
-  return response.json() as Promise<T>;
-}
-export const provider: ProviderAdapter = {
-  async getCategories() {
-    if (!base) return (await staticCatalog()).categories ?? [];
-    const payload = await request<{ data?: Category[] } | Category[]>("categories");
-    return Array.isArray(payload) ? payload : payload.data ?? [];
-  },
-  async getChannels(categoryId) {
-    if (!base) return ((await staticCatalog()).channels ?? []).filter(c => c.categoryId === categoryId);
-    const payload = await request<{ data?: Channel[] } | Channel[]>(`categories/${encodeURIComponent(categoryId)}/channels`);
-    return (Array.isArray(payload) ? payload : payload.data ?? []).map(c => ({ ...c, categoryId: c.categoryId || categoryId }));
-  },
-  async getStream(channelId) {
-    if (!base) return (await staticCatalog()).channels.find(c => c.id === channelId)?.streams ?? [];
-    const payload = await request<{ data?: StreamSource[] } | StreamSource[]>(`channels/${encodeURIComponent(channelId)}/stream`);
-    return Array.isArray(payload) ? payload : payload.data ?? [];
+
+const configuredBase = import.meta.env.VITE_PROVIDER_API_BASE_URL?.trim();
+export const providerBaseUrl = configuredBase
+  ? ( /^https?:\/\//i.test(configuredBase) ? configuredBase : \`https://\${configuredBase}\` ).replace(/\/+$/, "")
+  : "";
+
+type ApiPayload<T> = { data?: T[] } | T[];
+
+async function request<T>(path: string): Promise<T[]> {
+  if (!providerBaseUrl) throw new Error("The Yacine API service is not deployed yet. Deploy this repository with Render using render.yaml.");
+  let response: Response;
+  try {
+    response = await fetch(\`\${providerBaseUrl}/\${path.replace(/^\\//, "")}\`, {
+      headers: { Accept: "application/json" },
+      cache: "no-store",
+    });
+  } catch {
+    throw new Error("Cannot reach the Yacine API service. Check the backend deployment and its health page.");
   }
+  if (!response.ok) {
+    let message = \`Yacine API request failed (\${response.status}).\`;
+    try {
+      const body = await response.json() as { detail?: string };
+      if (body.detail) message = body.detail;
+    } catch { /* keep the status message */ }
+    throw new Error(message);
+  }
+  const payload = await response.json() as ApiPayload<T>;
+  return Array.isArray(payload) ? payload : payload.data ?? [];
+}
+
+export const provider: ProviderAdapter = {
+  getCategories: () => request<Category>("categories"),
+  async getChannels(categoryId) {
+    const channels = await request<Channel>(\`categories/\${encodeURIComponent(categoryId)}/channels\`);
+    return channels.map(channel => ({ ...channel, categoryId: channel.categoryId || categoryId }));
+  },
+  getStream: channelId => request<StreamSource>(\`channel/\${encodeURIComponent(channelId)}\`),
 };
