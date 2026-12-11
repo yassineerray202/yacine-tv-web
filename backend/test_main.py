@@ -6,7 +6,7 @@ from main import data_list, decode_response, normalise_category, normalise_chann
 
 class ApiDecodeTests(unittest.TestCase):
     def test_decodes_timestamp_keyed_response(self):
-        key = "c!xZj+N9&G@Ev@vw" + "123456"
+        key = ("c!xZj+N9&G@Ev@vw" + "123456").encode("utf-8")
         plain = json.dumps({"data": [{"id": 7, "name": "Sports"}]}).encode()
         encrypted = bytes(value ^ key[index % len(key)] for index, value in enumerate(plain))
         body = base64.b64encode(encrypted).decode()
