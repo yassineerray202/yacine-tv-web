@@ -15,10 +15,22 @@ export default function Player({ source, channelName, loading, error, onRetry }:
     let hls: Hls | undefined;
     if (video.canPlayType("application/vnd.apple.mpegurl")) video.src = source.url;
     else if (Hls.isSupported()) {
-      hls = new Hls({ enableWorker: true, backBufferLength: 30 });
+      hls = new Hls({
+        enableWorker: true,
+        backBufferLength: 30,
+        xhrSetup: (xhr) => {
+          for (const [key, value] of Object.entries(source.headers || {})) {
+            try { xhr.setRequestHeader(key, value); } catch { /* browsers forbid some headers such as User-Agent and Referer */ }
+          }
+        },
+      });
       hls.loadSource(source.url); hls.attachMedia(video);
       hls.on(Hls.Events.ERROR, (_event, data) => {
-        if (data.fatal) setPlaybackError("The stream could not be played. It may have expired or the source may be unavailable.");
+        if (data.fatal) setPlaybackError(
+          source.headers && Object.keys(source.headers).length
+            ? "Playback failed. This source requires custom headers; browsers may block headers such as User-Agent or Referer. Try the exported M3U in VLC or another compatible player."
+            : "The stream could not be played. It may have expired or the source may be unavailable."
+        );
       });
     } else setPlaybackError("HLS playback is not supported by this browser.");
     return () => { hls?.destroy(); video.pause(); video.removeAttribute("src"); video.load(); };
