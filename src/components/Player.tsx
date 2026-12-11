@@ -1,0 +1,33 @@
+import { useEffect, useRef, useState } from "react";
+import Hls from "hls.js";
+import { AlertCircle, Maximize2, Play, RotateCcw, Volume2 } from "lucide-react";
+import type { StreamSource } from "../types";
+
+type Props = { source?: StreamSource; channelName?: string; loading: boolean; error?: string; onRetry: () => void };
+export default function Player({ source, channelName, loading, error, onRetry }: Props) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [muted, setMuted] = useState(false);
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !source?.url) return;
+    let hls: Hls | undefined;
+    if (video.canPlayType("application/vnd.apple.mpegurl")) video.src = source.url;
+    else if (Hls.isSupported()) {
+      hls = new Hls({ enableWorker: true, backBufferLength: 30 });
+      hls.loadSource(source.url); hls.attachMedia(video);
+      hls.on(Hls.Events.ERROR, (_event, data) => { if (data.fatal) onRetry(); });
+    }
+    return () => { hls?.destroy(); video.pause(); video.removeAttribute("src"); video.load(); };
+  }, [source?.url]);
+  const fullscreen = () => { const el = videoRef.current; if (el?.requestFullscreen) void el.requestFullscreen(); };
+  return <section className="player-shell">
+    <div className="player-video">
+      <video ref={videoRef} controls playsInline muted={muted} />
+      {(!source || loading || error) && <div className="player-overlay">
+        {loading ? <><span className="spinner" /><p>Connecting to stream…</p></> : error ? <><AlertCircle size={30}/><p>{error}</p><button className="btn btn-primary" onClick={onRetry}><RotateCcw size={15}/> Try again</button></> : <><Play size={34}/><p>Select a channel to start watching</p></>}
+      </div>}
+      <div className="player-top"><span className="live-dot"/> LIVE <span className="player-channel">{channelName || "No channel selected"}</span><button aria-label="Fullscreen" onClick={fullscreen}><Maximize2 size={17}/></button></div>
+      <button className="mute-btn" onClick={() => setMuted(v => !v)} aria-label="Toggle mute"><Volume2 size={17}/>{muted ? "Muted" : "Audio"}</button>
+    </div>
+  </section>;
+}
