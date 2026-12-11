@@ -74,9 +74,9 @@ The website now has an **Import JSON** icon in the top bar and a matching contro
 3. Open the website and choose **Import JSON** (upload icon).
 4. Select the exported JSON file. The categories, channel names, logos and available stream sources are saved in that browser.
 5. Choose a channel to try playback. HLS.js sends source headers where the browser permits them. Some browsers forbid headers such as User-Agent and Referer; those streams may need VLC or another compatible player.
-6. Use the **M3U** icon to download a playlist. It includes the source URLs and VLC header directives when those headers were present in the export.
+6. Use the **M3U** icon in the top bar to download the full playlist, or the download icon on an individual channel card to export just that channel. Both include source URLs and VLC header directives when those headers were present in the export.
 
-The imported catalogue is saved in the current browser's local storage. It is not automatically uploaded to GitHub or shared with other devices. Import the file separately on another browser/device. The M3U is generated from the imported data in the browser and is a downloaded file, not a permanent hosted playlist URL.
+The imported catalogue is saved in the current browser's local storage. It is not automatically uploaded to GitHub or shared with other devices. Import the file separately on another browser/device. The M3U is generated from the imported data in the browser and is a downloaded file, not a permanent hosted playlist URL. Stream URLs can expire; export/import fresh channel data when the provider rotates them.
 
 ## GitHub Pages
 
