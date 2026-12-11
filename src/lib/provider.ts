@@ -1,9 +1,12 @@
 import type { Category, Channel, ProviderAdapter, StreamSource } from "../types";
 
-const configuredBase = import.meta.env.VITE_PROVIDER_API_BASE_URL?.trim();
-export const providerBaseUrl = configuredBase
-  ? (/^https?:\\/\\//i.test(configuredBase) ? configuredBase : "https://" + configuredBase).replace(/\\/+$/, "")
-  : "";
+const configuredBase = import.meta.env.VITE_PROVIDER_API_BASE_URL?.trim() || "";
+let normalizedBase = configuredBase;
+if (normalizedBase && !normalizedBase.startsWith("http://") && !normalizedBase.startsWith("https://")) {
+  normalizedBase = "https://" + normalizedBase;
+}
+while (normalizedBase.endsWith("/")) normalizedBase = normalizedBase.slice(0, -1);
+export const providerBaseUrl = normalizedBase;
 
 type ApiPayload<T> = { data?: T[] } | T[];
 
@@ -11,9 +14,10 @@ async function request<T>(path: string): Promise<T[]> {
   if (!providerBaseUrl) {
     throw new Error("The Yacine API service is not deployed yet. Deploy this repository with Render using render.yaml.");
   }
+  const cleanPath = path.startsWith("/") ? path.slice(1) : path;
   let response: Response;
   try {
-    response = await fetch(providerBaseUrl + "/" + path.replace(/^\\/+/, ""), {
+    response = await fetch(providerBaseUrl + "/" + cleanPath, {
       headers: { Accept: "application/json" },
       cache: "no-store",
     });
