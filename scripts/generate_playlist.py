@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Generate a static, refreshable M3U for GitHub Pages.
+"""Generate a static M3U snapshot with fresh URLs from the provider API.
 
-Only direct HTTP(S) stream URLs are published. This job does not run a playback
-proxy, bypass DRM, or create signed stream tokens.
+GitHub Pages cannot execute a playback proxy. This snapshot is refreshed every
+five minutes; the FastAPI service also offers stable /watch URLs that resolve a
+fresh upstream URL whenever a channel is opened or retried.
+No DRM is bypassed and no stream signatures are forged.
 """
 from __future__ import annotations
 
