@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: yacine-tv-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.2
+      - key: YACINE_API_TIMEOUT
+        value: 15
+      - key: PLAYBACK_TOKEN_TTL
+        value: 3600
+      - key: CORS_ORIGINS
+        value: "*"
+  - type: web
+    name: yacine-tv-web
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_PROVIDER_API_BASE_URL
+        fromService:
+          type: web
+          name: yacine-tv-api
+          property: host
