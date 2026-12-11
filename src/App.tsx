@@ -1,9 +1,37 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { Activity, Download, ChevronRight, CircleHelp, Compass, FolderOpen, Heart, History, Home, LoaderCircle, MonitorPlay, Search, Settings, ShieldCheck, Tv2, Wifi, X } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Activity, Download, Upload, ChevronRight, CircleHelp, Compass, FolderOpen, Heart, History, Home, LoaderCircle, MonitorPlay, Search, Settings, ShieldCheck, Tv2, Wifi, X } from "lucide-react";
 import Player from "./components/Player";
 import { provider, providerBaseUrl } from "./lib/provider";
 import { readState, recordRecent, toggleFavorite, writeState } from "./lib/storage";
 import type { Category, Channel, NavKey, StreamSource } from "./types";
+
+const IMPORT_STORAGE_KEY = "yacine-tv-imported-catalog-v1";
+
+type ImportedExport = { categories?: Array<{ id: string | number; name: string }>; channels?: Array<{ id: string | number; name: string; categoryId?: string | number; categoryName?: string; logo?: string | null; streams?: StreamSource[] }> };
+
+function normalizeExport(value: unknown): { categories: Category[]; channels: Channel[] } {
+  if (!value || typeof value !== "object") throw new Error("The JSON file is not a valid Yacine TV export.");
+  const input = value as ImportedExport;
+  if (!Array.isArray(input.channels)) throw new Error("The JSON export does not contain a channels array.");
+  const categories: Category[] = Array.isArray(input.categories) ? input.categories.map(item => ({ id: String(item.id), name: String(item.name || "Uncategorized") })) : [];
+  const channels: Channel[] = input.channels.map(item => ({
+    id: String(item.id),
+    name: String(item.name || "Unknown channel"),
+    categoryId: String(item.categoryId ?? "uncategorized"),
+    logo: item.logo || null,
+    streams: Array.isArray(item.streams) ? item.streams.filter(stream => stream && typeof stream.url === "string" && (stream.url.startsWith("http://") || stream.url.startsWith("https://"))).map(stream => ({ name: stream.name || "Default", url: stream.url, headers: stream.headers || {} })) : [],
+  }));
+  const known = new Set(categories.map(item => item.id));
+  for (const channel of channels) {
+    if (!known.has(channel.categoryId)) {
+      const source = input.channels.find(item => String(item.id) === channel.id);
+      categories.push({ id: channel.categoryId, name: source?.categoryName || "Uncategorized" });
+      known.add(channel.categoryId);
+    }
+  }
+  if (!channels.length) throw new Error("This export contains no channels. Export the channels again from the Yacine TV plugin.");
+  return { categories, channels };
+}
 
 const nav: { id: NavKey; label: string; icon: typeof Home }[] = [
   { id: "home", label: "Overview", icon: Home }, { id: "live", label: "Live TV", icon: MonitorPlay },
@@ -24,6 +52,8 @@ export default function App() {
   const [state, setState] = useState(readState);
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [refreshing, setRefreshing] = useState(false);
+  const [importedCatalog, setImportedCatalog] = useState(false);
+  const importInputRef = useRef<HTMLInputElement>(null);
 
   const loadCatalog = useCallback(async () => {
     setRefreshing(true); setCatalogError("");
@@ -32,9 +62,25 @@ export default function App() {
       const lists = await Promise.all(cats.map(c => provider.getChannels(c.id)));
       const merged = new Map<string, Channel>();
       lists.flat().forEach(c => merged.set(c.id, c));
-      setCategories(cats); setChannels([...merged.values()]);
-    } catch (e) { setCatalogError(e instanceof Error ? e.message : "Unable to load channel catalogue."); }
-    finally { setRefreshing(false); }
+      if (cats.length && merged.size) {
+        setCategories(cats); setChannels([...merged.values()]); setImportedCatalog(false);
+        return;
+      }
+      throw new Error("The online provider returned an empty catalogue.");
+    } catch (e) {
+      try {
+        const saved = localStorage.getItem(IMPORT_STORAGE_KEY);
+        if (saved) {
+          const imported = normalizeExport(JSON.parse(saved));
+          setCategories(imported.categories); setChannels(imported.channels);
+          setImportedCatalog(true); setCatalogError("");
+        } else {
+          setCatalogError(e instanceof Error ? e.message : "Unable to load channel catalogue.");
+        }
+      } catch (importError) {
+        setCatalogError(importError instanceof Error ? importError.message : "Unable to load channel catalogue.");
+      }
+    } finally { setRefreshing(false); }
   }, []);
   useEffect(() => { void loadCatalog(); }, [loadCatalog]);
   useEffect(() => { writeState(state); }, [state]);
@@ -43,8 +89,8 @@ export default function App() {
     setSelected(channel); setSources([]); setSourceIndex(0); setError(""); setLoading(true);
     setState(s => recordRecent(channel.id, s));
     try {
-      const result = await provider.getStream(channel.id);
-      if (!result.length) throw new Error("No stream source was returned for this channel.");
+      const result = channel.streams?.length ? channel.streams : await provider.getStream(channel.id);
+      if (!result.length) throw new Error("No stream source was included in the export or returned by the provider.");
       setSources(result);
     } catch (e) { setError(e instanceof Error ? e.message : "Stream could not be loaded."); }
     finally { setLoading(false); }
@@ -62,17 +108,60 @@ export default function App() {
   const sectionTitle = active === "home" ? "Your channels" : nav.find(n => n.id === active)?.label || "Settings";
   const currentCategory = (id: string) => categories.find(c => c.id === id)?.name || "Uncategorized";
 
+  const importCatalogFile = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    try {
+      const imported = normalizeExport(JSON.parse(await file.text()));
+      localStorage.setItem(IMPORT_STORAGE_KEY, JSON.stringify(imported));
+      setCategories(imported.categories); setChannels(imported.channels);
+      setImportedCatalog(true); setCatalogError(""); setSelected(undefined); setSources([]);
+      setActive("live"); setCategoryFilter("all");
+    } catch (e) {
+      setCatalogError(e instanceof Error ? e.message : "Could not import this JSON file.");
+    } finally {
+      event.target.value = "";
+    }
+  };
+
+  const downloadM3u = () => {
+    const lines = ["#EXTM3U"];
+    for (const channel of channels) {
+      for (const [index, stream] of (channel.streams || []).entries()) {
+        const clean = (value: string) => value.replace(/[\r\n"]/g, " ").trim();
+        const displayName = channel.streams?.length > 1 ? channel.name + " - " + (stream.name || "Source " + (index + 1)) : channel.name;
+        lines.push("#EXTINF:-1 tvg-id=" + JSON.stringify(clean(channel.id)) + " tvg-name=" + JSON.stringify(clean(channel.name)) + " tvg-logo=" + JSON.stringify(clean(channel.logo || "")) + " group-title=" + JSON.stringify(clean(currentCategory(channel.categoryId))) + "," + clean(displayName));
+        for (const [key, value] of Object.entries(stream.headers || {})) {
+          const header = String(value).replace(/[\r\n]/g, " ");
+          if (key.toLowerCase() === "user-agent") lines.push("#EXTVLCOPT:http-user-agent=" + header);
+          else if (key.toLowerCase() === "referer") lines.push("#EXTVLCOPT:http-referrer=" + header);
+          else lines.push("#EXTVLCOPT:http-header=" + key + "=" + header);
+        }
+        lines.push(stream.url);
+      }
+    }
+    if (lines.length === 1) {
+      setCatalogError("No stream URLs were included in this export, so an M3U playlist cannot be generated yet.");
+      return;
+    }
+    const blob = new Blob([lines.join("\n") + "\n"], { type: "audio/x-mpegurl;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url; link.download = "yacine-tv.m3u"; link.click();
+    URL.revokeObjectURL(url);
+  };
+
   return <div className="app">
     <aside className="sidebar">
       <div className="brand"><div className="brand-mark"><Tv2 size={22}/></div><div><b>YACINE<span>TV</span></b><small>LIVE ENTERTAINMENT</small></div></div>
       <div className="side-label">MENU</div>
       <nav>{nav.map(item => <button key={item.id} className={active === item.id ? "nav-item active" : "nav-item"} onClick={() => setActive(item.id)}><item.icon size={18}/>{item.label}{item.id === "favorites" && state.favorites.length > 0 && <em>{state.favorites.length}</em>}</button>)}</nav>
-      <div className="sidebar-bottom"><div className="side-label">SYSTEM</div><button className={active === "settings" ? "nav-item active" : "nav-item"} onClick={() => setActive("settings")}><Settings size={18}/>Settings</button><div className="connection"><span className="live-dot"/> Provider connection <b>{catalogError ? "Setup needed" : categories.length ? "Connected" : "Not configured"}</b></div><div className="profile"><div className="avatar">Y</div><div><b>Yacine TV</b><small>Web edition</small></div></div></div>
+      <div className="sidebar-bottom"><div className="side-label">SYSTEM</div><button className={active === "settings" ? "nav-item active" : "nav-item"} onClick={() => setActive("settings")}><Settings size={18}/>Settings</button><div className="connection"><span className="live-dot"/> Provider connection <b>{catalogError ? "Setup needed" : importedCatalog ? "Imported" : categories.length ? "Connected" : "Not configured"}</b></div><div className="profile"><div className="avatar">Y</div><div><b>Yacine TV</b><small>Web edition</small></div></div></div>
     </aside>
     <main className="main">
-      <header className="topbar"><div className="breadcrumb">Workspace <ChevronRight size={14}/> <b>{sectionTitle}</b></div><div className="top-actions">{providerBaseUrl && <a className="icon-btn" title="Download live M3U playlist" href={`${providerBaseUrl}/playlist.m3u`} target="_blank" rel="noreferrer"><Download size={18}/></a>}<label className="searchbox"><Search size={17}/><input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search channels…"/>{search && <button onClick={() => setSearch("")}><X size={14}/></button>}<kbd>⌘ K</kbd></label><button className="icon-btn" title="Refresh catalogue" onClick={() => void loadCatalog()} disabled={refreshing}>{refreshing ? <LoaderCircle className="spin" size={18}/> : <Activity size={18}/>}</button></div></header>
+      <header className="topbar"><div className="breadcrumb">Workspace <ChevronRight size={14}/> <b>{sectionTitle}</b></div><div className="top-actions"><input ref={importInputRef} type="file" accept=".json,application/json" hidden onChange={importCatalogFile}/><button className="icon-btn" title="Import Yacine TV JSON export" aria-label="Import Yacine TV JSON export" onClick={() => importInputRef.current?.click()}><Upload size={18}/></button>{channels.some(channel => channel.streams?.length) && <button className="icon-btn" title="Download M3U playlist" aria-label="Download M3U playlist" onClick={downloadM3u}><Download size={18}/></button>}{providerBaseUrl && <a className="icon-btn" title="Download live M3U playlist" href={`${providerBaseUrl}/playlist.m3u`} target="_blank" rel="noreferrer"><Download size={18}/></a>}<label className="searchbox"><Search size={17}/><input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search channels…"/>{search && <button onClick={() => setSearch("")}><X size={14}/></button>}<kbd>⌘ K</kbd></label><button className="icon-btn" title="Refresh catalogue" onClick={() => void loadCatalog()} disabled={refreshing}>{refreshing ? <LoaderCircle className="spin" size={18}/> : <Activity size={18}/>}</button></div></header>
       <div className="content">
-        {active === "settings" ? <section className="settings-page"><div className="eyebrow">PREFERENCES</div><h1>Settings</h1><p className="muted">Manage your local viewing preferences and provider connection.</p><div className="settings-card"><div className="settings-icon"><Wifi/></div><div><b>Provider API</b><p>Configure an authorized server adapter using the deployment environment variables.</p><code>VITE_PROVIDER_API_BASE_URL</code></div><span className={catalogError ? "status-pill warn" : "status-pill"}>{catalogError ? "Needs setup" : "Checking"}</span></div><div className="settings-card"><div className="settings-icon"><ShieldCheck/></div><div><b>Privacy</b><p>Favorites and recently watched channels are stored locally in this browser.</p></div><span className="status-pill">Local only</span></div></section> :
+        {active === "settings" ? <section className="settings-page"><div className="eyebrow">PREFERENCES</div><h1>Settings</h1><p className="muted">Manage your local viewing preferences and provider connection.</p><div className="settings-card"><div className="settings-icon"><Upload/></div><div><b>Import Yacine TV channels</b><p>Choose the yacine_channels.json file exported by the Yacine TV plugin. The catalogue is saved in this browser and can be exported as M3U.</p><button className="btn btn-primary" onClick={() => importInputRef.current?.click()}>Choose JSON export</button></div></div><div className="settings-card"><div className="settings-icon"><Wifi/></div><div><b>Provider API</b><p>Configure an authorized server adapter using the deployment environment variables.</p><code>VITE_PROVIDER_API_BASE_URL</code></div><span className={catalogError ? "status-pill warn" : "status-pill"}>{catalogError ? "Needs setup" : "Checking"}</span></div><div className="settings-card"><div className="settings-icon"><ShieldCheck/></div><div><b>Privacy</b><p>Favorites and recently watched channels are stored locally in this browser.</p></div><span className="status-pill">Local only</span></div></section> :
         <>
           <section className="welcome"><div><div className="eyebrow"><span className="live-dot"/> YOUR LIVE TV HUB</div><h1>{active === "home" ? <>Entertainment, <span>all in one place.</span></> : sectionTitle}</h1><p>Discover your channels and jump straight into the action.</p></div><div className="welcome-art"><div className="art-ring ring-one"/><div className="art-ring ring-two"/><Tv2 size={78}/><span className="art-live">LIVE</span></div></section>
           {active === "home" && <section className="player-section"><div className="section-heading"><div><div className="eyebrow">NOW PLAYING</div><h2>Live player</h2></div>{selected && <span className="playing-label"><span className="live-dot"/> {selected.name}</span>}</div><Player source={currentSource} channelName={selected?.name} loading={loading} error={error} onRetry={() => selected && void play(selected)}/>{sources.length > 1 && <div className="source-row"><span>Available sources</span>{sources.map((s, i) => <button key={s.url} className={i === sourceIndex ? "source active" : "source"} onClick={() => setSourceIndex(i)}>{s.name || `Source ${i + 1}`}</button>)}</div>}</section>}
