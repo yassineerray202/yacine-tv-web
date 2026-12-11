@@ -65,9 +65,13 @@ def yacine_entries() -> list[dict]:
         if not category_id:
             continue
         category_name = clean(category.get("name"), "Yacine TV")
-        channels = yacine_api.data_list(
-            yacine_api.api_request(f"categories/{category_id}/channels")
-        )
+        try:
+            channels = yacine_api.data_list(
+                yacine_api.api_request(f"categories/{category_id}/channels")
+            )
+        except Exception as exc:
+            print(f"Skipping Yacine category {category_id}: {type(exc).__name__}")
+            continue
         for channel in channels:
             channel_id = str(channel.get("id") or "")
             if not channel_id:
