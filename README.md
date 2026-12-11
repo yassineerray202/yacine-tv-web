@@ -1,5 +1,7 @@
 # Yacine TV Web
 
+[Deploy the website and API on Render](https://render.com/deploy?repo=https://github.com/yassineerray202/yacine-tv-web) — review the Blueprint services and approve deployment in your Render account.
+
 A responsive live-TV website connected to a server-side Yacine API bridge. The bridge retrieves categories and channels, resolves stream sources when a channel is opened, proxies HLS requests with the source-provided headers, and exposes a live M3U playlist.
 
 ## Deploy the website and API
