@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Activity, ChevronRight, CircleHelp, Compass, FolderOpen, Heart, History, Home, LoaderCircle, MonitorPlay, Search, Settings, ShieldCheck, Tv2, Wifi, X } from "lucide-react";
+import { Activity, Download, ChevronRight, CircleHelp, Compass, FolderOpen, Heart, History, Home, LoaderCircle, MonitorPlay, Search, Settings, ShieldCheck, Tv2, Wifi, X } from "lucide-react";
 import Player from "./components/Player";
-import { provider } from "./lib/provider";
+import { provider, providerBaseUrl } from "./lib/provider";
 import { readState, recordRecent, toggleFavorite, writeState } from "./lib/storage";
 import type { Category, Channel, NavKey, StreamSource } from "./types";
 
@@ -70,7 +70,7 @@ export default function App() {
       <div className="sidebar-bottom"><div className="side-label">SYSTEM</div><button className={active === "settings" ? "nav-item active" : "nav-item"} onClick={() => setActive("settings")}><Settings size={18}/>Settings</button><div className="connection"><span className="live-dot"/> Provider connection <b>{catalogError ? "Setup needed" : categories.length ? "Connected" : "Not configured"}</b></div><div className="profile"><div className="avatar">Y</div><div><b>Yacine TV</b><small>Web edition</small></div></div></div>
     </aside>
     <main className="main">
-      <header className="topbar"><div className="breadcrumb">Workspace <ChevronRight size={14}/> <b>{sectionTitle}</b></div><div className="top-actions"><label className="searchbox"><Search size={17}/><input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search channels…"/>{search && <button onClick={() => setSearch("")}><X size={14}/></button>}<kbd>⌘ K</kbd></label><button className="icon-btn" title="Refresh catalogue" onClick={() => void loadCatalog()} disabled={refreshing}>{refreshing ? <LoaderCircle className="spin" size={18}/> : <Activity size={18}/>}</button></div></header>
+      <header className="topbar"><div className="breadcrumb">Workspace <ChevronRight size={14}/> <b>{sectionTitle}</b></div><div className="top-actions">{providerBaseUrl && <a className="icon-btn" title="Download live M3U playlist" href={`${providerBaseUrl}/playlist.m3u`} target="_blank" rel="noreferrer"><Download size={18}/></a>}<label className="searchbox"><Search size={17}/><input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search channels…"/>{search && <button onClick={() => setSearch("")}><X size={14}/></button>}<kbd>⌘ K</kbd></label><button className="icon-btn" title="Refresh catalogue" onClick={() => void loadCatalog()} disabled={refreshing}>{refreshing ? <LoaderCircle className="spin" size={18}/> : <Activity size={18}/>}</button></div></header>
       <div className="content">
         {active === "settings" ? <section className="settings-page"><div className="eyebrow">PREFERENCES</div><h1>Settings</h1><p className="muted">Manage your local viewing preferences and provider connection.</p><div className="settings-card"><div className="settings-icon"><Wifi/></div><div><b>Provider API</b><p>Configure an authorized server adapter using the deployment environment variables.</p><code>VITE_PROVIDER_API_BASE_URL</code></div><span className={catalogError ? "status-pill warn" : "status-pill"}>{catalogError ? "Needs setup" : "Checking"}</span></div><div className="settings-card"><div className="settings-icon"><ShieldCheck/></div><div><b>Privacy</b><p>Favorites and recently watched channels are stored locally in this browser.</p></div><span className="status-pill">Local only</span></div></section> :
         <>
