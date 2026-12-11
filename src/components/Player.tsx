@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import Hls from "hls.js";
+import dashjs from "dashjs";
 import { AlertCircle, Maximize2, Play, RotateCcw, Volume2 } from "lucide-react";
 import type { StreamSource } from "../types";
 
@@ -13,7 +14,16 @@ export default function Player({ source, channelName, loading, error, onRetry }:
     setPlaybackError("");
     if (!video || !source?.url) return;
     let hls: Hls | undefined;
-    if (video.canPlayType("application/vnd.apple.mpegurl")) video.src = source.url;
+    let dash: dashjs.MediaPlayerClass | undefined;
+    const sourcePath = (() => { try { return new URL(source.url).pathname.toLowerCase(); } catch { return source.url.toLowerCase(); } })();
+    const isDash = sourcePath.endsWith(".mpd") || sourcePath.includes(".mpd/");
+    if (isDash) {
+      dash = dashjs.MediaPlayer().create();
+      dash.initialize(video, source.url, false);
+      dash.on(dashjs.MediaPlayer.events.ERROR, (event: { error?: { message?: string } }) => {
+        setPlaybackError(event?.error?.message || "The MPEG-DASH stream could not be played. The source may have expired or be unavailable.");
+      });
+    } else if (video.canPlayType("application/vnd.apple.mpegurl")) video.src = source.url;
     else if (Hls.isSupported()) {
       hls = new Hls({
         enableWorker: true,
@@ -33,8 +43,8 @@ export default function Player({ source, channelName, loading, error, onRetry }:
         );
       });
     } else setPlaybackError("HLS playback is not supported by this browser.");
-    return () => { hls?.destroy(); video.pause(); video.removeAttribute("src"); video.load(); };
-  }, [source?.url]);
+    return () => { hls?.destroy(); dash?.reset(); video.pause(); video.removeAttribute("src"); video.load(); };
+  }, [source?.url, JSON.stringify(source?.headers || {})]);
   const fullscreen = () => { const el = videoRef.current; if (el?.requestFullscreen) void el.requestFullscreen(); };
   const message = error || playbackError;
   return <section className="player-shell">
