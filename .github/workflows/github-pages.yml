@@ -1,4 +1,4 @@
-name: Build and publish GitHub Pages playlist
+name: Refresh and publish M3U playlist
 
 on:
   workflow_dispatch:
@@ -7,30 +7,22 @@ on:
     paths:
       - "backend/**"
       - "scripts/**"
-      - "src/**"
-      - "public/**"
-      - "package.json"
-      - "package-lock.json"
-      - "vite.config.ts"
+      - "public/playlist.m3u"
       - ".github/workflows/github-pages.yml"
   schedule:
     - cron: "*/30 * * * *"
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
-  group: github-pages
-  cancel-in-progress: true
+  group: m3u-refresh
+  cancel-in-progress: false
 
 jobs:
-  build-and-deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -68,27 +60,3 @@ jobs:
             git commit -m "Refresh generated M3U playlist [skip ci]"
             git push
           fi
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-
-      - name: Build website
-        run: |
-          npm install
-          npm run build
-
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
-
-      - name: Upload website and playlist
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
