@@ -1,4 +1,4 @@
-name: Build
+name: Build and test
 on:
   push:
     branches: [main]
@@ -14,3 +14,8 @@ jobs:
           node-version: 20
       - run: npm install
       - run: npm run build
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r backend/requirements.txt
+      - run: python -m unittest discover -s backend -p "test_*.py"
