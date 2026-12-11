@@ -18,14 +18,14 @@ from fastapi.responses import PlainTextResponse, StreamingResponse
 
 from providers import ostora_live_entries, syria_live_entries
 
-BASE_KEY = os.getenv("YACINE_RESPONSE_KEY", "c!xZj+N9&G@Ev@vw")
+BASE_KEY = os.getenv("YACINE_RESPONSE_KEY") or "c!xZj+N9&G@Ev@vw"
 DEFAULT_BASES = [
     # Static endpoints referenced by the supplied CloudStream YacineTVProvider source.
     "https://def11.ycnapi.com/api",
     "https://deft.yacinelive.com/api",
 ]
 configured_base = os.getenv("YACINE_API_BASE_URL", "").strip().rstrip("/")
-fallbacks = [x.strip().rstrip("/") for x in os.getenv("YACINE_API_FALLBACKS", ",".join(DEFAULT_BASES)).split(",") if x.strip()]
+fallbacks = [x.strip().rstrip("/") for x in (os.getenv("YACINE_API_FALLBACKS") or ",".join(DEFAULT_BASES)).split(",") if x.strip()]
 API_BASES = ([configured_base] if configured_base else []) + [x for x in fallbacks if x != configured_base]
 TIMEOUT = float(os.getenv("YACINE_API_TIMEOUT", "15"))
 TOKEN_TTL = int(os.getenv("PLAYBACK_TOKEN_TTL", "3600"))
