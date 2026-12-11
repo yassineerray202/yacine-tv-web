@@ -2,7 +2,7 @@ import base64
 import json
 import unittest
 
-from main import data_list, decode_response, normalise_category, normalise_channel
+from main import API_BASES, data_list, decode_response, normalise_category, normalise_channel
 
 class ApiDecodeTests(unittest.TestCase):
     def test_decodes_timestamp_keyed_response(self):
@@ -21,6 +21,9 @@ class ApiDecodeTests(unittest.TestCase):
             normalise_channel({"id": 9, "name": "Channel 9", "logo": "logo.png"}, "4"),
             {"id": "9", "name": "Channel 9", "categoryId": "4", "logo": "logo.png"},
         )
+
+    def test_apk_discovered_api_host_is_in_candidates(self):
+        self.assertIn("https://def33.ycnapi.com/api", API_BASES)
 
 if __name__ == "__main__":
     unittest.main()
