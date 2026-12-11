@@ -20,7 +20,8 @@ from providers import ostora_live_entries, syria_live_entries
 
 BASE_KEY = os.getenv("YACINE_RESPONSE_KEY") or "c!xZj+N9&G@Ev@vw"
 DEFAULT_BASES = [
-    # Observed in the supplied CloudStream PCAP; channel endpoints returned fresh HLS URLs.
+    # Catalogue endpoints work over HTTPS; the captured channel-detail requests used HTTP.
+    "https://def90.ycnapi.com/api",
     "http://def90.ycnapi.com/api",
     "https://def11.ycnapi.com/api",
     "https://deft.yacinelive.com/api",
@@ -57,7 +58,14 @@ def decode_response(body: str, timestamp: str) -> dict[str, Any]:
 def api_request(path: str) -> dict[str, Any]:
     global active_base
     errors: list[str] = []
-    bases = ([active_base] if active_base else []) + [base for base in API_BASES if base != active_base]
+    # Match the CloudStream traffic: category/catalogue calls use HTTPS,
+    # while /channel/{id} stream-detail calls use HTTP on the observed host.
+    preferred_scheme = "http://" if path.lstrip("/").startswith("channel/") else "https://"
+    bases = []
+    if active_base and active_base.startswith(preferred_scheme):
+        bases.append(active_base)
+    bases.extend(base for base in API_BASES if base.startswith(preferred_scheme) and base not in bases)
+    bases.extend(base for base in API_BASES if base not in bases)
     for base in bases:
         try:
             response = session.get(f"{base}/{path.lstrip('/')}", timeout=TIMEOUT)
