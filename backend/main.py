@@ -247,7 +247,12 @@ def collect_yacine_entries(request: Request) -> list[dict[str, Any]]:
             channel = normalise_channel(raw_channel, category["id"])
             if not channel["id"]:
                 continue
-            streams = data_list(api_request(f"channel/{channel['id']}"))
+            try:
+                streams = data_list(api_request(f"channel/{channel['id']}"))
+            except Exception as exc:
+                # A single unavailable channel must not abort the entire playlist.
+                print(f"Skipping Yacine channel {channel['id']}: {type(exc).__name__}")
+                continue
             # Keep this playlist URL stable; /watch/{id} obtains a fresh source on every retry.
             usable = [
                 stream for stream in streams
