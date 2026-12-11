@@ -77,6 +77,9 @@ def yacine_entries() -> list[dict]:
                 yacine_api.api_request(f"channel/{channel_id}")
             )
             for index, stream in enumerate(streams, 1):
+                # Do not publish DRM-protected entries; this bridge only handles direct non-DRM streams.
+                if stream.get("drm"):
+                    continue
                 url = valid_url(stream.get("url"))
                 if not url:
                     continue
