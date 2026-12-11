@@ -20,8 +20,6 @@ from providers import ostora_live_entries, syria_live_entries
 
 BASE_KEY = os.getenv("YACINE_RESPONSE_KEY", "c!xZj+N9&G@Ev@vw")
 DEFAULT_BASES = [
-    # def33 was also observed in the supplied Yacine TV APK; retain it only as a tested candidate.
-    "https://def33.ycnapi.com/api",
     # Static endpoints referenced by the supplied CloudStream YacineTVProvider source.
     "https://def11.ycnapi.com/api",
     "https://deft.yacinelive.com/api",
