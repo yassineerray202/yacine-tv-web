@@ -134,6 +134,8 @@ def normalise_channel(item: dict[str, Any], category_id: str) -> dict[str, Any]:
 def normalise_streams(payload: Any, request: Request) -> list[dict[str, Any]]:
     streams = []
     for index, item in enumerate(data_list(payload), start=1):
+        if item.get("drm"):
+            continue
         url = clean_text(item.get("url")).replace("www.elahmad.coo", "www.elahmad.com")
         if not url.startswith(("http://", "https://")):
             continue
