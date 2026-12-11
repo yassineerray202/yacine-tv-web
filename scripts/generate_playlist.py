@@ -73,9 +73,14 @@ def yacine_entries() -> list[dict]:
             if not channel_id:
                 continue
             channel_name = clean(channel.get("name"), "Channel")
-            streams = yacine_api.data_list(
-                yacine_api.api_request(f"channel/{channel_id}")
-            )
+            try:
+                streams = yacine_api.data_list(
+                    yacine_api.api_request(f"channel/{channel_id}")
+                )
+            except Exception as exc:
+                # Some channel IDs can be unavailable; continue collecting the rest.
+                print(f"Skipping Yacine channel {channel_id}: {type(exc).__name__}")
+                continue
             for index, stream in enumerate(streams, 1):
                 # Do not publish DRM-protected entries; this bridge only handles direct non-DRM streams.
                 if stream.get("drm"):
