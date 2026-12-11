@@ -31,7 +31,7 @@ class ApiDecodeTests(unittest.TestCase):
         request = Request({
             "type": "http", "method": "GET", "scheme": "https",
             "server": ("site.example", 443), "client": ("127.0.0.1", 1234),
-            "headers": [(b"host", b"site.example")], "query_string": b"",
+            "headers": [(b"host", b"site.example")], "path": "/", "raw_path": b"/", "query_string": b"",
         })
         manifest = '<MPD xmlns="urn:mpeg:dash:schema:mpd:2011"><Period><AdaptationSet><Representation><SegmentTemplate media="seg-$Number$.m4s" initialization="init.mp4"/></Representation></AdaptationSet></Period></MPD>'
         rewritten = rewrite_dash_manifest(manifest, "https://cdn.example/live/index.mpd", {"Referer": "https://site.example/"}, request)
