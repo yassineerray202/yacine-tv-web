@@ -1,45 +1,26 @@
 # Yacine TV Web
+A responsive live-TV frontend with a channel-import, M3U generation and scheduled stream-check pipeline.
 
-A responsive live-TV web frontend with a provider adapter, HLS playback, channel catalogue, search, favorites, and recently watched history.
+## Import real channels
+1. In the Yacine TV plugin settings, choose **تصدير القنوات بصيغة JSON**.
+2. Save the generated `yacine_channels.json`.
+3. Replace `data/yacine_channels.json` in this repository with that export and commit it.
+4. The site reads `public/channels.json`; the workflow generates `public/yacine.m3u`.
 
-## Important source-analysis boundary
+The ZIP contains the export-capable plugin source, not the JSON file generated when you run its export action.
 
-The supplied Android provider source describes a dynamic catalogue and playback-time stream resolution. It does not contain a static channel list or permanent stream URLs. This repository therefore starts with an honest empty state and does not invent channels.
+## Two-hour monitoring and automatic renewal
+GitHub Actions runs every two hours. It checks stream URLs with a small ranged HTTP GET, follows redirects, records online/offline status, and regenerates the M3U.
 
-The browser app is intentionally **not** an implementation of the Android app's private API protocol, embedded app identity, obfuscated response decoder, or app-identity-based remote configuration discovery. Connect a server-side adapter only to an API you own or are authorized to use. Keep provider credentials on the server; do not place private credentials in Vite variables.
+A dead/expired URL cannot be renewed merely by testing it. To replace expired URLs automatically, add a repository secret named `CHANNEL_REFRESH_FEED_URL` pointing to an endpoint you own or are authorized to use. It must return a fresh `yacine-channel-export` JSON document with the same categories/channels/streams structure as the plugin export. The workflow imports that feed before checking links. Without it, the workflow can detect failures but cannot mint new tokens or discover fresh URLs.
 
-## Stack
+This project does not impersonate a private mobile app, bypass DRM, or defeat provider access controls. Keep credentials in GitHub Secrets. Do not commit secrets.
 
-- React + TypeScript + Vite
-- hls.js with native HLS fallback
-- Optional Supabase integration (schema provided; local favorites/history work without it)
+## M3U
+Generated playlist: `/yacine.m3u`. It includes EXTHTTP and VLC header directives where supplied; support varies by IPTV player. Streams requiring unsupported custom headers need an authorized server-side proxy.
 
-## Run locally
-
+## Local development
 ```bash
 npm install
-cp .env.example .env
 npm run dev
 ```
-
-## Provider adapter contract
-
-Configure `VITE_PROVIDER_API_BASE_URL` to point to your own backend that exposes:
-
-- `GET /categories` → `{ "data": [{ "id": "sports", "name": "Sports" }] }`
-- `GET /categories/:id/channels` → `{ "data": [{ "id": "channel-id", "name": "Channel", "categoryId": "sports", "logo": "https://..." }] }`
-- `GET /channels/:id/stream` → `{ "data": [{ "name": "Primary", "url": "https://...m3u8", "headers": {} }] }`
-
-The server should validate authorization, fetch fresh playback URLs when a user selects a channel, apply only permitted request headers, and return authorized HLS URLs. Do not expose secrets in the browser. Configure CORS for your web origin. The frontend currently expects the stream URL to be directly playable by the browser; if upstream requires secret headers or server-side session handling, proxy it through your authorized backend.
-
-## Supabase (optional)
-
-See `supabase/schema.sql` for tables and starter RLS policies. The current app stores favorites and history in browser localStorage; Supabase persistence can be wired in as a follow-up without blocking the UI.
-
-## Deploy
-
-Build with `npm run build`, then deploy the `dist` directory to Vercel, Netlify, or another static host. Set the provider base URL in the hosting environment.
-
-## Current status
-
-This is the initial application scaffold and UI implementation. It has not yet been connected to a live authorized provider API, and live playback cannot be verified until that backend is configured.
