@@ -6,6 +6,7 @@ import os
 import re
 import secrets
 import time
+import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from typing import Any
 from urllib.parse import urljoin
@@ -147,6 +148,36 @@ def normalise_streams(payload: Any, request: Request) -> list[dict[str, Any]]:
         })
     return streams
 
+def rewrite_dash_manifest(text: str, upstream_url: str, headers: dict[str, str], request: Request) -> str:
+    """Rewrite DASH BaseURL references so segments use the same header-aware proxy."""
+    try:
+        root = ET.fromstring(text)
+    except ET.ParseError as exc:
+        raise HTTPException(status_code=502, detail=f"Invalid DASH manifest: {exc}")
+
+    base_nodes = root.findall(".//{*}BaseURL")
+    if not base_nodes:
+        token = register_playback(urljoin(upstream_url, "./"), headers)
+        namespace = root.tag.split("}")[0] + "}" if "}" in root.tag else ""
+        base = ET.Element(namespace + "BaseURL")
+        base.text = public_url(request, f"play/{token}/")
+        root.insert(0, base)
+    else:
+        for node in base_nodes:
+            raw = (node.text or "").strip()
+            absolute = urljoin(upstream_url, raw or "./")
+            token = register_playback(absolute, headers)
+            node.text = public_url(request, f"play/{token}/")
+
+    for element in root.iter():
+        for attribute in ("media", "initialization", "sourceURL", "href"):
+            value = element.attrib.get(attribute)
+            if value and value.startswith(("http://", "https://")):
+                token = register_playback(value, headers)
+                element.attrib[attribute] = public_url(request, f"play/{token}")
+    return ET.tostring(root, encoding="unicode", xml_declaration=True)
+
+
 def rewrite_manifest(text: str, upstream_url: str, headers: dict[str, str], request: Request) -> str:
     def proxied(uri: str) -> str:
         absolute = urljoin(upstream_url, uri.strip())
@@ -244,14 +275,16 @@ def playlist(request: Request) -> PlainTextResponse:
     return PlainTextResponse("\n".join(lines) + "\n", media_type="audio/x-mpegurl")
 
 @app.api_route("/play/{token}", methods=["GET", "HEAD"])
-def play(token: str, request: Request):
+@app.api_route("/play/{token}/{subpath:path}", methods=["GET", "HEAD"])
+def play(token: str, request: Request, subpath: str = ""):
     target = get_target(token)
+    target_url = urljoin(target.url, subpath) if subpath else target.url
     headers = dict(target.headers)
     range_header = request.headers.get("range")
     if range_header:
         headers["Range"] = range_header
     try:
-        upstream = session.get(target.url, headers=headers, stream=True, allow_redirects=True, timeout=(10, 30))
+        upstream = session.get(target_url, headers=headers, params=request.query_params, stream=True, allow_redirects=True, timeout=(10, 30))
         upstream.raise_for_status()
     except requests.RequestException:
         raise HTTPException(status_code=502, detail="The upstream stream could not be opened.")
@@ -262,7 +295,8 @@ def play(token: str, request: Request):
         or ".m3u8" in upstream.url.lower()
         or ".m3u" in upstream.url.lower()
     )
-    if is_manifest and request.method != "HEAD":
+    is_dash_manifest = "dash+xml" in content_type.lower() or upstream.url.lower().split("?")[0].endswith(".mpd")
+    if (is_manifest or is_dash_manifest) and request.method != "HEAD":
         body = upstream.content
         upstream.close()
         if len(body) > 4 * 1024 * 1024:
@@ -271,6 +305,9 @@ def play(token: str, request: Request):
             text = body.decode("utf-8-sig")
         except UnicodeDecodeError:
             raise HTTPException(status_code=502, detail="The upstream playlist is not valid UTF-8.")
+        if is_dash_manifest:
+            rewritten = rewrite_dash_manifest(text, upstream.url, target.headers, request)
+            return PlainTextResponse(rewritten, media_type="application/dash+xml")
         rewritten = rewrite_manifest(text, upstream.url, target.headers, request)
         return PlainTextResponse(rewritten, media_type="application/vnd.apple.mpegurl")
 
