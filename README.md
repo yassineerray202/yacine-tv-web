@@ -1,26 +1,63 @@
 # Yacine TV Web
-A responsive live-TV frontend with a channel-import, M3U generation and scheduled stream-check pipeline.
 
-## Import real channels
-1. In the Yacine TV plugin settings, choose **تصدير القنوات بصيغة JSON**.
-2. Save the generated `yacine_channels.json`.
-3. Replace `data/yacine_channels.json` in this repository with that export and commit it.
-4. The site reads `public/channels.json`; the workflow generates `public/yacine.m3u`.
+A responsive live-TV website connected to a server-side Yacine API bridge. The bridge retrieves categories and channels, resolves stream sources when a channel is opened, proxies HLS requests with the source-provided headers, and exposes a live M3U playlist.
 
-The ZIP contains the export-capable plugin source, not the JSON file generated when you run its export action.
+## Deploy the website and API
 
-## Two-hour monitoring and automatic renewal
-GitHub Actions runs every two hours. It checks stream URLs with a small ranged HTTP GET, follows redirects, records online/offline status, and regenerates the M3U.
+1. Fork or connect this repository to your Render account.
+2. In Render, choose **New → Blueprint** and select this repository. Render reads `render.yaml` and creates both the Python API service and the static website.
+3. Wait for both services to finish deploying.
+4. Open the API service health page at `/health`, then test `/health/upstream`.
+5. Open the website service URL. The categories and channels should load from the upstream API when that service is reachable.
+6. Use the download icon in the website header or open the API service's `/playlist.m3u` endpoint.
 
-A dead/expired URL cannot be renewed merely by testing it. To replace expired URLs automatically, add a repository secret named `CHANNEL_REFRESH_FEED_URL` pointing to an endpoint you own or are authorized to use. It must return a fresh `yacine-channel-export` JSON document with the same categories/channels/streams structure as the plugin export. The workflow imports that feed before checking links. Without it, the workflow can detect failures but cannot mint new tokens or discover fresh URLs.
+## API integration
 
-This project does not impersonate a private mobile app, bypass DRM, or defeat provider access controls. Keep credentials in GitHub Secrets. Do not commit secrets.
+The backend follows the public `aimadnet/yacinetv-api` wrapper's documented routes:
 
-## M3U
-Generated playlist: `/yacine.m3u`. It includes EXTHTTP and VLC header directives where supplied; support varies by IPTV player. Streams requiring unsupported custom headers need an authorized server-side proxy.
+- `GET /categories`
+- `GET /categories/{id}/channels`
+- `GET /channel/{id}`
+
+The upstream API returns a Base64-encoded response with a timestamp header. The bridge decodes the response server-side so the browser does not need to know the upstream response key. It tries the known static API hosts in order; it does **not** impersonate the Android app, call Firebase Remote Config, or bypass DRM.
+
+You can override the upstream host in the Render API service environment:
+- `YACINE_API_BASE_URL` — optional primary API base URL, including `/api`.
+- `YACINE_API_FALLBACKS` — comma-separated fallback base URLs.
+- `YACINE_API_TIMEOUT` — upstream request timeout in seconds.
+
+Default candidates are the known v3/default and fallback hosts from the inspected provider source. The legacy HTTP host is last because it does not provide transport encryption.
+
+## Playback and M3U
+
+The API bridge creates short-lived playback tokens and proxies the stream requests server-side. This allows it to attach source-provided headers and rewrite HLS playlist segment/key URLs through the same proxy. Tokens expire after one hour by default; reload a channel or fetch a fresh M3U playlist to obtain new ones.
+
+- Website player: selects a channel, requests fresh stream sources, then plays the proxy URL.
+- M3U: `/playlist.m3u` resolves all categories/channels and returns a generated playlist.
+- The playlist is dynamic; it is not a static file committed to GitHub.
+
+For a multi-instance deployment, configure shared token storage before scaling beyond one API instance. The current in-memory token registry is intended for a single API instance.
 
 ## Local development
+
+Frontend:
 ```bash
 npm install
-npm run dev
+VITE_PROVIDER_API_BASE_URL=http://localhost:8000 npm run dev
 ```
+
+Backend:
+```bash
+cd backend
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8000
+```
+
+Run backend unit tests:
+```bash
+python -m unittest discover -s backend -p "test_*.py"
+```
+
+## Important limitations
+
+This repository cannot guarantee that the upstream Yacine API remains online or that every stream is authorized, available, or compatible with every IPTV player. The API health endpoint is the definitive runtime check after deployment. No stream link can be renewed if the upstream API stops providing it.
