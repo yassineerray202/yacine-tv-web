@@ -20,7 +20,7 @@ jobs:
           node-version: 20
       - uses: actions/configure-pages@v5
         with:
-          enablement: true
+          enablement: false
       - run: npm install
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
