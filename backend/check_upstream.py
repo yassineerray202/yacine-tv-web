@@ -1,4 +1,7 @@
+from fastapi import HTTPException
+
 from main import api_request, data_list
+
 
 def main() -> None:
     categories = data_list(api_request("categories"))
@@ -7,26 +10,43 @@ def main() -> None:
     if not categories:
         raise SystemExit("The upstream API returned no categories.")
 
-    first_category = categories[0]
-    category_id = str(first_category.get("id", ""))
-    if not category_id:
-        raise SystemExit("The first category has no ID.")
+    tested = 0
+    failures = 0
+    for category in categories:
+        category_id = str(category.get("id", ""))
+        if not category_id:
+            continue
+        try:
+            channels = data_list(api_request(f"categories/{category_id}/channels"))
+        except Exception as exc:
+            print(f"Skipping unavailable category {category_id}: {type(exc).__name__}")
+            continue
+        for channel in channels:
+            channel_id = str(channel.get("id", ""))
+            if not channel_id:
+                continue
+            tested += 1
+            try:
+                streams = data_list(api_request(f"channel/{channel_id}"))
+            except Exception as exc:
+                failures += 1
+                print(f"Channel {channel_id} unavailable: {type(exc).__name__}")
+                continue
+            playable = [
+                item for item in streams
+                if not item.get("drm")
+                and str(item.get("url", "")).startswith(("http://", "https://"))
+            ]
+            if playable:
+                print(f"PASS: channel {channel_id} returned {len(playable)} non-DRM stream source(s).")
+                print(f"Tested channels: {tested}; unavailable channels skipped: {failures}")
+                return
 
-    channels = data_list(api_request(f"categories/{category_id}/channels"))
-    print(f"Channels in first category: {len(channels)}")
-    if not channels:
-        raise SystemExit("The API returned categories, but no channels in the first category.")
+    raise SystemExit(
+        f"No non-DRM stream source was returned after testing {tested} channels "
+        f"({failures} unavailable)."
+    )
 
-    channel_id = str(channels[0].get("id", ""))
-    if not channel_id:
-        raise SystemExit("The first channel has no ID.")
-
-    streams = data_list(api_request(f"channel/{channel_id}"))
-    print(f"Stream sources for first channel: {len(streams)}")
-    if not streams:
-        raise SystemExit("The API returned channels, but no stream sources for the first channel.")
-
-    print("PASS: categories, channels, and channel stream details are reachable.")
 
 if __name__ == "__main__":
     main()
