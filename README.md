@@ -28,7 +28,7 @@ You can override the upstream host in the Render API service environment:
 - `YACINE_API_FALLBACKS` — comma-separated fallback base URLs.
 - `YACINE_API_TIMEOUT` — upstream request timeout in seconds.
 
-Default candidates are the known v3/default and fallback hosts from the inspected provider source. The legacy HTTP host is last because it does not provide transport encryption.
+Default candidates include `def33.ycnapi.com` (a host string found in the uploaded Yacine TV Black v3.4 APK), the v3/default host, and the fallback hosts from the inspected provider source. The APK string is only a candidate: it has not yet been verified as a live API endpoint. The legacy HTTP host is last because it does not provide transport encryption.
 
 ## Playback and M3U
 
