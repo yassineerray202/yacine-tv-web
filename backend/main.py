@@ -32,7 +32,7 @@ TIMEOUT = float(os.getenv("YACINE_API_TIMEOUT", "15"))
 TOKEN_TTL = int(os.getenv("PLAYBACK_TOKEN_TTL", "3600"))
 
 session = requests.Session()
-session.headers.update({"User-Agent": "okhttp/4.12.0", "Accept": "application/json"})
+session.headers.update({"User-Agent": "okhttp/4.12.0", "Accept": "application/json", "Accept-Encoding": "gzip"})
 
 @dataclass
 class PlaybackTarget:
