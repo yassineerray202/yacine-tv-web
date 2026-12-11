@@ -130,7 +130,7 @@ export default function App() {
     for (const channel of channels) {
       for (const [index, stream] of (channel.streams || []).entries()) {
         const clean = (value: string) => value.replace(/[\r\n"]/g, " ").trim();
-        const displayName = channel.streams?.length > 1 ? channel.name + " - " + (stream.name || "Source " + (index + 1)) : channel.name;
+        const displayName = (channel.streams?.length ?? 0) > 1 ? channel.name + " - " + (stream.name || "Source " + (index + 1)) : channel.name;
         lines.push("#EXTINF:-1 tvg-id=" + JSON.stringify(clean(channel.id)) + " tvg-name=" + JSON.stringify(clean(channel.name)) + " tvg-logo=" + JSON.stringify(clean(channel.logo || "")) + " group-title=" + JSON.stringify(clean(currentCategory(channel.categoryId))) + "," + clean(displayName));
         for (const [key, value] of Object.entries(stream.headers || {})) {
           const header = String(value).replace(/[\r\n]/g, " ");
