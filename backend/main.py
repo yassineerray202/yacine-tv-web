@@ -20,7 +20,8 @@ from providers import ostora_live_entries, syria_live_entries
 
 BASE_KEY = os.getenv("YACINE_RESPONSE_KEY") or "c!xZj+N9&G@Ev@vw"
 DEFAULT_BASES = [
-    # Static endpoints referenced by the supplied CloudStream YacineTVProvider source.
+    # Observed in the supplied CloudStream PCAP; channel endpoints returned fresh HLS URLs.
+    "https://def90.ycnapi.com/api",
     "https://def11.ycnapi.com/api",
     "https://deft.yacinelive.com/api",
 ]
@@ -247,22 +248,48 @@ def collect_yacine_entries(request: Request) -> list[dict[str, Any]]:
             if not channel["id"]:
                 continue
             streams = data_list(api_request(f"channel/{channel['id']}"))
-            for index, stream in enumerate(streams, start=1):
-                source_url = clean_text(stream.get("url")).replace("www.elahmad.coo", "www.elahmad.com")
-                if not source_url.startswith(("http://", "https://")):
-                    continue
-                token = register_playback(source_url, clean_headers(stream.get("headers")))
+            # Keep this playlist URL stable; /watch/{id} obtains a fresh source on every retry.
+            usable = [
+                stream for stream in streams
+                if not stream.get("drm")
+                and clean_text(stream.get("url")).startswith(("http://", "https://"))
+            ]
+            for index, stream in enumerate(usable, start=1):
                 entries.append({
                     "provider": "Yacine TV",
                     "id": channel["id"],
-                    "name": clean_text(channel["name"], "Channel") if len(streams) == 1 else
+                    "name": clean_text(channel["name"], "Channel") if len(usable) == 1 else
                             clean_text(channel["name"], "Channel") + " - " + clean_text(stream.get("name"), f"Server {index}"),
                     "group": category["name"],
                     "logo": clean_text(channel.get("logo")),
-                    "url": public_url(request, f"play/{token}"),
+                    "url": public_url(request, f"watch/{channel['id']}"),
                     "headers": {},
                 })
     return entries
+
+
+@app.api_route("/watch/{channel_id}", methods=["GET", "HEAD"])
+def watch_channel(channel_id: str, request: Request):
+    """Resolve a fresh provider URL on every playback attempt, then proxy it."""
+    payload = api_request(f"channel/{channel_id}")
+    candidates = data_list(payload)
+    errors: list[str] = []
+    for stream in candidates:
+        # Do not attempt DRM-protected streams or bypass their protection.
+        if stream.get("drm"):
+            continue
+        source_url = clean_text(stream.get("url")).replace("www.elahmad.coo", "www.elahmad.com")
+        if not source_url.startswith(("http://", "https://")):
+            continue
+        token = register_playback(source_url, clean_headers(stream.get("headers")))
+        try:
+            return play(token, request)
+        except HTTPException as exc:
+            errors.append(str(exc.detail)[:160])
+    detail = "No playable non-DRM stream source was returned for this channel."
+    if errors:
+        detail += " Source errors: " + " | ".join(errors)
+    raise HTTPException(status_code=502, detail=detail)
 
 
 @app.get("/providers")
