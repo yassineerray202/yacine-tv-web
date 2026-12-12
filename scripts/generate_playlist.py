@@ -171,7 +171,14 @@ def main() -> None:
 
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    # Also publish a plain M3U variant for players that reject VLC-only options.
+    smarters_output = ROOT / "public" / "smarters.m3u"
+    smarters_lines = [line for line in lines if not line.startswith("#EXTVLCOPT:")]
+    smarters_output.write_text("\n".join(smarters_lines) + "\n", encoding="utf-8")
+
     print(f"Published playlist data: {len(unique)} unique streams -> {output}")
+    print(f"Published Smarters-compatible M3U -> {smarters_output}")
     if failures:
         print("Some providers failed; successful provider results were retained: " + " | ".join(failures))
 
