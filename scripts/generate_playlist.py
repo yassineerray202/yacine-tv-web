@@ -45,7 +45,7 @@ def valid_stream_url(value: object) -> str:
     return url
 
 
-def add_entry(lines: list[str], item: dict) -> None:
+def add_entry(lines: list[str], item: dict, include_vlc_options: bool = True) -> None:
     url = valid_stream_url(item.get("url"))
     if not url:
         return
@@ -58,7 +58,7 @@ def add_entry(lines: list[str], item: dict) -> None:
         f'tvg-logo="{logo}" group-title="{group}",{name}'
     )
     headers = item.get("headers") if isinstance(item.get("headers"), dict) else {}
-    for key, value in headers.items():
+    for key, value in (headers.items() if include_vlc_options else []):
         key_lower = str(key).lower()
         header_value = clean(value)
         if key_lower == "user-agent":
@@ -178,8 +178,18 @@ def main() -> None:
     smarters_output = ROOT / "public" / "smarters.m3u"
     smarters_output.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
+    # OTTPlayer gets a separate clean M3U without VLC-only directives.
+    # Stream playback can still depend on whether OTTPlayer supports the
+    # upstream provider's required HTTP headers.
+    ottplayer_lines = ["#EXTM3U"]
+    for item in unique.values():
+        add_entry(ottplayer_lines, item, include_vlc_options=False)
+    ottplayer_output = ROOT / "public" / "ottplayer.m3u"
+    ottplayer_output.write_text("\n".join(ottplayer_lines) + "\n", encoding="utf-8")
+
     print(f"Published playlist data: {len(unique)} unique streams -> {output}")
     print(f"Published Smarters-compatible M3U -> {smarters_output}")
+    print(f"Published OTTPlayer clean M3U -> {ottplayer_output}")
     if failures:
         print("Some providers failed; successful provider results were retained: " + " | ".join(failures))
 
