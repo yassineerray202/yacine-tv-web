@@ -10,7 +10,7 @@ on:
       - "public/playlist.m3u"
       - ".github/workflows/github-pages.yml"
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "*/10 * * * *"
 
 permissions:
   contents: write
