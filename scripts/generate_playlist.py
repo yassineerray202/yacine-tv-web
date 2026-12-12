@@ -8,8 +8,9 @@ from __future__ import annotations
 
 import re
 import sys
+import time
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 BACKEND = ROOT / "backend"
@@ -29,8 +30,23 @@ def valid_url(value: object) -> str:
     return url if parsed.scheme in ("http", "https") and parsed.netloc else ""
 
 
+def valid_stream_url(value: object) -> str:
+    """Reject expired signed URLs instead of publishing dead sports links."""
+    url = valid_url(value)
+    if not url:
+        return ""
+    expiry_values = parse_qs(urlparse(url).query).get("e", [])
+    if expiry_values:
+        try:
+            if int(expiry_values[0]) <= int(time.time()) + 120:
+                return ""
+        except (TypeError, ValueError):
+            pass
+    return url
+
+
 def add_entry(lines: list[str], item: dict) -> None:
-    url = valid_url(item.get("url"))
+    url = valid_stream_url(item.get("url"))
     if not url:
         return
     name = clean(item.get("name"), "Live channel")
@@ -83,7 +99,7 @@ def yacine_entries() -> list[dict]:
                 continue
             usable = [
                 stream for stream in streams
-                if not stream.get("drm") and valid_url(stream.get("url"))
+                if not stream.get("drm") and valid_stream_url(stream.get("url"))
             ]
             for index, stream in enumerate(usable, 1):
                 stream_name = clean(stream.get("name"), f"Source {index}")
@@ -94,7 +110,7 @@ def yacine_entries() -> list[dict]:
                     "name": display,
                     "group": category_name,
                     "logo": channel.get("logo"),
-                    "url": valid_url(stream.get("url")),
+                    "url": valid_stream_url(stream.get("url")),
                     "headers": stream.get("headers") if isinstance(stream.get("headers"), dict) else {},
                 })
     return result
@@ -130,7 +146,7 @@ def main() -> None:
 
     unique: dict[str, dict] = {}
     for item in entries:
-        url = valid_url(item.get("url"))
+        url = valid_stream_url(item.get("url"))
         if url:
             unique.setdefault(url, item)
 
