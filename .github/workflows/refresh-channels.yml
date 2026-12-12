@@ -47,5 +47,6 @@ jobs:
           git add public/channels.json public/yacine.m3u data/channel_status.json public/playlist.m3u public/smarters.m3u
           if ! git diff --cached --quiet; then
             git commit -m "chore: refresh channel catalogue and M3U"
+            git pull --rebase origin main
             git push
           fi
