@@ -1,65 +1,57 @@
 # Yacine TV Web — refreshable M3U
 
-This repository generates a fresh M3U from the Yacine TV plugin API and publishes the result as a normal GitHub file. No JSON export file is needed.
+This repository contains a GitHub Pages website, a static M3U snapshot generator, and a FastAPI playback bridge.
 
-## M3U URL
+## Important: which playlist should I use?
 
-Use this stable playlist URL in your IPTV player:
-
-```
-https://raw.githubusercontent.com/yassineerray202/yacine-tv-web/main/public/playlist.m3u
-```
-
-The file is refreshed automatically every 30 minutes and can be refreshed manually from **GitHub → Actions → Refresh and publish M3U playlist → Run workflow**.
-
-The latest committed file is a real generated playlist, not a placeholder. The current generated snapshot contains 270 channel entries with stream URLs and the provider-supplied Referer/User-Agent headers.
-
-## How refresh works
-
-1. GitHub Actions reads the current Yacine categories.
-2. It requests each category's channels.
-3. It requests current stream sources for each channel.
-4. It keeps only HTTP(S), non-DRM sources and preserves the headers returned by the provider.
-5. It writes `public/playlist.m3u` and commits the refreshed file.
-6. Your IPTV player keeps using the same raw GitHub playlist URL; reload the playlist to fetch the latest snapshot.
-
-The stream links observed in the supplied CloudStream capture include expiry timestamps. The scheduled refresh replaces those links before their observed five-hour expiry window.
-
-## Per-channel retry refresh
-
-The FastAPI backend also has a stable Yacine URL:
+The GitHub-hosted M3U is a **static snapshot**:
 
 ```
-https://YOUR-API-HOST/watch/CHANNEL_ID
+https://raw.githubusercontent.com/yassineerray202/yacine-tv-web/main/public/smarters.m3u
 ```
 
-Every playback attempt requests a fresh stream URL and headers from the Yacine API. It skips DRM-marked sources and tries another returned non-DRM source if the first source fails before playback begins. The dynamic backend playlist is:
+It contains provider-returned stream URLs and VLC header directives when supplied. A successful playlist refresh does **not** prove that every upstream stream can be opened by VLC. Some upstreams may reject direct player requests or require headers/redirect handling that a static M3U cannot reliably provide.
+
+For channels that require provider headers or fresh signed URLs, use the **dynamic backend playlist** after deploying the Render Blueprint:
 
 ```
 https://YOUR-API-HOST/playlist.m3u?provider=yacine
 ```
 
-This immediate per-channel refresh requires the FastAPI service to be deployed using `render.yaml`. GitHub raw file hosting is static and cannot run the `/watch/{channel_id}` endpoint.
+The backend resolves a fresh non-DRM source when VLC opens a channel, sends the provider headers upstream, and rewrites HLS/DASH manifest references through the proxy. It does not bypass DRM or paid protections.
 
-## CloudStream capture findings
+## Deploy the playback backend
 
-The supplied PCAP showed the plugin using `def90.ycnapi.com`. Catalogue requests use HTTPS, while channel-detail requests use HTTP. The bridge now follows that split and uses the same OkHttp User-Agent and gzip request encoding observed in the capture.
+1. Open the repository in GitHub and choose **Deploy to Render** / create a new Blueprint from this repository.
+2. Render reads `render.yaml` and creates the FastAPI service and static website.
+3. Wait for the `yacine-tv-api` service to finish deploying.
+4. Copy its public service URL (for example, `https://your-api-name.onrender.com`).
+5. Check `https://YOUR-API-HOST/health`, then `https://YOUR-API-HOST/health/upstream`.
+6. Add `https://YOUR-API-HOST/playlist.m3u?provider=yacine` to VLC.
 
-The capture also showed Yacine channel IDs including 1424–1429. The generator discovers the full catalogue from the API rather than hardcoding those IDs.
+The free Render web service may sleep when idle, so its first request can take longer while it wakes. The backend URL must be a real deployed Render URL; GitHub Pages and raw GitHub URLs cannot execute FastAPI routes.
 
-## Current provider coverage
+## Static playlist refresh
 
-- **Yacine TV:** Generated from the plugin API. The latest verified generator run produced 270 unique M3U entries.
-- **Ostora:** Not included until a current authorized Xtream-compatible account is configured with `OSTORA_XTREAM_BASE_URL`, `OSTORA_XTREAM_USERNAME`, and `OSTORA_XTREAM_PASSWORD`.
-- **Syria Live:** Only public direct HLS/DASH links are included. Protected or signed player configurations are not decoded or bypassed.
+GitHub Actions refreshes the static M3U snapshot on its 10-minute schedule and after relevant source-code changes. You can also run **Check and refresh channel links** manually from the repository's Actions tab.
 
-## Manual refresh
+Refresh workflow success means the catalogue was fetched and the generated files were committed. It is not a live playback test.
 
-1. Open the repository's **Actions** tab.
-2. Select **Refresh and publish M3U playlist**.
-3. Press **Run workflow**.
-4. Wait for the run to finish, then reload the same raw M3U URL in your IPTV player.
+## Backend endpoints
 
-## Important limitation
+- `/health` — confirms the service is running.
+- `/health/upstream` — checks whether the Yacine catalogue API can be reached.
+- `/categories` and `/categories/{id}/channels` — catalogue.
+- `/channel/{id}` — current non-DRM stream sources.
+- `/watch/{id}` — stable per-channel URL; resolves a fresh source for each open/retry.
+- `/playlist.m3u?provider=yacine` — dynamic playlist using the playback proxy.
 
-A static M3U file cannot detect a playback failure inside an IPTV player. It refreshes on the 30-minute schedule or when the workflow is run manually. For per-channel refresh every time the player retries, deploy the FastAPI backend and use its dynamic playlist URL.
+## Provider behaviour and limitations
+
+- **Yacine TV:** discovered from the configured plugin API; DRM-marked sources are skipped.
+- **Ostora:** requires an authorized Xtream-compatible account configured through Render environment variables.
+- **Syria Live:** only publicly exposed direct HLS/DASH media URLs are supported; protected or obfuscated player flows are not decoded.
+
+## Troubleshooting VLC
+
+If VLC says “Your input can't be opened” for the static GitHub playlist, first test the dynamic Render playlist. If the dynamic playlist also fails, check `/health/upstream` and inspect the VLC error log for the HTTP status returned by the upstream. Do not assume a successful GitHub Actions refresh means a channel is playable.
