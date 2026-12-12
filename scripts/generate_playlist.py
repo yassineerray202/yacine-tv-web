@@ -1,14 +1,11 @@
 #!/usr/bin/env python3
-"""Generate a static M3U snapshot with fresh URLs from the provider API.
+"""Generate a static M3U snapshot with fresh non-DRM URLs.
 
-GitHub Pages cannot execute a playback proxy. This snapshot is refreshed every
-five minutes; the FastAPI service also offers stable /watch URLs that resolve a
-fresh upstream URL whenever a channel is opened or retried.
-No DRM is bypassed and no stream signatures are forged.
+If every provider fails or returns no streams, retain the last known-good
+playlist instead of replacing it with an empty file.
 """
 from __future__ import annotations
 
-import os
 import re
 import sys
 from pathlib import Path
@@ -82,25 +79,22 @@ def yacine_entries() -> list[dict]:
                     yacine_api.api_request(f"channel/{channel_id}")
                 )
             except Exception as exc:
-                # Some channel IDs can be unavailable; continue collecting the rest.
                 print(f"Skipping Yacine channel {channel_id}: {type(exc).__name__}")
                 continue
-            for index, stream in enumerate(streams, 1):
-                # Do not publish DRM-protected entries; this bridge only handles direct non-DRM streams.
-                if stream.get("drm"):
-                    continue
-                url = valid_url(stream.get("url"))
-                if not url:
-                    continue
+            usable = [
+                stream for stream in streams
+                if not stream.get("drm") and valid_url(stream.get("url"))
+            ]
+            for index, stream in enumerate(usable, 1):
                 stream_name = clean(stream.get("name"), f"Source {index}")
-                display = channel_name if len(streams) == 1 else f"{channel_name} - {stream_name}"
+                display = channel_name if len(usable) == 1 else f"{channel_name} - {stream_name}"
                 result.append({
                     "provider": "Yacine TV",
                     "id": channel_id,
                     "name": display,
                     "group": category_name,
                     "logo": channel.get("logo"),
-                    "url": url,
+                    "url": valid_url(stream.get("url")),
                     "headers": stream.get("headers") if isinstance(stream.get("headers"), dict) else {},
                 })
     return result
@@ -134,24 +128,36 @@ def main() -> None:
         failures.append("Syria Live: " + str(exc)[:240])
         print(f"Syria Live unavailable: {failures[-1]}")
 
-    lines = ["#EXTM3U"]
-    seen: set[str] = set()
+    unique: dict[str, dict] = {}
     for item in entries:
         url = valid_url(item.get("url"))
-        if not url or url in seen:
-            continue
-        seen.add(url)
-        add_entry(lines, item)
-
-    if not seen:
-        lines.append("# No direct streams were available during the latest refresh.")
-        if failures:
-            lines.append("# " + clean(" | ".join(failures))[:900])
+        if url:
+            unique.setdefault(url, item)
 
     output = ROOT / "public" / "playlist.m3u"
+    if not unique:
+        if output.exists() and output.stat().st_size > len("#EXTM3U"):
+            print(
+                "No fresh streams were available; preserving the existing "
+                f"playlist ({output.stat().st_size} bytes)."
+            )
+            if failures:
+                print("Refresh diagnostics: " + " | ".join(failures))
+            return
+        raise SystemExit(
+            "No streams were generated and no previous playlist exists. "
+            + " | ".join(failures)
+        )
+
+    lines = ["#EXTM3U"]
+    for item in unique.values():
+        add_entry(lines, item)
+
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"Published playlist data: {len(seen)} unique streams -> {output}")
+    print(f"Published playlist data: {len(unique)} unique streams -> {output}")
+    if failures:
+        print("Some providers failed; successful provider results were retained: " + " | ".join(failures))
 
 
 if __name__ == "__main__":
