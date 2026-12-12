@@ -5,6 +5,10 @@ on:
     branches: [main]
     paths-ignore:
       - "public/playlist.m3u"
+  workflow_run:
+    workflows: ["Check and refresh channel links"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
