@@ -1,12 +1,18 @@
 name: Check and refresh channel links
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - "backend/**"
+      - ".github/workflows/refresh-channels.yml"
   schedule:
-    - cron: "0 */2 * * *"
+    - cron: "*/10 * * * *"
 permissions:
   contents: write
 concurrency:
-  group: channel-refresh
+  group: m3u-refresh
   cancel-in-progress: false
 jobs:
   refresh:
@@ -21,11 +27,22 @@ jobs:
           CHANNEL_REFRESH_FEED_URL: ${{ secrets.CHANNEL_REFRESH_FEED_URL }}
           CHANNEL_CHECK_TIMEOUT: "12"
         run: python scripts/update_catalog.py
+      - name: Generate fresh Yacine and provider playlists
+        env:
+          YACINE_API_BASE_URL: ${{ secrets.YACINE_API_BASE_URL }}
+          YACINE_API_FALLBACKS: ${{ vars.YACINE_API_FALLBACKS }}
+          YACINE_RESPONSE_KEY: ${{ secrets.YACINE_RESPONSE_KEY }}
+          OSTORA_XTREAM_BASE_URL: ${{ secrets.OSTORA_XTREAM_BASE_URL }}
+          OSTORA_XTREAM_USERNAME: ${{ secrets.OSTORA_XTREAM_USERNAME }}
+          OSTORA_XTREAM_PASSWORD: ${{ secrets.OSTORA_XTREAM_PASSWORD }}
+          OSTORA_STREAM_EXTENSION: ${{ vars.OSTORA_STREAM_EXTENSION }}
+          SYRIA_LIVE_BASE_URL: ${{ vars.SYRIA_LIVE_BASE_URL }}
+        run: python scripts/generate_playlist.py
       - name: Commit generated files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/channels.json public/yacine.m3u data/channel_status.json
+          git add public/channels.json public/yacine.m3u data/channel_status.json public/playlist.m3u public/smarters.m3u
           if ! git diff --cached --quiet; then
             git commit -m "chore: refresh channel catalogue and M3U"
             git push
