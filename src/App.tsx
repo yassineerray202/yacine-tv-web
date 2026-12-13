@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ChangeEvent } from "react";
 import { Activity, Download, Upload, ChevronRight, CircleHelp, Compass, FolderOpen, Heart, History, Home, LoaderCircle, MonitorPlay, Search, Settings, ShieldCheck, Tv2, Wifi, X } from "lucide-react";
 import Player from "./components/Player";
-import { provider, providerBaseUrl } from "./lib/provider";
+import { provider } from "./lib/provider";
 import { readState, recordRecent, toggleFavorite, writeState } from "./lib/storage";
 import type { Category, Channel, NavKey, StreamSource } from "./types";
 
@@ -59,16 +59,35 @@ export default function App() {
   const loadCatalog = useCallback(async () => {
     setRefreshing(true); setCatalogError("");
     try {
-      const cats = await provider.getCategories();
-      const settled = await Promise.allSettled(cats.map(c => provider.getChannels(c.id)));
-      const lists = settled.filter((r): r is PromiseFulfilledResult<Channel[]> => r.status === "fulfilled").map(r => r.value);
+      // Walk the category tree returned by the official catalogue API.
+      const allCategories = new Map<string, Category>();
       const merged = new Map<string, Channel>();
-      lists.flat().forEach(c => merged.set(c.id, c));
-      if (cats.length && merged.size) {
-        setCategories(cats); setChannels([...merged.values()]); setImportedCatalog(false);
+      let pending = await provider.getCategories();
+      let depth = 0;
+      while (pending.length && depth < 10) {
+        const current = pending.filter(category => !allCategories.has(category.id));
+        if (!current.length) break;
+        current.forEach(category => allCategories.set(category.id, category));
+        const results = await Promise.all(current.map(async category => {
+          const [children, channelRows] = await Promise.allSettled([
+            provider.getCategories(category.id),
+            provider.getChannels(category.id),
+          ]);
+          if (channelRows.status === "fulfilled") {
+            channelRows.value.forEach(channel => merged.set(channel.id, channel));
+          }
+          return children.status === "fulfilled" ? children.value : [];
+        }));
+        pending = results.flat().filter(category => !allCategories.has(category.id));
+        depth += 1;
+      }
+      if (allCategories.size && merged.size) {
+        setCategories([...allCategories.values()]);
+        setChannels([...merged.values()]);
+        setImportedCatalog(false);
         return;
       }
-      throw new Error("The online provider returned an empty catalogue.");
+      throw new Error("The Yacine API returned no channels. Check whether the catalogue is available.");
     } catch (e) {
       try {
         const saved = localStorage.getItem(IMPORT_STORAGE_KEY);
@@ -92,7 +111,7 @@ export default function App() {
     setState(s => recordRecent(channel.id, s));
     try {
       const result = channel.streams?.length ? channel.streams : await provider.getStream(channel.id);
-      if (!result.length) throw new Error("No stream source was included in the export or returned by the provider.");
+      if (!result.length) throw new Error("No playback URL is available. The inspected Yacine API supplies channel metadata only.");
       setSources(result);
     } catch (e) { setError(e instanceof Error ? e.message : "Stream could not be loaded."); }
     finally { setLoading(false); }
@@ -161,7 +180,7 @@ export default function App() {
       <div className="sidebar-bottom"><div className="side-label">SYSTEM</div><button className={active === "settings" ? "nav-item active" : "nav-item"} onClick={() => setActive("settings")}><Settings size={18}/>Settings</button><div className="connection"><span className="live-dot"/> Provider connection <b>{catalogError ? "Setup needed" : importedCatalog ? "Imported" : categories.length ? "Connected" : "Not configured"}</b></div><div className="profile"><div className="avatar">Y</div><div><b>Yacine TV</b><small>Web edition</small></div></div></div>
     </aside>
     <main className="main">
-      <header className="topbar"><div className="breadcrumb">Workspace <ChevronRight size={14}/> <b>{sectionTitle}</b></div><div className="top-actions"><input ref={importInputRef} type="file" accept=".json,application/json" hidden onChange={importCatalogFile}/>{channels.some(channel => channel.streams?.length) && <button className="icon-btn" title="Download M3U playlist" aria-label="Download M3U playlist" onClick={() => downloadM3u()}><Download size={18}/></button>}{providerBaseUrl && <a className="icon-btn" title="Download live M3U playlist" href={`${providerBaseUrl}/playlist.m3u`} target="_blank" rel="noreferrer"><Download size={18}/></a>}<label className="searchbox"><Search size={17}/><input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search channels…"/>{search && <button onClick={() => setSearch("")}><X size={14}/></button>}<kbd>⌘ K</kbd></label><button className="icon-btn" title="Refresh catalogue" onClick={() => void loadCatalog()} disabled={refreshing}>{refreshing ? <LoaderCircle className="spin" size={18}/> : <Activity size={18}/>}</button></div></header>
+      <header className="topbar"><div className="breadcrumb">Workspace <ChevronRight size={14}/> <b>{sectionTitle}</b></div><div className="top-actions"><input ref={importInputRef} type="file" accept=".json,application/json" hidden onChange={importCatalogFile}/>{channels.some(channel => channel.streams?.length) && <button className="icon-btn" title="Download M3U playlist" aria-label="Download M3U playlist" onClick={() => downloadM3u()}><Download size={18}/></button>}<label className="searchbox"><Search size={17}/><input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search channels…"/>{search && <button onClick={() => setSearch("")}><X size={14}/></button>}<kbd>⌘ K</kbd></label><button className="icon-btn" title="Refresh catalogue" onClick={() => void loadCatalog()} disabled={refreshing}>{refreshing ? <LoaderCircle className="spin" size={18}/> : <Activity size={18}/>}</button></div></header>
       <div className="content">
         {active === "settings" ? <section className="settings-page"><div className="eyebrow">PREFERENCES</div><h1>Settings</h1><p className="muted">Manage your local viewing preferences and provider connection.</p><div className="settings-card"><div className="settings-icon"><Upload/></div><div><b>Optional local catalogue import</b><p>You do not need a JSON file when a provider API is connected. This optional feature is only for importing a compatible catalogue backup stored on your device.</p><button className="btn btn-secondary" onClick={() => importInputRef.current?.click()}>Import optional backup</button></div></div><div className="settings-card"><div className="settings-icon"><Wifi/></div><div><b>Provider API</b><p>Configure an authorized server adapter using the deployment environment variables.</p><code>VITE_PROVIDER_API_BASE_URL</code></div><span className={catalogError ? "status-pill warn" : "status-pill"}>{catalogError ? "Needs setup" : "Checking"}</span></div><div className="settings-card"><div className="settings-icon"><ShieldCheck/></div><div><b>Privacy</b><p>Favorites and recently watched channels are stored locally in this browser.</p></div><span className="status-pill">Local only</span></div></section> :
         <>
