@@ -18,13 +18,12 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import PlainTextResponse, StreamingResponse
 
-from providers import ostora_live_entries, syria_live_entries
+from providers import syria_live_entries
 
 BASE_KEY = os.getenv("YACINE_RESPONSE_KEY", "").strip()
 DEFAULT_BASES = [
     # Catalogue endpoints work over HTTPS; the captured channel-detail requests used HTTP.
     "https://def90.ycnapi.com/api",
-    "http://def90.ycnapi.com/api",
     "https://def11.ycnapi.com/api",
     "https://deft.yacinelive.com/api",
 ]
@@ -268,11 +267,49 @@ app = FastAPI(title="Yacine TV API bridge", version="1.0.0")
 origins = [x.strip() for x in os.getenv("CORS_ORIGINS", "https://yassineerray202.github.io").split(",") if x.strip()]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins or ["*"],
+    allow_origins=origins,
     allow_credentials=False,
     allow_methods=["GET", "HEAD", "OPTIONS"],
     allow_headers=["*"],
 )
+
+
+catalogue_cache: dict[str, tuple[float, Any]] = {}
+rate_buckets: dict[str, tuple[int, int]] = {}
+CACHE_SECONDS = max(0, int(os.getenv("CATALOG_CACHE_SECONDS", "60")))
+RATE_LIMIT = max(10, int(os.getenv("RATE_LIMIT_PER_MINUTE", "90")))
+
+
+@app.middleware("http")
+async def limit_requests(request: Request, call_next):
+    now = int(time.time() // 60)
+    client = request.client.host if request.client else "unknown"
+    count, minute = rate_buckets.get(client, (0, now))
+    if minute != now:
+        count, minute = 0, now
+    count += 1
+    rate_buckets[client] = (count, minute)
+    if count > RATE_LIMIT and request.url.path not in {"/health", "/"}:
+        return PlainTextResponse("Too many requests.", status_code=429)
+    if len(rate_buckets) > 10000:
+        for key, (_, bucket_minute) in list(rate_buckets.items()):
+            if bucket_minute < now:
+                rate_buckets.pop(key, None)
+    response = await call_next(request)
+    response.headers.setdefault("Cache-Control", "no-store")
+    return response
+
+
+def cached_api_request(path: str) -> dict[str, Any]:
+    if path.startswith("channel/") or CACHE_SECONDS == 0:
+        return api_request(path)
+    now = time.time()
+    cached = catalogue_cache.get(path)
+    if cached and cached[0] > now:
+        return cached[1]
+    value = api_request(path)
+    catalogue_cache[path] = (now + CACHE_SECONDS, value)
+    return value
 
 @app.get("/")
 def root() -> dict[str, str]:
@@ -375,17 +412,10 @@ def watch_channel(channel_id: str, request: Request):
 @app.get("/providers")
 def provider_status() -> dict[str, Any]:
     """Configuration and capability status; never exposes account secrets."""
-    ostora_configured = all(os.getenv(key, "").strip() for key in (
-        "OSTORA_XTREAM_BASE_URL", "OSTORA_XTREAM_USERNAME", "OSTORA_XTREAM_PASSWORD"
-    ))
     return {
         "providers": [
             {"id": "yacine", "name": "Yacine TV", "mode": "plugin-api",
              "status": "configured_unverified", "catalogue": "/categories", "playlist": "/playlist.m3u?provider=yacine"},
-            {"id": "ostora", "name": "Ostora", "mode": "xtream-compatible",
-             "status": "credentials_configured_unverified" if ostora_configured else "needs_configuration",
-             "playlist": "/playlist.m3u?provider=ostora",
-             "required_environment": ["OSTORA_XTREAM_BASE_URL", "OSTORA_XTREAM_USERNAME", "OSTORA_XTREAM_PASSWORD"]},
             {"id": "syria-live", "name": "Syria Live", "mode": "public-page-direct-media",
              "status": "site_configured_unverified" if os.getenv("SYRIA_LIVE_BASE_URL", "https://getkoora.quest").strip() else "needs_configuration",
              "playlist": "/playlist.m3u?provider=syria-live",
