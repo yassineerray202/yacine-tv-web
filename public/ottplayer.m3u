@@ -1,157 +1,302 @@
 #EXTM3U
 #EXTINF:-1 tvg-id="1424" tvg-name="beIN SPORTS 1" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS1_DIGITAL_Mono.png" group-title="beIN SPORTS (1080P)",beIN SPORTS 1
-https://dev4.fileveron.cfd/live/918454578001/index.m3u8?t=LzwctGzPyR0FeZp1Bq9SpA&e=1797145342
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/918454578001/index.m3u8?t=cTNpoJmHpmmeUnub-PQS8g&e=1797145809
 #EXTINF:-1 tvg-id="1425" tvg-name="beIN SPORTS 2" tvg-logo="https://assets.bein.com/mena/sites/4/2021/02/beIN_SPORTS2_DIGITAL_Mono.png" group-title="beIN SPORTS (1080P)",beIN SPORTS 2
-https://dev4.fileveron.cfd/live/69854211/index.m3u8?t=t6NdyZ5zMcWbwKlFIp0cgQ&e=1797145342
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/69854211/index.m3u8?t=1d0GHgoJOqU1rJF4M9hHHw&e=1797145809
 #EXTINF:-1 tvg-id="1426" tvg-name="beIN SPORTS 3" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS3_DIGITAL_Mono.png" group-title="beIN SPORTS (1080P)",beIN SPORTS 3
-https://dev4.fileveron.cfd/live/645587700/index.m3u8?t=Crc2shXkYvdwxgdDo5_XlQ&e=1797145342
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/645587700/index.m3u8?t=VVUbagPujrOuvPFZtwstWw&e=1797145809
 #EXTINF:-1 tvg-id="1427" tvg-name="beIN SPORTS 4" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS4_DIGITAL_Mono.png" group-title="beIN SPORTS (1080P)",beIN SPORTS 4
-https://dev4.fileveron.cfd/live/9787488847/index.m3u8?t=uupxq9LI6uIKrOWWyExR_Q&e=1797145343
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/9787488847/index.m3u8?t=HNCmu1igeKah87KbW1A3Zw&e=1797145809
 #EXTINF:-1 tvg-id="1428" tvg-name="beIN SPORTS 5" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS5_DIGITAL_Mono.png" group-title="beIN SPORTS (1080P)",beIN SPORTS 5
-https://dev4.fileveron.cfd/live/610303030/index.m3u8?t=RtuUYFBR6qGeJPQyvyI4yg&e=1797145343
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/610303030/index.m3u8?t=5FSxufldAhKZdLf0pzabBA&e=1797145810
 #EXTINF:-1 tvg-id="1429" tvg-name="beIN SPORTS 6" tvg-logo="https://assets.bein.com/mena/sites/4/2021/02/beIN_SPORTS6_DIGITAL_Mono.png" group-title="beIN SPORTS (1080P)",beIN SPORTS 6
-https://dev4.fileveron.cfd/live/1515000000/index.m3u8?t=85RsC9KczmwuZH3wd6nksw&e=1797145343
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/1515000000/index.m3u8?t=Sy3ZOlBjJnb64rrirWNkBw&e=1797145810
 #EXTINF:-1 tvg-id="1430" tvg-name="beIN SPORTS 7" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS7_DIGITAL_Mono.png" group-title="beIN SPORTS (1080P)",beIN SPORTS 7
-https://dev4.fileveron.cfd/live/33523510/index.m3u8?t=lxKsizU3v2Cs-3GR4_SgHw&e=1797145343
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/33523510/index.m3u8?t=BmO3fJszapfTzX6WkGcATA&e=1797145810
 #EXTINF:-1 tvg-id="1431" tvg-name="beIN SPORTS 8" tvg-logo="https://assets.bein.com/mena/sites/4/2023/09/logos-_beINSPORTS8.png" group-title="beIN SPORTS (1080P)",beIN SPORTS 8
-https://dev4.fileveron.cfd/live/996251000/index.m3u8?t=YIFYdNbD68lAhDymcZZ9RQ&e=1797145343
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/996251000/index.m3u8?t=WH9SSgS4EsKNyehvK9QhoQ&e=1797145810
 #EXTINF:-1 tvg-id="1432" tvg-name="beIN SPORTS 9" tvg-logo="https://assets.bein.com/mena/sites/4/2023/09/logos-_beINSPORTS9.png" group-title="beIN SPORTS (1080P)",beIN SPORTS 9
-https://dev4.fileveron.cfd/live/34114434/index.m3u8?t=VOEldgKqaTBX0guonrr2XA&e=1797145343
-#EXTINF:-1 tvg-id="1422" tvg-name="beIN XTRA 2" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS_XTRA2_Digital_Mono.png" group-title="beIN SPORTS (1080P)",beIN XTRA 2
-https://dev4.fileveron.cfd/live/33523510/index.m3u8?t=ZVYy2oK7ONl4Mwcr-U-mtg&e=1797145344
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/34114434/index.m3u8?t=hgSp1KFYwRji1XUTjPvwaQ&e=1797145810
 #EXTINF:-1 tvg-id="1423" tvg-name="beIN XTRA 3" tvg-logo="https://assets.bein.com/mena/sites/4/2023/09/logos-_beINSPORTSXTRA3.png" group-title="beIN SPORTS (1080P)",beIN XTRA 3
-https://dev4.fileveron.cfd/live/61512788878/index.m3u8?t=5LBX530nfpvN74mZ9iQIdg&e=1797145344
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/61512788878/index.m3u8?t=By6nH-M_sJY55SAQ1eHL0w&e=1797145811
 #EXTINF:-1 tvg-id="1435" tvg-name="beIN France 3 - Multi" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS3_FRENCH_Digital_Mono.png" group-title="beIN SPORTS (1080P)",beIN France 3 - Multi
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://twitter.com/i/broadcasts/1RDGlaNRdbOJL$$m3u8
 #EXTINF:-1 tvg-id="1436" tvg-name="beIN News" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/NEWS_DIGITAL_Mono.png" group-title="beIN SPORTS (1080P)",beIN News
-https://dev4.fileveron.cfd/live/674534/index.m3u8?t=EhCpIzPB5QC-t0B4dAQJRQ&e=1797145344
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/674534/index.m3u8?t=sO1sOuyWMM7-GqJKTu-Wkw&e=1797145811
 #EXTINF:-1 tvg-id="1437" tvg-name="beIN SPORTS" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/bein_SPORTS_FTA_DIGITAL_Mono.png" group-title="beIN SPORTS (1080P)",beIN SPORTS
-https://dev4.fileveron.cfd/live/5756345/index.m3u8?t=1Qyc9oYlY5C7oy_sdUOSMA&e=1797145344
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/5756345/index.m3u8?t=vatwsZGo-1z2a-j_xjKinA&e=1797145811
 #EXTINF:-1 tvg-id="1483" tvg-name="beIN English 3" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS3_ENGLISH_Digital_Mono.png" group-title="beIN SPORTS (1080P)",beIN English 3
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://sp.rmbl.ws/s8/2/Q/x/v/y/Qxeyg.caa.mp4$$get_video
 #EXTINF:-1 tvg-id="4" tvg-name="beIN SPORTS 1" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS1_DIGITAL_Mono.png" group-title="beIN SPORTS (720P)",beIN SPORTS 1
-https://dev4.fileveron.cfd/live/918454578001/index.m3u8?t=AnYsDpdddEPzrXP-MJWOyQ&e=1797145345
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/918454578001/index.m3u8?t=iuuNpwUaHEXFVYVTyQDOEw&e=1797145812
 #EXTINF:-1 tvg-id="5" tvg-name="beIN SPORTS 2" tvg-logo="https://assets.bein.com/mena/sites/4/2021/02/beIN_SPORTS2_DIGITAL_Mono.png" group-title="beIN SPORTS (720P)",beIN SPORTS 2
-https://dev4.fileveron.cfd/live/69854211/index.m3u8?t=xIGYFtg391UwUAEFc48k-g&e=1797145345
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/69854211/index.m3u8?t=LZu6YwyjS3fNziaaKj-9kw&e=1797145812
 #EXTINF:-1 tvg-id="6" tvg-name="beIN SPORTS 3" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS3_DIGITAL_Mono.png" group-title="beIN SPORTS (720P)",beIN SPORTS 3
-https://dev4.fileveron.cfd/live/645587700/index.m3u8?t=y_0KPnMDxTjdXR6KFN28tA&e=1797145345
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/645587700/index.m3u8?t=EzXaQIo39AQnHVZL3lmWZg&e=1797145812
 #EXTINF:-1 tvg-id="7" tvg-name="beIN SPORTS 4" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS4_DIGITAL_Mono.png" group-title="beIN SPORTS (720P)",beIN SPORTS 4
-https://dev4.fileveron.cfd/live/9787488847/index.m3u8?t=2XvpnPFEb9B1-YVNrIRkDA&e=1797145346
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/9787488847/index.m3u8?t=MrZtr-yz2mzDFTWXdj-afg&e=1797145812
 #EXTINF:-1 tvg-id="8" tvg-name="beIN SPORTS 5" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS5_DIGITAL_Mono.png" group-title="beIN SPORTS (720P)",beIN SPORTS 5
-https://dev4.fileveron.cfd/live/610303030/index.m3u8?t=dzLb-VNkjK9HlJM-VoZaWw&e=1797145346
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/610303030/index.m3u8?t=U-1sbe5Qvoeos5GZy_EpKg&e=1797145813
 #EXTINF:-1 tvg-id="9" tvg-name="beIN SPORTS 6" tvg-logo="https://assets.bein.com/mena/sites/4/2021/02/beIN_SPORTS6_DIGITAL_Mono.png" group-title="beIN SPORTS (720P)",beIN SPORTS 6
-https://dev4.fileveron.cfd/live/1515000000/index.m3u8?t=yvW-e05-0DZOVgq00m8I7w&e=1797145346
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/1515000000/index.m3u8?t=V_uIWeoV7qR-ySv7HovnMQ&e=1797145813
 #EXTINF:-1 tvg-id="10" tvg-name="beIN SPORTS 7" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS7_DIGITAL_Mono.png" group-title="beIN SPORTS (720P)",beIN SPORTS 7
-https://dev4.fileveron.cfd/live/33523510/index.m3u8?t=XOukrQ1vV58UdbK0HSQiUQ&e=1797145346
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/33523510/index.m3u8?t=HEHuWX2UsPno8M5drKxOvQ&e=1797145813
 #EXTINF:-1 tvg-id="11" tvg-name="beIN SPORTS 8" tvg-logo="https://assets.bein.com/mena/sites/4/2023/09/logos-_beINSPORTS8.png" group-title="beIN SPORTS (720P)",beIN SPORTS 8
-https://dev4.fileveron.cfd/live/996251000/index.m3u8?t=SInMN6FbJr4jKHRf5Ht05A&e=1797145346
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/996251000/index.m3u8?t=jW_xhyYNKWSbahxu9hAUeg&e=1797145813
 #EXTINF:-1 tvg-id="12" tvg-name="beIN SPORTS 9" tvg-logo="https://assets.bein.com/mena/sites/4/2023/09/logos-_beINSPORTS9.png" group-title="beIN SPORTS (720P)",beIN SPORTS 9
-https://dev4.fileveron.cfd/live/34114434/index.m3u8?t=nJiRuuj9hy9w5NmDTeuEJQ&e=1797145346
-#EXTINF:-1 tvg-id="2" tvg-name="beIN XTRA 2" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS_XTRA2_Digital_Mono.png" group-title="beIN SPORTS (720P)",beIN XTRA 2
-https://dev4.fileveron.cfd/live/33523510/index.m3u8?t=iK2xKGd2rErhtxjOIn1bWw&e=1797145347
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/34114434/index.m3u8?t=1i-lXaMsras2ol-2QYIhLA&e=1797145813
 #EXTINF:-1 tvg-id="3" tvg-name="beIN XTRA 3" tvg-logo="https://assets.bein.com/mena/sites/4/2023/09/logos-_beINSPORTSXTRA3.png" group-title="beIN SPORTS (720P)",beIN XTRA 3
-https://dev4.fileveron.cfd/live/61512788878/index.m3u8?t=AEO-iG1ayKMf7sVQOUGLJw&e=1797145347
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/61512788878/index.m3u8?t=_rqAsI0sTCeEpAcjCMgjgw&e=1797145813
 #EXTINF:-1 tvg-id="16" tvg-name="beIN News" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/NEWS_DIGITAL_Mono.png" group-title="beIN SPORTS (720P)",beIN News
-https://dev4.fileveron.cfd/live/674534/index.m3u8?t=sqapXehxvrQulVqBcZhluw&e=1797145347
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/674534/index.m3u8?t=t5QMNHxi9WH4PHbr40-VHw&e=1797145814
+#EXTINF:-1 tvg-id="17" tvg-name="beIN SPORTS" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/bein_SPORTS_FTA_DIGITAL_Mono.png" group-title="beIN SPORTS (720P)",beIN SPORTS
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/33523510/index.m3u8?t=jdtOVNs4X_qNiTPSikaoLA&e=1797145814
 #EXTINF:-1 tvg-id="20" tvg-name="beIN English 3" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS3_ENGLISH_Digital_Mono.png" group-title="beIN SPORTS (720P)",beIN English 3
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://sp.rmbl.ws/s8/2/Q/x/e/y/Qxeyg.gaa.mp4?u=1k6g2k&b=1
 #EXTINF:-1 tvg-id="24" tvg-name="beIN SPORTS 1" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS1_DIGITAL_Mono.png" group-title="beIN SPORTS (360P)",beIN SPORTS 1
-https://dev4.fileveron.cfd/live/978480008877005/index.m3u8?t=2ew_RxjQIbEwILk2K96Yng&e=1797145348
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/978480008877005/index.m3u8?t=BzVVH_f65nF9yOyvw6ZZyQ&e=1797145815
 #EXTINF:-1 tvg-id="25" tvg-name="beIN SPORTS 2" tvg-logo="https://assets.bein.com/mena/sites/4/2021/02/beIN_SPORTS2_DIGITAL_Mono.png" group-title="beIN SPORTS (360P)",beIN SPORTS 2
-https://dev4.fileveron.cfd/live/10011244/index.m3u8?t=R4KIV_3a-EqQyAlKwZdYQg&e=1797145348
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/10011244/index.m3u8?t=DBkTj6tWrAem51GBDXKDgg&e=1797145815
 #EXTINF:-1 tvg-id="26" tvg-name="beIN SPORTS 3" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS3_DIGITAL_Mono.png" group-title="beIN SPORTS (360P)",beIN SPORTS 3
-https://dev4.fileveron.cfd/live/161988840/index.m3u8?t=ovDX3ZjOnom5SzEfnJw7qg&e=1797145348
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/161988840/index.m3u8?t=kPxrCWzjo4Oqwi8Fv5RgkQ&e=1797145815
 #EXTINF:-1 tvg-id="27" tvg-name="beIN SPORTS 4" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS4_DIGITAL_Mono.png" group-title="beIN SPORTS (360P)",beIN SPORTS 4
-https://dev4.fileveron.cfd/live/0103088447/index.m3u8?t=HoZnET0XZS8p1sq6oi1Ntw&e=1797145349
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/0103088447/index.m3u8?t=-3e1igQf4XOM67nDor5aRw&e=1797145815
 #EXTINF:-1 tvg-id="28" tvg-name="beIN SPORTS 5" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS5_DIGITAL_Mono.png" group-title="beIN SPORTS (360P)",beIN SPORTS 5
-https://dev4.fileveron.cfd/live/115451004/index.m3u8?t=zm9wJixqyzjFZJ3Pymo4yA&e=1797145349
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/115451004/index.m3u8?t=ZcdDEzrlkN4XBL56mrRzeg&e=1797145815
 #EXTINF:-1 tvg-id="29" tvg-name="beIN SPORTS 6" tvg-logo="https://assets.bein.com/mena/sites/4/2021/02/beIN_SPORTS6_DIGITAL_Mono.png" group-title="beIN SPORTS (360P)",beIN SPORTS 6
-https://dev4.fileveron.cfd/live/788550011/index.m3u8?t=wNF6-1V1puVBY7Nx-PQbog&e=1797145349
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/788550011/index.m3u8?t=PjQ0N37lRtspjGVZtcA8bQ&e=1797145816
 #EXTINF:-1 tvg-id="30" tvg-name="beIN SPORTS 7" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS7_DIGITAL_Mono.png" group-title="beIN SPORTS (360P)",beIN SPORTS 7
-https://dev4.fileveron.cfd/live/14066007/index.m3u8?t=HuHs2CFpTwFl4BPJ7gP2lA&e=1797145349
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/14066007/index.m3u8?t=nvW8Faep9ZCJeF2xFvh9lQ&e=1797145816
 #EXTINF:-1 tvg-id="31" tvg-name="beIN SPORTS 8" tvg-logo="https://assets.bein.com/mena/sites/4/2023/09/logos-_beINSPORTS8.png" group-title="beIN SPORTS (360P)",beIN SPORTS 8
-https://dev4.fileveron.cfd/live/500021000/index.m3u8?t=cWcnTsMQUvxjI_Xq7vaYWQ&e=1797145349
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/500021000/index.m3u8?t=doafU_cPtEF2UaHKJAVeVQ&e=1797145816
 #EXTINF:-1 tvg-id="32" tvg-name="beIN SPORTS 9" tvg-logo="https://assets.bein.com/mena/sites/4/2023/09/logos-_beINSPORTS9.png" group-title="beIN SPORTS (360P)",beIN SPORTS 9
-https://dev4.fileveron.cfd/live/34114434/index.m3u8?t=-bZ9rHbdz-0xfNyVbZXlFQ&e=1797145349
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/34114434/index.m3u8?t=5vXXqY65Axksyy8lCQaCHw&e=1797145816
 #EXTINF:-1 tvg-id="22" tvg-name="beIN XTRA 2" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS_XTRA2_Digital_Mono.png" group-title="beIN SPORTS (360P)",beIN XTRA 2
-https://dev4.fileveron.cfd/live/515141000/index.m3u8?t=45Y9guazt7ZRgcgp3Lx-rQ&e=1797145350
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/515141000/index.m3u8?t=H8x6G5TAwDyB9Xw04qS5NQ&e=1797145816
 #EXTINF:-1 tvg-id="23" tvg-name="beIN XTRA 3" tvg-logo="https://assets.bein.com/mena/sites/4/2023/09/logos-_beINSPORTSXTRA3.png" group-title="beIN SPORTS (360P)",beIN XTRA 3
-https://dev4.fileveron.cfd/live/179885588/index.m3u8?t=iVi_wsmlQKNkmaV3TPlj4A&e=1797145350
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/179885588/index.m3u8?t=U4R3qdo7uZYgszzo_aCbPw&e=1797145816
 #EXTINF:-1 tvg-id="36" tvg-name="beIN News" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/NEWS_DIGITAL_Mono.png" group-title="beIN SPORTS (360P)",beIN News
-https://dev4.fileveron.cfd/live/674534/index.m3u8?t=RQl9q-kkW7c1-v5XICSeRw&e=1797145350
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/674534/index.m3u8?t=IgfGsDHeDiMeMQFCzlqzhQ&e=1797145817
 #EXTINF:-1 tvg-id="37" tvg-name="beIN SPORTS" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/bein_SPORTS_FTA_DIGITAL_Mono.png" group-title="beIN SPORTS (360P)",beIN SPORTS
-https://dev4.fileveron.cfd/live/14066007/index.m3u8?t=JaCzU914c-XrLgQiz0a-dQ&e=1797145350
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/14066007/index.m3u8?t=E_8Raetx3TbAfxO7_b7pVw&e=1797145817
 #EXTINF:-1 tvg-id="44" tvg-name="beIN SPORTS 1" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS1_DIGITAL_Mono.png" group-title="beIN SPORTS (244P)",beIN SPORTS 1
-https://dev4.fileveron.cfd/live/31009988005/index.m3u8?t=ir8cx9cHHAI5nH2MfuirTg&e=1797145351
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/31009988005/index.m3u8?t=hYOXQ7n4d3LZVm1ZlEwVYg&e=1797145818
 #EXTINF:-1 tvg-id="45" tvg-name="beIN SPORTS 2" tvg-logo="https://assets.bein.com/mena/sites/4/2021/02/beIN_SPORTS2_DIGITAL_Mono.png" group-title="beIN SPORTS (244P)",beIN SPORTS 2
-https://dev4.fileveron.cfd/live/4798998070/index.m3u8?t=yjx8I9K6CTH34X_VuQTLqg&e=1797145351
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/4798998070/index.m3u8?t=CKb-8wArTxqWuFCrbvLXrA&e=1797145818
 #EXTINF:-1 tvg-id="46" tvg-name="beIN SPORTS 3" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS3_DIGITAL_Mono.png" group-title="beIN SPORTS (244P)",beIN SPORTS 3
-https://dev4.fileveron.cfd/live/551818447/index.m3u8?t=KtiIlciMPEIc6mzpEHnuog&e=1797145351
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/551818447/index.m3u8?t=BLyWOKcYCLEcLh2qiPq7ww&e=1797145818
 #EXTINF:-1 tvg-id="47" tvg-name="beIN SPORTS 4" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS4_DIGITAL_Mono.png" group-title="beIN SPORTS (244P)",beIN SPORTS 4
-https://dev4.fileveron.cfd/live/131326625/index.m3u8?t=cuJntLtl5DDkERjfc4Z8gA&e=1797145352
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/131326625/index.m3u8?t=JgxJ3c9PXJT4c6cMcnrJLA&e=1797145818
 #EXTINF:-1 tvg-id="48" tvg-name="beIN SPORTS 5" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS5_DIGITAL_Mono.png" group-title="beIN SPORTS (244P)",beIN SPORTS 5
-https://dev4.fileveron.cfd/live/181818444/index.m3u8?t=fCmjq0XIx3tW4N-PWDDHCQ&e=1797145352
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/181818444/index.m3u8?t=mC2YXhKhsp7wl813ocgGkw&e=1797145818
 #EXTINF:-1 tvg-id="49" tvg-name="beIN SPORTS 6" tvg-logo="https://assets.bein.com/mena/sites/4/2021/02/beIN_SPORTS6_DIGITAL_Mono.png" group-title="beIN SPORTS (244P)",beIN SPORTS 6
-https://dev4.fileveron.cfd/live/9883322/index.m3u8?t=B-9ZrAsHGd6AKBsMqxOxhQ&e=1797145352
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/9883322/index.m3u8?t=zvZuOYV9Kp2-AUcP4f1CKA&e=1797145818
 #EXTINF:-1 tvg-id="50" tvg-name="beIN SPORTS 7" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS7_DIGITAL_Mono.png" group-title="beIN SPORTS (244P)",beIN SPORTS 7
-https://dev4.fileveron.cfd/live/79247621/index.m3u8?t=eFcIL5cVAwWsVovC6Ypb9w&e=1797145352
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/79247621/index.m3u8?t=hnzlQRgul_M847V78haBQA&e=1797145819
 #EXTINF:-1 tvg-id="51" tvg-name="beIN SPORTS 8" tvg-logo="https://assets.bein.com/mena/sites/4/2023/09/logos-_beINSPORTS8.png" group-title="beIN SPORTS (244P)",beIN SPORTS 8
-https://dev4.fileveron.cfd/live/770001000/index.m3u8?t=2bTs2bgYfTEKcZsLDbdHoQ&e=1797145352
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/770001000/index.m3u8?t=Owj1IhuPyvCPSVG4XdiwhA&e=1797145819
 #EXTINF:-1 tvg-id="52" tvg-name="beIN SPORTS 9" tvg-logo="https://assets.bein.com/mena/sites/4/2023/09/logos-_beINSPORTS9.png" group-title="beIN SPORTS (244P)",beIN SPORTS 9
-https://dev4.fileveron.cfd/live/34114434/index.m3u8?t=Z3BLFBgIcnRDBvqk-coK_w&e=1797145352
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/34114434/index.m3u8?t=OipnaBEbHbxJ_YPTpFYhNQ&e=1797145819
 #EXTINF:-1 tvg-id="42" tvg-name="beIN XTRA 2" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS_XTRA2_Digital_Mono.png" group-title="beIN SPORTS (244P)",beIN XTRA 2
-https://dev4.fileveron.cfd/live/99821000/index.m3u8?t=y1uPP3NQLQZyQMhRpPWxjQ&e=1797145353
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/99821000/index.m3u8?t=oj-cV_ScjUL-jAsTfwlTxA&e=1797145819
 #EXTINF:-1 tvg-id="43" tvg-name="beIN XTRA 3" tvg-logo="https://assets.bein.com/mena/sites/4/2023/09/logos-_beINSPORTSXTRA3.png" group-title="beIN SPORTS (244P)",beIN XTRA 3
-https://dev4.fileveron.cfd/live/8197978778/index.m3u8?t=KXsuca_QR5NMTH6yEtsnDw&e=1797145353
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/8197978778/index.m3u8?t=vF4keU2v56r2MGvhnGQfZQ&e=1797145819
 #EXTINF:-1 tvg-id="56" tvg-name="beIN News" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/NEWS_DIGITAL_Mono.png" group-title="beIN SPORTS (244P)",beIN News
-https://dev4.fileveron.cfd/live/674534/index.m3u8?t=Tco9-IcWXYFh_uWg20tNpA&e=1797145353
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/674534/index.m3u8?t=Lnyaz7WYE97bHtOR1CemgA&e=1797145820
 #EXTINF:-1 tvg-id="57" tvg-name="beIN SPORTS" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/bein_SPORTS_FTA_DIGITAL_Mono.png" group-title="beIN SPORTS (244P)",beIN SPORTS
-https://dev4.fileveron.cfd/live/79247621/index.m3u8?t=USvLxeC6mwnaMh3KTiIFcg&e=1797145353
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://dev4.fileveron.cfd/live/79247621/index.m3u8?t=ZCdLfqED9_T2KToH6bv8rg&e=1797145820
 #EXTINF:-1 tvg-id="60" tvg-name="beIN Boomerang" tvg-logo="https://assets.bein.com/mena/sites/3/2015/06/0000_Boomerang_tv_logo.png" group-title="beIN ENTERTAINMENT",beIN Boomerang
-http://ar.ycncdn.online/live/082/index.m3u8?t=5ld0iCF7HZbJNUtq9J3Xhg&e=1797145354
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/082/index.m3u8?t=FFxbwgks1vrt7ZgoZqfw-g&e=1797145821
 #EXTINF:-1 tvg-id="61" tvg-name="beIN Jeem - 1" tvg-logo="https://assets.bein.com/mena/sites/3/2020/06/Jeem-HD-1-01.png" group-title="beIN ENTERTAINMENT",beIN Jeem - 1
-http://ar.ycncdn.online/live/075/index.m3u8?t=PRgeXW_uYyrrQJvtMRYLcA&e=1797145354
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/075/index.m3u8?t=g3ZqiVHRL_aihQxpS7iyCg&e=1797145821
 #EXTINF:-1 tvg-id="61" tvg-name="beIN Jeem - 2" tvg-logo="https://assets.bein.com/mena/sites/3/2020/06/Jeem-HD-1-01.png" group-title="beIN ENTERTAINMENT",beIN Jeem - 2
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 http://www.elahmad.coo/tv/radiant.php?id=jscc1
 #EXTINF:-1 tvg-id="62" tvg-name="beIN Baraem" tvg-logo="https://www.bein.com/en/wp-content/uploads/sites/3/2020/06/Bara3em-1.png" group-title="beIN ENTERTAINMENT",beIN Baraem
-http://ar.ycncdn.online/live/070/index.m3u8?t=i2uwISJc5JyhvR-huEGFlg&e=1797145354
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/070/index.m3u8?t=NfIeaNZyF37veo5I1CTL8A&e=1797145821
 #EXTINF:-1 tvg-id="63" tvg-name="beIN Fatafeat" tvg-logo="https://www.bein.com/en/wp-content/uploads/sites/3/2020/06/FATAFEAT-1.png" group-title="beIN ENTERTAINMENT",beIN Fatafeat
-http://ar.ycncdn.online/live/073/index.m3u8?t=Yd9PUHllOd80ODS1v1QLYw&e=1797145354
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/073/index.m3u8?t=y12028PLj8QcPNdveSPI6g&e=1797145821
 #EXTINF:-1 tvg-id="64" tvg-name="beIN Drama" tvg-logo="https://assets.bein.com/mena/sites/3/2015/06/DRAMA_DIGITAL_Mono.png" group-title="beIN ENTERTAINMENT",beIN Drama
-http://ar.ycncdn.online/live/072/index.m3u8?t=ltSpJxniOmdqMNHCVOai4w&e=1797145355
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/072/index.m3u8?t=nUq6RJvK6nHdZ04xLDQV5A&e=1797145821
 #EXTINF:-1 tvg-id="65" tvg-name="beIN Gourmet" tvg-logo="https://assets.bein.com/mena/sites/3/2015/06/GOURMET_DIGITAL_Mono.png" group-title="beIN ENTERTAINMENT",beIN Gourmet
-http://ar.ycncdn.online/live/074/index.m3u8?t=wEyD9ohQiI74yLdgluoyvg&e=1797145355
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/074/index.m3u8?t=QCLW2TQFUDiT4SUHNCTFUQ&e=1797145821
 #EXTINF:-1 tvg-id="66" tvg-name="beIN Series 1" tvg-logo="https://assets.bein.com/mena/sites/3/2015/06/SERIES1_DIGITAL_Mono.png" group-title="beIN ENTERTAINMENT",beIN Series 1
-http://ar.ycncdn.online/live/080/index.m3u8?t=wmdBHYJLV9RLzjQq4_8Zlg&e=1797145355
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/080/index.m3u8?t=MdI0bCp9NC8aWwEeNi-4vQ&e=1797145822
 #EXTINF:-1 tvg-id="67" tvg-name="beIN Series 2" tvg-logo="https://assets.bein.com/mena/sites/3/2015/06/SERIES2_DIGITAL_Mono.png" group-title="beIN ENTERTAINMENT",beIN Series 2
-http://ar.ycncdn.online/live/081/index.m3u8?t=c_yqcyoSOpj-Gw4UgHMcEw&e=1797145355
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/081/index.m3u8?t=v_MUEPF9pIr8Em2xlWbXzQ&e=1797145822
 #EXTINF:-1 tvg-id="68" tvg-name="beIN Movies 1" tvg-logo="https://assets.bein.com/mena/sites/3/2015/06/MOVIES1_PREMIERE_DIGITAL_Mono.png" group-title="beIN ENTERTAINMENT",beIN Movies 1
-http://ar.ycncdn.online/live/076/index.m3u8?t=yFA9cCZvME_8nBYVW6ec8g&e=1797145355
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/076/index.m3u8?t=2lMdxWSp_Iu-rhhweWuzrQ&e=1797145822
 #EXTINF:-1 tvg-id="69" tvg-name="beIN Movies 2" tvg-logo="https://assets.bein.com/mena/sites/3/2015/06/MOVIES2_ACTION_DIGITAL_Mono.png" group-title="beIN ENTERTAINMENT",beIN Movies 2
-http://ar.ycncdn.online/live/077/index.m3u8?t=xpWlDgKk4KAO4giHu5wCrw&e=1797145355
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/077/index.m3u8?t=KCUDiuLixHHOyb05LuphTQ&e=1797145822
 #EXTINF:-1 tvg-id="70" tvg-name="beIN Movies 3" tvg-logo="https://assets.bein.com/mena/sites/3/2015/06/MOVIES3_DRAMA_DIGITAL_Mono.png" group-title="beIN ENTERTAINMENT",beIN Movies 3
-http://ar.ycncdn.online/live/078/index.m3u8?t=W51zn59Ar5wjEtJJ_Huxjw&e=1797145355
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/078/index.m3u8?t=0TkcCHDCvRrHo1CPXKiu0w&e=1797145822
 #EXTINF:-1 tvg-id="71" tvg-name="beIN Movies 4" tvg-logo="https://assets.bein.com/mena/sites/3/2015/06/MOVIES4_FAMILY_DIGITAL_Mono.png" group-title="beIN ENTERTAINMENT",beIN Movies 4
-http://ar.ycncdn.online/live/079/index.m3u8?t=YhFyQ5Z0_LFJcsLlrcEs6g&e=1797145356
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/079/index.m3u8?t=Avnjzb0YwWo707mYsLdKwQ&e=1797145822
 #EXTINF:-1 tvg-id="1420" tvg-name="beIN BOX OFFICE" tvg-logo="https://assets.bein.com/mena/sites/3/2015/06/BoxOffice1_DIGITAL_Mono.png" group-title="beIN ENTERTAINMENT",beIN BOX OFFICE
-http://ar.ycncdn.online/live/801/index.m3u8?t=2AW-lHbNSeJBI9vIWsZtjg&e=1797145356
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/801/index.m3u8?t=cbTO638Y84jPfGUeQaBuyA&e=1797145822
 #EXTINF:-1 tvg-id="1404" tvg-name="Alkass 1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/4/45/Alkass_Sports_logo_%28cropped%29.jpg" group-title="ALKASS",Alkass 1
-https://storage.googleapis.com/livealkass-eu/alkass1-p/main.m3u8?t=65sUCYKa6Q-NaVb6JrcUow&e=1797145356
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://storage.googleapis.com/livealkass-eu/alkass1-p/main.m3u8?t=VXWzqz8PRMHrkhoWc1sUaw&e=1797145823
 #EXTINF:-1 tvg-id="1405" tvg-name="Alkass 2" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/4/45/Alkass_Sports_logo_%28cropped%29.jpg" group-title="ALKASS",Alkass 2
-https://storage.googleapis.com/livealkass-eu/alkass2-p/main.m3u8?t=YnTsEc9ovUBN_SfWdEF8RQ&e=1797145356
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://storage.googleapis.com/livealkass-eu/alkass2-p/main.m3u8?t=RygazGgDGpHZy4qmAe9o7g&e=1797145823
 #EXTINF:-1 tvg-id="1406" tvg-name="Alkass 3" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/4/45/Alkass_Sports_logo_%28cropped%29.jpg" group-title="ALKASS",Alkass 3
-https://storage.googleapis.com/livealkass-eu/alkass3-p/main.m3u8?t=CUA7loXWK82wkbdNMkWqPA&e=1797145356
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://storage.googleapis.com/livealkass-eu/alkass3-p/main.m3u8?t=pemZVRHnt-RDsWPIwWlfYA&e=1797145823
 #EXTINF:-1 tvg-id="1407" tvg-name="Alkass 4" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/4/45/Alkass_Sports_logo_%28cropped%29.jpg" group-title="ALKASS",Alkass 4
-https://storage.googleapis.com/livealkass-eu/alkass4-p/main.m3u8?t=WLXZ2bhkzLtDZG06TitNdA&e=1797145356
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://storage.googleapis.com/livealkass-eu/alkass4-p/main.m3u8?t=18pZyoQ7Wg8EYpx573EQgg&e=1797145823
 #EXTINF:-1 tvg-id="1408" tvg-name="Alkass 5" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/4/45/Alkass_Sports_logo_%28cropped%29.jpg" group-title="ALKASS",Alkass 5
-https://storage.googleapis.com/livealkass-eu/alkass5-p/main.m3u8?t=JzMif6oUzZ4QtzOY46TsrQ&e=1797145357
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://storage.googleapis.com/livealkass-eu/alkass5-p/main.m3u8?t=5H6l0ezG7jALUPl9A4TFIg&e=1797145823
 #EXTINF:-1 tvg-id="1644" tvg-name="Alkass 6" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/4/45/Alkass_Sports_logo_%28cropped%29.jpg" group-title="ALKASS",Alkass 6
-https://storage.googleapis.com/livealkass-eu/alkass6-p/main.m3u8?t=OUhYthjc2PAxlz21-qMjCw&e=1797145357
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://storage.googleapis.com/livealkass-eu/alkass6-p/main.m3u8?t=p2Ukp7CP32kPMK0KMbo9PQ&e=1797145823
 #EXTINF:-1 tvg-id="1645" tvg-name="Alkass 7" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/4/45/Alkass_Sports_logo_%28cropped%29.jpg" group-title="ALKASS",Alkass 7
-https://storage.googleapis.com/livealkass-eu/alkass7-p/main.m3u8?t=LUAkFztlz-9Ls7FRIsN4bg&e=1797145357
+https://storage.googleapis.com/livealkass-eu/alkass7-p/main.m3u8?t=vI9ibz5bVcwC5HLXocAh9g&e=1797145823
 #EXTINF:-1 tvg-id="1939" tvg-name="Alkass 8" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/4/45/Alkass_Sports_logo_%28cropped%29.jpg" group-title="ALKASS",Alkass 8
-https://storage.googleapis.com/livealkass-eu/alkass8-p/main.m3u8?t=XZWKAV5h7tlUPA0BRzPoAg&e=1797145357
+https://storage.googleapis.com/livealkass-eu/alkass8-p/main.m3u8?t=lDWYGAa5LSD3xFWLCtZ6Xw&e=1797145824
 #EXTINF:-1 tvg-id="135" tvg-name="MBC 1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/8/81/Mbc1logo.png" group-title="MBC CHANNELS",MBC 1
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1-na/eec141533c90dd34722c503a296dd0d8/index.m3u8
 #EXTINF:-1 tvg-id="136" tvg-name="MBC 2" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/5/50/MBC2_Logo.png" group-title="MBC CHANNELS",MBC 2
 https://play.arab-stream.live/p/mbc-2-live.html
@@ -162,6 +307,8 @@ https://play.arab-stream.live/p/mbc-3.html
 #EXTINF:-1 tvg-id="138" tvg-name="MBC 4 - Local" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/MBC_4_Logo.svg/1280px-MBC_4_Logo.svg.png" group-title="MBC CHANNELS",MBC 4 - Local
 https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-4/24f134f1cd63db9346439e96b86ca6ed/index.m3u8
 #EXTINF:-1 tvg-id="138" tvg-name="MBC 4 - MBC4" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/MBC_4_Logo.svg/1280px-MBC_4_Logo.svg.png" group-title="MBC CHANNELS",MBC 4 - MBC4
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://play.arab-stream.live/p/mbc-4.html
 #EXTINF:-1 tvg-id="139" tvg-name="MBC 5 - Local" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/3/3b/5_MBC.webp" group-title="MBC CHANNELS",MBC 5 - Local
 https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-5/ee6b000cee0629411b666ab26cb13e9b/index.m3u8
@@ -172,16 +319,23 @@ https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-iraq/e38c44b1b43474e1c39c
 #EXTINF:-1 tvg-id="131" tvg-name="MBC Maser - Local" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/7/7c/MBC_Masr_Logo.png" group-title="MBC CHANNELS",MBC Maser - Local
 https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr/956eac069c78a35d47245db6cdbb1575/index.m3u8
 #EXTINF:-1 tvg-id="131" tvg-name="MBC Maser - MBC Maser" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/7/7c/MBC_Masr_Logo.png" group-title="MBC CHANNELS",MBC Maser - MBC Maser
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://play.arab-stream.live/p/mbc-masr-1.html
 #EXTINF:-1 tvg-id="132" tvg-name="MBC Masr 2 - Local" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/MBC_Masr_2_Logo.svg/960px-MBC_Masr_2_Logo.svg.png" group-title="MBC CHANNELS",MBC Masr 2 - Local
 https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr-2/754931856515075b0aabf0e583495c68/index.m3u8
 #EXTINF:-1 tvg-id="132" tvg-name="MBC Masr 2 - MBC Masr 2" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/MBC_Masr_2_Logo.svg/960px-MBC_Masr_2_Logo.svg.png" group-title="MBC CHANNELS",MBC Masr 2 - MBC Masr 2
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36
 https://play.arab-stream.live/p/mbc-masr-2.html
 #EXTINF:-1 tvg-id="133" tvg-name="MBC Drama - Local" tvg-logo="https://4.bp.blogspot.com/-xdlWCS_9bjo/WxKH_A9QB4I/AAAAAAAATlM/7uO647kh7tACExdgVrp6VJg4CIYEhDO8gCLcBGAs/s1600/mbc_ae_drama_hd%2BFrequency.png" group-title="MBC CHANNELS",MBC Drama - Local
 https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-drama/2c28a458e2f3253e678b07ac7d13fe71/index.m3u8
 #EXTINF:-1 tvg-id="133" tvg-name="MBC Drama - MBC Drama" tvg-logo="https://4.bp.blogspot.com/-xdlWCS_9bjo/WxKH_A9QB4I/AAAAAAAATlM/7uO647kh7tACExdgVrp6VJg4CIYEhDO8gCLcBGAs/s1600/mbc_ae_drama_hd%2BFrequency.png" group-title="MBC CHANNELS",MBC Drama - MBC Drama
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://play.arab-stream.live/p/mbc-drama-ksa.html
 #EXTINF:-1 tvg-id="134" tvg-name="MBC Drama +" tvg-logo="http://www.tunisvista.com/medias/mbc-drama-plus-tv-live-online-streaming.png" group-title="MBC CHANNELS",MBC Drama +
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://play.arab-stream.live/p/mbc-drama-plus.html
 #EXTINF:-1 tvg-id="143" tvg-name="MBC Maser Drama" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/6/61/MBC_Masr_Drama_Logo.svg" group-title="MBC CHANNELS",MBC Maser Drama
 https://play.arab-stream.live/p/mbc-misr-drama.html
@@ -196,204 +350,400 @@ https://play.arab-stream.live/p/mbc-bollywood.html
 #EXTINF:-1 tvg-id="144" tvg-name="MBC FM - 2" tvg-logo="https://www.lyngsat.com/logo/radio/mm/mbc_ae_fm.png" group-title="MBC CHANNELS",MBC FM - 2
 https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-fm/3f36f7db6086acf058dc51681c87f8ad/index.m3u8
 #EXTINF:-1 tvg-id="144" tvg-name="MBC FM - 1" tvg-logo="https://www.lyngsat.com/logo/radio/mm/mbc_ae_fm.png" group-title="MBC CHANNELS",MBC FM - 1
-https://dbbv9umqcd7cs.cloudfront.net/out/v1/db15b75c3cc0400c91961468d6a232ac/index.m3u8?t=THSv9EppyAjTho3wdP13WQ&e=1797145359
+https://dbbv9umqcd7cs.cloudfront.net/out/v1/db15b75c3cc0400c91961468d6a232ac/index.m3u8?t=XgHPip78ucC70eVO10JQ2g&e=1797145826
 #EXTINF:-1 tvg-id="145" tvg-name="Panorama FM" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Panorama_FM_Logo.svg/1200px-Panorama_FM_Logo.svg.png" group-title="MBC CHANNELS",Panorama FM
-https://shls-panoramafm-prod-dub.shahid.net/out/v1/66262e420d824475aaae794dc2d69f14/index.m3u8?t=3W84ETyIepi81bXZRw3YXg&e=1797145360
+https://shls-panoramafm-prod-dub.shahid.net/out/v1/66262e420d824475aaae794dc2d69f14/index.m3u8?t=RkL2UcYJE-Vdwo5L9kb_3g&e=1797145826
 #EXTINF:-1 tvg-id="220" tvg-name="France 2" tvg-logo="https://www.francetvpub.fr/wp-content/uploads/2018/01/france_2_logo_rvb_2_couleur_noir-crop-1-300x239.png" group-title="FRANCE CHANNELS",France 2
-http://ar.ycncdn.online/live/143/index.m3u8?t=NiWfJSuDCKzr-GrqZ7MgNw&e=1797145360
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/143/index.m3u8?t=uQJ7TMHM_9XcrqGe0NVPlw&e=1797145827
 #EXTINF:-1 tvg-id="221" tvg-name="France 3" tvg-logo="https://www.francetvpub.fr/wp-content/uploads/2018/01/france_3_logo_rvb_3_couleur_noir-crop-1-300x239.png" group-title="FRANCE CHANNELS",France 3
-http://ar.ycncdn.online/live/144/index.m3u8?t=r2cHWi2ngoToLswWR9bHWg&e=1797145360
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/144/index.m3u8?t=Gkmv5napdP0O82hWk9-xzQ&e=1797145827
 #EXTINF:-1 tvg-id="222" tvg-name="France 4" tvg-logo="https://www.francetvpub.fr/wp-content/uploads/2018/01/france_4_logo_rvb_4_couleur_noir-crop-1-300x239.png" group-title="FRANCE CHANNELS",France 4
-http://ar.ycncdn.online/live/145/index.m3u8?t=TV3mujNNnNHW1MrSHCYTSg&e=1797145360
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/145/index.m3u8?t=6faW0ZecdE_lPUFQvOd89A&e=1797145827
 #EXTINF:-1 tvg-id="223" tvg-name="France 5" tvg-logo="https://www.francetvpub.fr/wp-content/uploads/2018/01/france_5_logo_rvb_5_couleur_noir-crop-1-300x239.png" group-title="FRANCE CHANNELS",France 5
-http://ar.ycncdn.online/live/146/index.m3u8?t=vvDIsoHNHjNdoehL5Zh8mQ&e=1797145361
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/146/index.m3u8?t=o-yiTRrVIQNlcdZHsUILwQ&e=1797145827
 #EXTINF:-1 tvg-id="225" tvg-name="France Info" tvg-logo="https://i.imgur.com/wbZEvwV.jpg" group-title="FRANCE CHANNELS",France Info
-http://ar.ycncdn.online/live/152/index.m3u8?t=xtW0qudnVy75xQXLds2fFA&e=1797145361
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/152/index.m3u8?t=rrvnX9mohMSU0RhOrdf67g&e=1797145827
 #EXTINF:-1 tvg-id="232" tvg-name="L'Equipe 21" tvg-logo="https://www.eurotopics.net/cache/images/6/148686-medium_logo-teaser300.jpg?B8CBC" group-title="FRANCE CHANNELS",L'Equipe 21
-http://ar.ycncdn.online/live/151/index.m3u8?t=R0x2WlFHMCVXZDwg57Twcw&e=1797145361
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/151/index.m3u8?t=Yy-HgyCcH-uFPDfgyNhBmg&e=1797145828
 #EXTINF:-1 tvg-id="226" tvg-name="RMC Sport 1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Logo_RMC_Sport_1_2018.svg/2560px-Logo_RMC_Sport_1_2018.svg.png" group-title="FRANCE CHANNELS",RMC Sport 1
-http://ar.ycncdn.online/live/137000/index.m3u8?t=EhD5pv7vqN071U5dIsxqmg&e=1797145361
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/137000/index.m3u8?t=KnRc8b38KIQEdrr4ANPY7w&e=1797145828
 #EXTINF:-1 tvg-id="227" tvg-name="RMC Sport 2" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Logo_RMC_Sport_2_2018.svg/2560px-Logo_RMC_Sport_2_2018.svg.png" group-title="FRANCE CHANNELS",RMC Sport 2
-http://ar.ycncdn.online/live/138/index.m3u8?t=OKPSaV6ZoCYoaTRgzkb3Fw&e=1797145361
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/138/index.m3u8?t=ermVPHKyP7_kfn7keotLnw&e=1797145828
 #EXTINF:-1 tvg-id="231" tvg-name="RMC Decouv - 1" tvg-logo="https://i.imgur.com/VChW9T0.png" group-title="FRANCE CHANNELS",RMC Decouv - 1
-http://ar.ycncdn.online/live/136/index.m3u8?t=_qcdMkHQJ-99GDovpNvPMg&e=1797145361
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/136/index.m3u8?t=A3RAMbmWGUpNeeG8MhD2Xw&e=1797145828
 #EXTINF:-1 tvg-id="231" tvg-name="RMC Decouv - 2" tvg-logo="https://i.imgur.com/VChW9T0.png" group-title="FRANCE CHANNELS",RMC Decouv - 2
-https://d2mt8for1pddy4.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-6uronj7gzvy4j/index.m3u8?t=wuK64e447nBgeT9BPSJfAw&e=1797145361
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://d2mt8for1pddy4.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-6uronj7gzvy4j/index.m3u8?t=xAuiqFLDpyhk2ab7CJ2wog&e=1797145828
 #EXTINF:-1 tvg-id="233" tvg-name="Eurosport 1" tvg-logo="https://cdn.broadbandtvnews.com/wp-content/uploads/2015/11/14120518/Eurosport-1-symbol.png" group-title="FRANCE CHANNELS",Eurosport 1
-http://ar.ycncdn.online/live/123/index.m3u8?t=XBn_eEMIvZdoMXHfzko6qQ&e=1797145361
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/123/index.m3u8?t=cRbhVdIFNWpXdjDwHiLGmw&e=1797145828
 #EXTINF:-1 tvg-id="234" tvg-name="Eurosport 2" tvg-logo="https://cdn.broadbandtvnews.com/wp-content/uploads/2015/11/14120519/Eurosport-2-symbol.png" group-title="FRANCE CHANNELS",Eurosport 2
-http://ar.ycncdn.online/live/124/index.m3u8?t=buovUPfcly89ymXY1mEOHw&e=1797145361
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/124/index.m3u8?t=yLI6umJR9rQzA0-C2dR1LQ&e=1797145828
 #EXTINF:-1 tvg-id="241" tvg-name="Euronews" tvg-logo="https://i.imgur.com/pjsFXSQ.jpg" group-title="FRANCE CHANNELS",Euronews
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 http://www.dailymotion.com/embed/video/x2j4lj9?autoPlay=1
 #EXTINF:-1 tvg-id="242" tvg-name="RT France - YouTube" tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWoq8uhLsQ7Ljlj1fnyLxPKl-yS2HT4NghMWGg12k1GUc7mZG2YotVQ4r0XMsgifpJfDQ&usqp=CAU" group-title="FRANCE CHANNELS",RT France - YouTube
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://www.youtube.com/embed/SjV-bNomRkY
 #EXTINF:-1 tvg-id="242" tvg-name="RT France - 1" tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWoq8uhLsQ7Ljlj1fnyLxPKl-yS2HT4NghMWGg12k1GUc7mZG2YotVQ4r0XMsgifpJfDQ&usqp=CAU" group-title="FRANCE CHANNELS",RT France - 1
-https://rt-fra.gcdn.co:443/live/rtfrance/playlist.m3u8?t=MIMjCZ2YniJDa_0XlyWbog&e=1797145362
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://rt-fra.gcdn.co:443/live/rtfrance/playlist.m3u8?t=fBZUM05xqx9fyeqL7Wkf2Q&e=1797145829
 #EXTINF:-1 tvg-id="244" tvg-name="TV5Monde Info" tvg-logo="https://i.ibb.co/drk4BWw/tv5inf.png" group-title="FRANCE CHANNELS",TV5Monde Info
-https://ott.tv5monde.com/Content/HLS/Live/channel(info)/variant.m3u8?t=NnlSupYG2JLIR6Fy8S7qAw&e=1797145362
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://ott.tv5monde.com/Content/HLS/Live/channel(info)/variant.m3u8?t=cNuEeqNCBPPTiCJ1264AWQ&e=1797145829
 #EXTINF:-1 tvg-id="1040" tvg-name="C8" tvg-logo="https://i.imgur.com/xjGbYQi.png" group-title="FRANCE CHANNELS",C8
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://www.dailymotion.com/embed/video/x5gv5rr?autoplay=1
 #EXTINF:-1 tvg-id="1041" tvg-name="CNEWS" tvg-logo="https://i.imgur.com/4fWH8g7.png" group-title="FRANCE CHANNELS",CNEWS
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://www.dailymotion.com/embed/video/x3b68jn?autoplay=true
 #EXTINF:-1 tvg-id="1042" tvg-name="CSTAR" tvg-logo="https://i.imgur.com/QhAvgum.png" group-title="FRANCE CHANNELS",CSTAR
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://www.dailymotion.com/embed/video/x5gv5v0?autoplay=1
 #EXTINF:-1 tvg-id="1043" tvg-name="Public Sénat" tvg-logo="https://i.imgur.com/bHNBylU.png" group-title="FRANCE CHANNELS",Public Sénat
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 http://free.fullspeed.tv/iptv-query?streaming-ip=https://www.dailymotion.com/video/xkxbzc
 #EXTINF:-1 tvg-id="1853" tvg-name="TV5MONDE Style" tvg-logo="https://i.ibb.co/WPbxmgn/tv5style.png" group-title="FRANCE CHANNELS",TV5MONDE Style
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://ott.tv5monde.com/Content/HLS/Live/channel(style1)/index.m3u8
 #EXTINF:-1 tvg-id="236" tvg-name="TF1" tvg-logo="https://i.imgur.com/01CWUCT.png" group-title="FRANCE CHANNELS",TF1
-http://ar.ycncdn.online/live/00000/index.m3u8?t=hFcDZLM4UUI7p6QChvPiRg&e=1797145363
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/00000/index.m3u8?t=RUZ5w2oOu3k_wyFql-N_oA&e=1797145830
 #EXTINF:-1 tvg-id="237" tvg-name="LCI" tvg-logo="https://upload.wikimedia.org/wikipedia/en/thumb/0/0c/La_Cha%C3%AEne_Info_%28logo%29.svg/800px-La_Cha%C3%AEne_Info_%28logo%29.svg.png" group-title="FRANCE CHANNELS",LCI
-https://raw.githubusercontent.com/ipstreet312/freeiptv/master/ressources/btv/py/lci1.m3u8?t=T-Ftd8ZVVG65-W8ynfmHhQ&e=1797145363
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://raw.githubusercontent.com/ipstreet312/freeiptv/master/ressources/btv/py/lci1.m3u8?t=Ppxt96iFGV4aSyXwm-umEg&e=1797145831
 #EXTINF:-1 tvg-id="495" tvg-name="Arte" tvg-logo="https://i.imgur.com/Pq5E77e.png" group-title="FRANCE CHANNELS",Arte
-http://ar.ycncdn.online/live/102/index.m3u8?t=2r9h8XYA6bZC1sc2zYAzaw&e=1797145364
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/102/index.m3u8?t=_mq46aYWk1YFF_HE5adT9g&e=1797145831
 #EXTINF:-1 tvg-id="1670" tvg-name="BFM TV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Logo_BFMTV_2019.svg/800px-Logo_BFMTV_2019.svg.png" group-title="FRANCE CHANNELS",BFM TV
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 http://azrotv.com/pyr/?id=aHR0cHM6Ly9taXQyLWNkbi1lZGdlLWxpdmUwNi5wZmQuc2ZyLm5ldC9iZm0tbmNkbi1saXZlLXByZW1pdW0tcGFsMS5wZmQuc2ZyLm5ldC9zaWQ9MDU0YWthcG1pbmphc2Vrc21rcmcvc2hscy9MSVZFJEJGTV9UVi9pbmRleC5tM3U4P3N0YXJ0PUxJVkUmZW5kPUVORA==
 #EXTINF:-1 tvg-id="1671" tvg-name="BFM Alsace" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Logo_BFM_Alsace.svg/langfr-800px-Logo_BFM_Alsace.svg.png" group-title="FRANCE CHANNELS",BFM Alsace
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://azrotv.com/pyr/?id=aHR0cHM6Ly9uY2RuLWxpdmUtYmZtLnBmZC5zZnIubmV0L3NobHMvTElWRSRCRk1fQUxTQUNFL2luZGV4Lm0zdTg/c3RhcnQ9TElWRSZlbmQ9RU5E
 #EXTINF:-1 tvg-id="245" tvg-name="BFM Lille" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Logo_BFM_Grand_Lille.svg/langfr-800px-Logo_BFM_Grand_Lille.svg.png" group-title="FRANCE CHANNELS",BFM Lille
-https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFMGRANDLILLE/index.m3u8?start=LIVE&end=END&t=YmvoHTmoDBmZ9a2Yv3Phlw&e=1797145365
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFMGRANDLILLE/index.m3u8?start=LIVE&end=END&t=ZRW3c4urjkGaVk1zzlo0sQ&e=1797145833
 #EXTINF:-1 tvg-id="246" tvg-name="BFM Littoral" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Logo_BFM_Grand_Littoral.svg/1200px-Logo_BFM_Grand_Littoral.svg.png" group-title="FRANCE CHANNELS",BFM Littoral
-https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFMGRANDLITTORAL/index.m3u8?start=LIVE&end=END&t=sP1LycDYFVJ55Rgilos02g&e=1797145366
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFMGRANDLITTORAL/index.m3u8?start=LIVE&end=END&t=emnNBNjyefQQZ5u9ll451Q&e=1797145833
 #EXTINF:-1 tvg-id="257" tvg-name="ACTION HD" tvg-logo="https://i.imgur.com/P92AHnO.png" group-title="FRANCE CHANNELS",ACTION HD
-http://ar.ycncdn.online/live/125/index.m3u8?t=gS1525Q_YAmUaZDm2YW9Bg&e=1797145366
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/125/index.m3u8?t=R5gHdqHHBHlJhO2NS4TDbw&e=1797145833
 #EXTINF:-1 tvg-id="248" tvg-name="Paris Premier" tvg-logo="https://thumb.canalplus.pro/http/unsafe/epg.canal-plus.com/mycanal/img/CHN43FN/PNG/213X160/CHN43FB_294.PNG" group-title="FRANCE CHANNELS",Paris Premier
-http://ar.ycncdn.online/live/134/index.m3u8?t=-jrzfLCuQE3hyoMpR0P3rw&e=1797145366
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/134/index.m3u8?t=hevJcY_rpFN8ybSMYmz0Pw&e=1797145833
 #EXTINF:-1 tvg-id="250" tvg-name="NRJ Hits" tvg-logo="https://upload.wikimedia.org/wikipedia/fr/thumb/3/36/NRJ_Hits_2017.svg/1200px-NRJ_Hits_2017.svg.png" group-title="FRANCE CHANNELS",NRJ Hits
-http://ar.ycncdn.online/live/155/index.m3u8?t=RxE6N0YzJujzYCmwxUai-A&e=1797145366
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/155/index.m3u8?t=uIcPHY_lqfVrx87wwMyslQ&e=1797145834
 #EXTINF:-1 tvg-id="251" tvg-name="M6" tvg-logo="https://i.imgur.com/EilhGu3.png" group-title="FRANCE CHANNELS",M6
-https://shls-m6-france-prod-dub.shahid.net/out/v1/c8a9f6e000cd4ebaa4d2fc7d18c15988/index.m3u8?t=7ZC3j9OwcXKt2H47DClrIw&e=1797145366
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://shls-m6-france-prod-dub.shahid.net/out/v1/c8a9f6e000cd4ebaa4d2fc7d18c15988/index.m3u8?t=Px4Up59lV5yAAgAUdkUw6Q&e=1797145834
 #EXTINF:-1 tvg-id="252" tvg-name="6ter" tvg-logo="https://i.imgur.com/gNnFfjR.png" group-title="FRANCE CHANNELS",6ter
-http://ar.ycncdn.online/live/156/index.m3u8?t=-q-RKLVltX0JKfaGhLsANw&e=1797145367
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/156/index.m3u8?t=EP0xGaVxLB10WLnIL4pDoQ&e=1797145834
 #EXTINF:-1 tvg-id="253" tvg-name="W9" tvg-logo="https://i.imgur.com/kGcOLgq.png" group-title="FRANCE CHANNELS",W9
-http://ar.ycncdn.online/live/150/index.m3u8?t=6bvbtINzPzdQ_mTm-YFjwg&e=1797145367
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/150/index.m3u8?t=LDb1Ljss4S8CF6LMRbAuSQ&e=1797145834
 #EXTINF:-1 tvg-id="254" tvg-name="13 Eme Rue" tvg-logo="https://upload.wikimedia.org/wikipedia/fr/thumb/2/29/Logo_13e_Rue_%282017%29.svg/1200px-Logo_13e_Rue_%282017%29.svg.png" group-title="FRANCE CHANNELS",13 Eme Rue
-http://ar.ycncdn.online/live/100/index.m3u8?t=4HCKbWBllmgFiFat3KH51w&e=1797145367
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/100/index.m3u8?t=IPZhOwIEB5bTQquqVdp0Rg&e=1797145834
 #EXTINF:-1 tvg-id="256" tvg-name="CINE Emotion" tvg-logo="https://thumb.canalplus.pro/http/unsafe/epg.canal-plus.com/mycanal/img/CHN43FN/PNG/213X160/CHN43FB_396.PNG" group-title="FRANCE CHANNELS",CINE Emotion
-http://ar.ycncdn.online/live/119/index.m3u8?t=I58IY3EOsr29JV8b2lNW6A&e=1797145367
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/119/index.m3u8?t=GzRCQKKnfunL-uWhszMdTQ&e=1797145834
 #EXTINF:-1 tvg-id="255" tvg-name="CINE PREMIER" tvg-logo="https://thumb.canalplus.pro/http/unsafe/epg.canal-plus.com/mycanal/img/CHN43FN/PNG/213X160/CHN43FB_322.PNG" group-title="FRANCE CHANNELS",CINE PREMIER
-http://ar.ycncdn.online/live/120/index.m3u8?t=8Btz461eGscLYK2HsFXixQ&e=1797145367
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/120/index.m3u8?t=ay1CPaBQ_bi5coy3BsYi1w&e=1797145834
 #EXTINF:-1 tvg-id="258" tvg-name="CANAL PLUS" tvg-logo="https://i.imgur.com/c7sEUYE.png" group-title="FRANCE CHANNELS",CANAL PLUS
-http://ar.ycncdn.online/live/106/index.m3u8?t=VYBJeBsoRKRoPC1c6QyDoA&e=1797145367
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/106/index.m3u8?t=5cWN82Dp8zu4fbhiRNl2iw&e=1797145835
 #EXTINF:-1 tvg-id="259" tvg-name="CANAL+ SPORT - 1" tvg-logo="https://thumb.canalplus.pro/http/unsafe/epg.canal-plus.com/mycanal/img/CHN43FN/PNG/213X160/CHN43FB_177.PNG" group-title="FRANCE CHANNELS",CANAL+ SPORT - 1
-http://ar.ycncdn.online/live/117/index.m3u8?t=DVGliIsZhcxgbswRin-YaA&e=1797145367
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/117/index.m3u8?t=hbnLbnYU5nraHj8XKCQejw&e=1797145835
 #EXTINF:-1 tvg-id="259" tvg-name="CANAL+ SPORT - 2" tvg-logo="https://thumb.canalplus.pro/http/unsafe/epg.canal-plus.com/mycanal/img/CHN43FN/PNG/213X160/CHN43FB_177.PNG" group-title="FRANCE CHANNELS",CANAL+ SPORT - 2
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://stitichsports.com/tv/live/382-plus-sport-2
 #EXTINF:-1 tvg-id="260" tvg-name="CANAL+ CINEMA" tvg-logo="https://thumb.canalplus.pro/http/unsafe/epg.canal-plus.com/mycanal/img/CHN43FN/PNG/213X160/CHN43FB_198.PNG" group-title="FRANCE CHANNELS",CANAL+ CINEMA
-http://ar.ycncdn.online/live/107/index.m3u8?t=AxqRXxFGDPn1AEAHo_gSKA&e=1797145368
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/107/index.m3u8?t=Z6BSoL1kPtZAnTd8GeHpPg&e=1797145835
 #EXTINF:-1 tvg-id="261" tvg-name="CANAL+ DECALE" tvg-logo="https://thumb.canalplus.pro/http/unsafe/epg.canal-plus.com/mycanal/img/CHN43FN/PNG/213X160/CHN43FB_257.PNG" group-title="FRANCE CHANNELS",CANAL+ DECALE
-http://ar.ycncdn.online/live/108/index.m3u8?t=FJozjs2uJOGQFk9At62Cew&e=1797145368
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/108/index.m3u8?t=MUvOJHXGKTh_DfQsgDKVlA&e=1797145835
 #EXTINF:-1 tvg-id="262" tvg-name="CANAL+ FAMILY" tvg-logo="https://thumb.canalplus.pro/http/unsafe/epg.canal-plus.com/mycanal/img/CHN43FB/PNG/220X165/CHN43FB_259.PNG" group-title="FRANCE CHANNELS",CANAL+ FAMILY
-http://ar.ycncdn.online/live/109/index.m3u8?t=RvmRpBt3ZrBJfNDMG3mYUw&e=1797145368
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/109/index.m3u8?t=KW1RsjtFvU9xI-nhPNV3AQ&e=1797145835
 #EXTINF:-1 tvg-id="263" tvg-name="CANAL+ SERIES" tvg-logo="https://thumb.canalplus.pro/http/unsafe/epg.canal-plus.com/mycanal/img/CHN43FB/PNG/213X160/CHN43FB_481.PNG" group-title="FRANCE CHANNELS",CANAL+ SERIES
-http://ar.ycncdn.online/live/116/index.m3u8?t=44EtTa0tHL8h_-ggjR8Z0A&e=1797145368
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/116/index.m3u8?t=WfcH87cdbpXjdg0Arz50-A&e=1797145835
 #EXTINF:-1 tvg-id="265" tvg-name="CANALPLAY 1" tvg-logo="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhEF64-3MIZZPB4_wluIL-3eqYCtQhymzYnSvGku4ksiMY7-yc-PEN4dsLN0yVWyoUSwubdMfBXcH5W9RGOryFgRQch8U1T3r9TJZrzTxgdJfnN7VpXe5omfioVW7cQqWhqvAk0BfsUB8R2FufkIByinX70mbrYCeLVI8XWB1ezY4jQO-d1ZPStAGev/s1600/canal_play_1.png" group-title="FRANCE CHANNELS",CANALPLAY 1
-http://ar.ycncdn.online/live/111/index.m3u8?t=nc4TrZfff3clxDC8o79IkA&e=1797145368
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/111/index.m3u8?t=w5RWfVfPEM5tY8wC1H3N7w&e=1797145835
 #EXTINF:-1 tvg-id="266" tvg-name="CANALPLAY 2" tvg-logo="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhsVo4FmCTijXss_4MtG75kX7ut1RnTd7xU7w_jneIkivHnJrqIDRphvH0UEqwg4RyE-unl0Bucye3t5A8yp_bMQbXkfUwaRYCo8xSSxVz6wUQWL9W4cdZOD_xNcNrAcCsPp_BhMt_hF-gn2tReR87FGp_L6wWe3WE1YZfyHMFWqv7WY4p8pbQit_PB/s1600/canal_play_2.png" group-title="FRANCE CHANNELS",CANALPLAY 2
-http://ar.ycncdn.online/live/112/index.m3u8?t=qH2lIIfyyGUdAdAN2y710Q&e=1797145368
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/112/index.m3u8?t=sM9NEShj8r4cZaUzbxl6OA&e=1797145836
 #EXTINF:-1 tvg-id="267" tvg-name="CANALPLAY 3" tvg-logo="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgmOjdEyhOmgF4ggEihuLISwkM1kMFg6npotj_KGsDcclsjLclVAqT3cXXDF3udUJIS3rEi73VIHfNOO66Og3Jf6UPpeTsBUZKHvH1e0A_4jGpza0Ep0dPov-PUcwYcdxHpPHnmMZ1xD2S2U7HbtuVMpgFyKo56etoosjknSFDCyUigHAyGLZmWeNLH/s1600/canal_play_3.png" group-title="FRANCE CHANNELS",CANALPLAY 3
-http://ar.ycncdn.online/live/113/index.m3u8?t=xmqsoRHquFQVoAj-cZbt-A&e=1797145368
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/113/index.m3u8?t=2c4TuVh3WShkTm-3vhIlFA&e=1797145836
 #EXTINF:-1 tvg-id="268" tvg-name="CANALPLAY 4" tvg-logo="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiPBBU3sKd705_pW31e11bvB-wn8qAYUfzLM4gy8Y6vnQ-euyrRouRHi-wjwy8cas4IxrV0OILOUK-9EKqDicZsXNlVVqP7ieu8fhu4iSG0mPQzLIZE7yUqxWPaONe6KWPlsbtnjLnUnWI0ubelUYSVPLoNBPwEHTiO9RvoRywiUemi-73ER14RcwY5/s1600/canal_play_4.png" group-title="FRANCE CHANNELS",CANALPLAY 4
-http://ar.ycncdn.online/live/114/index.m3u8?t=BOhlkBwpyxC0sdaYHdiMFw&e=1797145369
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/114/index.m3u8?t=gjVZsdwRTIR2RjN-wBk44w&e=1797145836
 #EXTINF:-1 tvg-id="269" tvg-name="CANALPLAY 5" tvg-logo="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEipMSCOTEeEoqfQE4P_csXPC67vhkjkHSGKu_kMgNksfX5seQXgs26Mb43Ala4wkoLFLxj_6aT_ojWWI3Epe_aj6o0A_Az8sQrBZrUupTqK8Bbspw22WwgEcyyUcLyoWrF-TbSrO_d1pizS1X4MmDsd9H97O6gYTkM7Wed4-e8VJm4GY_kTwEwXSn7g/s1600/canal_play_5.png" group-title="FRANCE CHANNELS",CANALPLAY 5
-http://ar.ycncdn.online/live/115/index.m3u8?t=JAnxDnm0VS1gbnd3Pi9nCg&e=1797145369
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/115/index.m3u8?t=fdoHJeXzDGTcDUdcIxo3aA&e=1797145836
 #EXTINF:-1 tvg-id="286" tvg-name="Planete + CI" tvg-logo="https://i.imgur.com/RpyXijh.png" group-title="FRANCE CHANNELS",Planete + CI
-http://ar.ycncdn.online/live/135/index.m3u8?t=TvEmb0P6w7-tQAty1mREPA&e=1797145369
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/135/index.m3u8?t=3COgoKZnaNlky69WppBMsw&e=1797145836
 #EXTINF:-1 tvg-id="287" tvg-name="Animaux TV - 1" tvg-logo="https://i.imgur.com/P29gzN9.png" group-title="FRANCE CHANNELS",Animaux TV - 1
-http://ar.ycncdn.online/live/005581/index.m3u8?t=lx4xN6fkR6P_d2pXZOnitw&e=1797145369
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/005581/index.m3u8?t=tRuZlgyinnef3y3wgZSQrw&e=1797145836
 #EXTINF:-1 tvg-id="287" tvg-name="Animaux TV - Multi" tvg-logo="https://i.imgur.com/P29gzN9.png" group-title="FRANCE CHANNELS",Animaux TV - Multi
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://bit.ly/animaux_inspiration_m3u8
 #EXTINF:-1 tvg-id="288" tvg-name="Nat Geo Wild" tvg-logo="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhRmf3dMvlhE_88uK8hIX56MZB-Bcwd9y2ZrQRSD9ey5tdTKJ0CkE5QdLuEl42mVwnIJkKQ78WMEpnu8ZL5xrTBhmmSBZsWsRw60PlECaS97RFJmFwSp2pp9NeISOrwzExC8BYpsksRnzBSzcYSS5qO6coKvQB3rZ3G92svpaFgo9dquCr5168UCX5n/s320/nat_geo_wild.png" group-title="FRANCE CHANNELS",Nat Geo Wild
-http://ar.ycncdn.online/live/128/index.m3u8?t=TwsU1LN9kXilnlxQiwXjtg&e=1797145369
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/128/index.m3u8?t=4h5K3Zw6euQFp-TFnIPsTQ&e=1797145836
 #EXTINF:-1 tvg-id="411" tvg-name="Le Figaro IDF - 2" tvg-logo="https://i.ibb.co/hcPj99k/fgro.png" group-title="FRANCE CHANNELS",Le Figaro IDF - 2
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://figarotv-live.freecaster.com/live/freecaster/figarotv.m3u8
 #EXTINF:-1 tvg-id="411" tvg-name="Le Figaro IDF - 1" tvg-logo="https://i.ibb.co/hcPj99k/fgro.png" group-title="FRANCE CHANNELS",Le Figaro IDF - 1
-https://static.lefigaro.fr/secom/tnt.m3u8?t=IocPQ9lfrJmoRBK0UgxHcg&e=1797145369
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://static.lefigaro.fr/secom/tnt.m3u8?t=OwsAESP8I05SIJweojM-qA&e=1797145837
 #EXTINF:-1 tvg-id="439" tvg-name="Monde du Loisir - 1" tvg-logo="https://yt3.ggpht.com/ytc/AAUvwngiNGUX760PCt5cs_chvGXbZ1FI8ILtk4bbWA0w=s900-c-k-c0x00ffffff-no-rj" group-title="FRANCE CHANNELS",Monde du Loisir - 1
-http://tv.mondeduloisir.fr:1935/tixtv/smil:web.smil/index.m3u8?t=NnwF2qDV40TkpDT9snMVNg&e=1797145369
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://tv.mondeduloisir.fr:1935/tixtv/smil:web.smil/index.m3u8?t=uqM4s1UkN2O5nokEnvDEag&e=1797145837
 #EXTINF:-1 tvg-id="439" tvg-name="Monde du Loisir - 2" tvg-logo="https://yt3.ggpht.com/ytc/AAUvwngiNGUX760PCt5cs_chvGXbZ1FI8ILtk4bbWA0w=s900-c-k-c0x00ffffff-no-rj" group-title="FRANCE CHANNELS",Monde du Loisir - 2
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://5f5ef28097114.streamlock.net/tixtv/smil:web.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="439" tvg-name="Monde du Loisir - 3" tvg-logo="https://yt3.ggpht.com/ytc/AAUvwngiNGUX760PCt5cs_chvGXbZ1FI8ILtk4bbWA0w=s900-c-k-c0x00ffffff-no-rj" group-title="FRANCE CHANNELS",Monde du Loisir - 3
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://www.mondeduloisir.fr/tv-en-direct/
 #EXTINF:-1 tvg-id="443" tvg-name="Le Figaro Live" tvg-logo="https://i.ibb.co/hcPj99k/fgro.png" group-title="FRANCE CHANNELS",Le Figaro Live
-https://d358c6mfrono1y.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-0ppx9nh29jpk7-prod/490bc6dd-734b-4242-8810-294896740082/2.m3u8?t=6b3bU2mp3xbMGGvIrsJrIg&e=1797145369
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://d358c6mfrono1y.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-0ppx9nh29jpk7-prod/490bc6dd-734b-4242-8810-294896740082/2.m3u8?t=20kvsA1lYN5HgfoV7oiRgg&e=1797145837
 #EXTINF:-1 tvg-id="444" tvg-name="CANAL J" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Canal_J_Logo_2019.svg/1200px-Canal_J_Logo_2019.svg.png" group-title="FRANCE CHANNELS",CANAL J
-http://ar.ycncdn.online/live/110/index.m3u8?t=TrX0tdedJHpNsGDZ-DWOPQ&e=1797145370
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/110/index.m3u8?t=Fu2opli0F_czeAnp-dT1yA&e=1797145837
 #EXTINF:-1 tvg-id="450" tvg-name="Gulli - 1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/e/eb/Gulli_2017_nouveau_logo.jpg" group-title="FRANCE CHANNELS",Gulli - 1
-http://ar.ycncdn.online/live/129/index.m3u8?t=p9S1LIyj75699PfbUBx1UQ&e=1797145370
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/129/index.m3u8?t=cp8sXRTOJXtyS3DnrtWxng&e=1797145837
 #EXTINF:-1 tvg-id="450" tvg-name="Gulli - 2" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/e/eb/Gulli_2017_nouveau_logo.jpg" group-title="FRANCE CHANNELS",Gulli - 2
-https://origin2-6play.live.6cloud.fr/pool_rnpls9by/gulli/sixplaysd/hls_short_q2hyb21h_gulli/index.m3u8?t=fshnaeF36Sb1PC_aaOeqcQ&e=1797145370
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://origin2-6play.live.6cloud.fr/pool_rnpls9by/gulli/sixplaysd/hls_short_q2hyb21h_gulli/index.m3u8?t=IZWmQDDvfr-7c7ORzcyX1A&e=1797145837
 #EXTINF:-1 tvg-id="451" tvg-name="Disney XD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Disney_XD_-_2015.svg/1200px-Disney_XD_-_2015.svg.png" group-title="FRANCE CHANNELS",Disney XD
-http://ar.ycncdn.online/live/122/index.m3u8?t=7PP8JEZ3yBCrEL507VCJ9w&e=1797145370
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/122/index.m3u8?t=-7EHlgYFC77ZdT2UZ_JZww&e=1797145837
 #EXTINF:-1 tvg-id="452" tvg-name="Boomerang FR" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Boomerang_2014_logo.svg/280px-Boomerang_2014_logo.svg.png" group-title="FRANCE CHANNELS",Boomerang FR
-http://ar.ycncdn.online/live/082/index.m3u8?t=LrMmCk7CgNKYUwb06esrKg&e=1797145370
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/082/index.m3u8?t=1ROuV1FzRiy5Qbsf9xefIA&e=1797145837
 #EXTINF:-1 tvg-id="453" tvg-name="Disney JR" tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQmGQIsgzsWTdPvHjHB5E2VLM_DVoYqx83pt3aww-l&s" group-title="FRANCE CHANNELS",Disney JR
-http://ar.ycncdn.online/live/121/index.m3u8?t=TL7zKfdIIh9v57F_SXbbiA&e=1797145370
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/121/index.m3u8?t=dRyPGKfY-8DmdOmnn5cf_Q&e=1797145838
 #EXTINF:-1 tvg-id="454" tvg-name="Cartoon Network" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Cartoon_Network_2010_logo.svg/640px-Cartoon_Network_2010_logo.svg.png" group-title="FRANCE CHANNELS",Cartoon Network
-http://ar.ycncdn.online/live/118/index.m3u8?t=ELCtVWlsoi7E_e-oYLlzhg&e=1797145370
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/118/index.m3u8?t=4XyivmSmUkn6IIjbFna3ig&e=1797145838
 #EXTINF:-1 tvg-id="455" tvg-name="Nickelodeon FR" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/f/fa/Nickelodeon_logo_2009.png" group-title="FRANCE CHANNELS",Nickelodeon FR
-http://ar.ycncdn.online/live/132/index.m3u8?t=hiiXLqpHAu20SVEeNtnGog&e=1797145370
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/132/index.m3u8?t=dsiVrM8fjrg7jy_hh19oNw&e=1797145838
 #EXTINF:-1 tvg-id="456" tvg-name="Nick JR" tvg-logo="https://i.imgur.com/xpPToLh.png" group-title="FRANCE CHANNELS",Nick JR
-http://ar.ycncdn.online/live/133/index.m3u8?t=4UrmwWQmnd1Y-wrPBQucwA&e=1797145371
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/133/index.m3u8?t=iQX-CzB5z5pAN_L6Fc3PoQ&e=1797145838
 #EXTINF:-1 tvg-id="457" tvg-name="MANGAS" tvg-logo="https://i.imgur.com/D3sP87Y.png" group-title="FRANCE CHANNELS",MANGAS
-http://ar.ycncdn.online/live/130/index.m3u8?t=qYbzwWuW8pOAcBFg_wjVOA&e=1797145371
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/130/index.m3u8?t=jTU7QNqHT7M_95-DH5rCfw&e=1797145838
 #EXTINF:-1 tvg-id="458" tvg-name="Boing TV" tvg-logo="https://mr.comingsoon.it/imgdb/guidatv/loghi-225px/28.png" group-title="FRANCE CHANNELS",Boing TV
-http://flusonic-1.platinum-tv.com/boing/index.m3u8?token=test&t=upEky-j-cYPs6H-EwFEecw&e=1797145371
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://flusonic-1.platinum-tv.com/boing/index.m3u8?token=test&t=8tSbqgOCEKiQusxalO6gIA&e=1797145838
 #EXTINF:-1 tvg-id="461" tvg-name="Nord-Africaine" tvg-logo="https://i1.wp.com/www.millereponses.com/wp-content/uploads/2018/11/chaine-nord-africaine-frequence-nilesat.jpg?ssl=1" group-title="FRANCE CHANNELS",Nord-Africaine
-https://live.creacast.com/cna/stream/playlist.m3u8?t=97no4734Awu5-8SmSoA_rg&e=1797145371
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://live.creacast.com/cna/stream/playlist.m3u8?t=0SBwJXZvGwEVopMy9hAT4w&e=1797145839
 #EXTINF:-1 tvg-id="466" tvg-name="TMA Caraibes" tvg-logo="https://televisiontma.pagesperso-orange.fr/Images/Logo-TMA-pour-annonceurs.png" group-title="FRANCE CHANNELS",TMA Caraibes
-http://hls.tmacaraibes.com/live/index.m3u8?t=txSRll3mr-z0NFoLDFjQFg&e=1797145371
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://hls.tmacaraibes.com/live/index.m3u8?t=ZH0bZEQ2j5eLoc9C6sYlMw&e=1797145839
 #EXTINF:-1 tvg-id="467" tvg-name="Contact fell" tvg-logo="https://static-media.streema.com/media/cache/27/8d/278de32dd4ce0fa74159dd692ddd9d03.jpg" group-title="FRANCE CHANNELS",Contact fell
-http://contact-lh.akamaihd.net/i/CONTACT_1@321283/master.m3u8?t=JD3ZNr0BqUHVgBV5iFdzdw&e=1797145371
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://contact-lh.akamaihd.net/i/CONTACT_1@321283/master.m3u8?t=H8WY27Wq8pWiL9w6bRejJw&e=1797145839
 #EXTINF:-1 tvg-id="473" tvg-name="ViàVosges" tvg-logo="http://www.fig.saint-die-des-vosges.fr/images/LOGOS2020/logo-77.jpg" group-title="FRANCE CHANNELS",ViàVosges
-https://vosgestv.live-kd.com/live/vosgestv/vosgestv/manifest_w894532867.mpd?t=BsE60SoZ98qRpdQB7dbxjA&e=1797145371
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://vosgestv.live-kd.com/live/vosgestv/vosgestv/manifest_w894532867.mpd?t=5W4WsEOBaS7YwPTzd5cYCw&e=1797145839
 #EXTINF:-1 tvg-id="474" tvg-name="ViàMATÉLÉ" tvg-logo="https://cdn.woopic.com/v1/AUTH_9ffb653181284b0abe5e45d7014095b2/boutique-tv/viamatele_fdblc_1440@1x_601183634d12370bc603dd80.png" group-title="FRANCE CHANNELS",ViàMATÉLÉ
-https://5dd226f8f01e8.streamlock.net/via-matele-live/matelelive_1080/playlist.m3u8?t=xLnVLGefuPnD89YPbw_jxA&e=1797145372
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://5dd226f8f01e8.streamlock.net/via-matele-live/matelelive_1080/playlist.m3u8?t=iugZyKHk0zhfRjC2WY6PtQ&e=1797145839
 #EXTINF:-1 tvg-id="475" tvg-name="ViàMoselle TV" tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8SuR64bNHLwm9HmQs5jFj5TzX0qEQdTHkfRZdYGLEpIcaOXWHNpuuipdroeKZALc_-H8&usqp=CAU" group-title="FRANCE CHANNELS",ViàMoselle TV
-https://live.creacast.com/mirabelletv/smil:mirabelletv.smil/chunks.m3u8?t=FrAsKzRTdc3YifojqEmqWQ&e=1797145372
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://live.creacast.com/mirabelletv/smil:mirabelletv.smil/chunks.m3u8?t=Dl6fnf7Wtzk7p6JVsXM10Q&e=1797145839
 #EXTINF:-1 tvg-id="477" tvg-name="TV3V" tvg-logo="https://i.imgur.com/05RMwlR.png" group-title="FRANCE CHANNELS",TV3V
-https://tv3v.vod-kd.com/vod/TV3V/smil:actus_23_05_19_WEB/default.smil/manifest.mpd?t=eTUQftcZ2JSLV9uSOzH6Sw&e=1797145372
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://tv3v.vod-kd.com/vod/TV3V/smil:actus_23_05_19_WEB/default.smil/manifest.mpd?t=fXU3TYqyjkQ6f2O6bxR3Tg&e=1797145840
 #EXTINF:-1 tvg-id="478" tvg-name="TV7 Colmar" tvg-logo="https://is1-ssl.mzstatic.com/image/thumb/Purple113/v4/d2/57/41/d2574198-6a59-4888-646c-4350dd90b61a/source/512x512bb.jpg" group-title="FRANCE CHANNELS",TV7 Colmar
-https://tv7.live-kd.com/live/tv7/ngrp:tv7_Wifi/manifest.mpd?t=2_rrnUPatGpEvLmQ3QOGfg&e=1797145372
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://tv7.live-kd.com/live/tv7/ngrp:tv7_Wifi/manifest.mpd?t=CQ7v13Kfx9pgHQ7fbmw8jA&e=1797145840
 #EXTINF:-1 tvg-id="479" tvg-name="TV78" tvg-logo="https://compagnieaffable.files.wordpress.com/2018/06/logo-tv78.png" group-title="FRANCE CHANNELS",TV78
-https://streamtv.cdn.dvmr.fr/TV78/ngrp:tv78.stream_all/master.m3u8?t=nvpkxFhnVyAvdweNpfFO3A&e=1797145372
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://streamtv.cdn.dvmr.fr/TV78/ngrp:tv78.stream_all/master.m3u8?t=GB95wH1GKaG7U2jsscnjxQ&e=1797145840
 #EXTINF:-1 tvg-id="480" tvg-name="TVR Bretagne" tvg-logo="https://www.tvr.bzh/favicon-1024.png" group-title="FRANCE CHANNELS",TVR Bretagne
-https://streamtv.cdn.dvmr.fr/TVR/ngrp:tvr.stream_all/master.m3u8?t=iBK7bNsXP1Jv6ikoZ609bg&e=1797145372
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://streamtv.cdn.dvmr.fr/TVR/ngrp:tvr.stream_all/master.m3u8?t=EOEyUTU74Bxc758NE8o5ZA&e=1797145840
 #EXTINF:-1 tvg-id="481" tvg-name="TebeSud" tvg-logo="https://www.tv-direct.fr/assets/logo/chaines/tebesud.jpg" group-title="FRANCE CHANNELS",TebeSud
-https://start-2.direct.live/hls/tebesud_hi/index.m3u8?t=_Hbx7fUHZc9zPurjfa_QzQ&e=1797145372
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://start-2.direct.live/hls/tebesud_hi/index.m3u8?t=K2-KdgBCe4QQxCwEzeqNbg&e=1797145840
 #EXTINF:-1 tvg-id="482" tvg-name="Tebeo" tvg-logo="https://www.tv-direct.fr/assets/logo/chaines/tebeo.jpg" group-title="FRANCE CHANNELS",Tebeo
-https://start-1.direct.live/hls/tebeo_hi/index.m3u8?t=tGo16Q-xCrkrUr8k16F7QQ&e=1797145373
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://start-1.direct.live/hls/tebeo_hi/index.m3u8?t=iK4nobOPxQYWlUzzwZaJTg&e=1797145840
 #EXTINF:-1 tvg-id="483" tvg-name="Luxe TV" tvg-logo="https://i.ibb.co/h8hQnT2/1-min-2.jpg" group-title="FRANCE CHANNELS",Luxe TV
-https://alchimie-luxe-fr-rakuten.amagi.tv/playlist.m3u8?t=R81n5dEASnmKZVhcr64BkA&e=1797145373
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://alchimie-luxe-fr-rakuten.amagi.tv/playlist.m3u8?t=n7ntEH0uftS9IH2TyMUvcw&e=1797145840
 #EXTINF:-1 tvg-id="484" tvg-name="Fashion TV" tvg-logo="https://i.imgur.com/AdABdib.png" group-title="FRANCE CHANNELS",Fashion TV
-http://fashiontv-fashiontv-loriginal-fr.samsung.wurl.com/manifest/playlist.m3u8?t=tGm7P_jpFdsY6dIgr8-FmQ&e=1797145373
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://fashiontv-fashiontv-loriginal-fr.samsung.wurl.com/manifest/playlist.m3u8?t=xjE5WOvfoxbKX69SnmIrjQ&e=1797145841
 #EXTINF:-1 tvg-id="485" tvg-name="Fuel TV" tvg-logo="https://media-exp1.licdn.com/dms/image/C4D0BAQF3jF-iJ69m0A/company-logo_200_200/0/1554976939414?e=2159024400&v=beta&t=wJEpFbpbu9yOdnQtLM8a-BTCTnSVL1IIrzFaB1p6p3A" group-title="FRANCE CHANNELS",Fuel TV
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://plus.fuel.tv/watch-live
 #EXTINF:-1 tvg-id="490" tvg-name="Francophonie" tvg-logo="https://vipotv.com/wp-content/uploads/2019/05/Francophonie-tv.png" group-title="FRANCE CHANNELS",Francophonie
-https://5421175365ea3.streamlock.net/live/smil:switch.smil/playlist.m3u8?t=5khXY15fcEovdgyqjTY5Mw&e=1797145373
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://5421175365ea3.streamlock.net/live/smil:switch.smil/playlist.m3u8?t=d9idPOdg56__E49Inizgww&e=1797145841
 #EXTINF:-1 tvg-id="492" tvg-name="Bip TV" tvg-logo="https://upload.wikimedia.org/wikipedia/fr/b/b1/Bip_TV_logo.png" group-title="FRANCE CHANNELS",Bip TV
-https://biptv.tv/live/biptvstream_orig/index.m3u8?t=DCq9_3U-DjFsEVd12WOvHQ&e=1797145373
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://biptv.tv/live/biptvstream_orig/index.m3u8?t=Q6FUEzSJLFdHHMlDpTcEZA&e=1797145841
 #EXTINF:-1 tvg-id="493" tvg-name="LN 24" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/LN24_-_Logo.png/1200px-LN24_-_Logo.png" group-title="FRANCE CHANNELS",LN 24
-https://live.digiteka.com/1/bEg0RmFLb1JMYXRI/dGhqbmIw/hls/live/playlist.m3u8?t=FFSo1gDReWzuvRux80QAFw&e=1797145374
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://live.digiteka.com/1/bEg0RmFLb1JMYXRI/dGhqbmIw/hls/live/playlist.m3u8?t=IuFK0EaEH_8iwAkD4qUt6w&e=1797145841
 #EXTINF:-1 tvg-id="494" tvg-name="RTL9" tvg-logo="https://i.imgur.com/U4vmcU5.png" group-title="FRANCE CHANNELS",RTL9
-http://cdn.webtv4.cdnfr.orange.fr/hs/HALO3/hls/live/Rtl9_live/index.m3u8?t=FOml4Ki6kxqq6g5xM0eD_A&e=1797145374
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://cdn.webtv4.cdnfr.orange.fr/hs/HALO3/hls/live/Rtl9_live/index.m3u8?t=bg3mgZnY7TyodHo_sFgb4Q&e=1797145841
 #EXTINF:-1 tvg-id="1814" tvg-name="IDF1" tvg-logo="https://rsc.idf1.fr/img/logo-l2.png" group-title="FRANCE CHANNELS",IDF1
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://ytvreplay.blogspot.com/2022/12/blog-post.html
 #EXTINF:-1 tvg-id="1854" tvg-name="GONG" tvg-logo="https://upload.wikimedia.org/wikipedia/fr/e/e7/Gong_%28cha%C3%AEne_de_t%C3%A9l%C3%A9vision%29_Logo.png" group-title="FRANCE CHANNELS",GONG
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01596-gongnetworks-gong-samsungfr/playlist.m3u8
 #EXTINF:-1 tvg-id="1861" tvg-name="Generations TV" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/c/cd/GENERATIONS_TV_2018.png/revision/latest?cb=20191026203902" group-title="FRANCE CHANNELS",Generations TV
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://edge11.vedge.infomaniak.com/livecast/ik:generation-tv/manifest.m3u8
 #EXTINF:-1 tvg-id="1863" tvg-name="Trace Urban - 1" tvg-logo="https://upload.wikimedia.org/wikipedia/fr/9/9a/Traceurban2022.png" group-title="FRANCE CHANNELS",Trace Urban - 1
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://lightning-traceurban-samsungau.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="1863" tvg-name="Trace Urban - 2" tvg-logo="https://upload.wikimedia.org/wikipedia/fr/9/9a/Traceurban2022.png" group-title="FRANCE CHANNELS",Trace Urban - 2
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://amg01131-tracetv-traceurbanuk-samsunguk-6r213.amagi.tv/playlist/amg01131-tracetv-traceurbanuk-samsunguk/playlist.m3u8
 #EXTINF:-1 tvg-id="1864" tvg-name="Trace Sport" tvg-logo="https://upload.wikimedia.org/wikipedia/fr/4/4d/Tracesportstars2022.png" group-title="FRANCE CHANNELS",Trace Sport
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://lightning-tracesport-samsungau.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="1876" tvg-name="TRT Diyanet Çocuk" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/a/af/TRT_Diyanet_%C3%87ocuk_logo.png" group-title="TURKISH CHANNELS",TRT Diyanet Çocuk
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://tv-trtdiyanetcocuk.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="1878" tvg-name="Cartoon Network Turk" tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Cartoon_Network_2010_logo.svg/1280px-Cartoon_Network_2010_logo.svg.png?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail" group-title="TURKISH CHANNELS",Cartoon Network Turk
+#EXTVLCOPT:http-referrer=https://canlitv.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36
 https://canlitv.com/cartoon-network
 #EXTINF:-1 tvg-id="1879" tvg-name="Haber Global" tvg-logo="https://worldef.com/_next/image/?url=https%3A%2F%2Fworldefcom.fra1.cdn.digitaloceanspaces.com%2Fwp-content%2Fuploads%2F2026%2F02%2Fhaber-global.png&w=3840&q=75" group-title="TURKISH CHANNELS",Haber Global
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://ensonhaber-live.ercdn.net/haberglobal/haberglobal.m3u8
 #EXTINF:-1 tvg-id="1880" tvg-name="TV100" tvg-logo="https://upload.wikimedia.org/wikipedia/tr/0/0f/TV100_logo.png?utm_source=tr.wikipedia.org&utm_campaign=index&utm_content=original" group-title="TURKISH CHANNELS",TV100
 https://www.youtube.com/watch?v=4WSvLRk83-c
@@ -404,140 +754,268 @@ https://www.youtube.com/watch?v=pqq5c6k70kk
 #EXTINF:-1 tvg-id="1883" tvg-name="EKO TÜRK" tvg-logo="https://yt3.googleusercontent.com/nRcWKlah9W0Sm24UlNIgtmyhyJZZ6LTdfc9J-pUOLH-4F50zzBysb1vPJbIkd_B7PrmTH1K5R88=s160-c-k-c0x00ffffff-no-rj" group-title="TURKISH CHANNELS",EKO TÜRK
 https://www.ekoturk.com/canli-yayin
 #EXTINF:-1 tvg-id="1884" tvg-name="TBMM TV" tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/TBMM_TV_logo.svg/500px-TBMM_TV_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail" group-title="TURKISH CHANNELS",TBMM TV
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://meclistv-live.ercdn.net/meclistv/meclistv.m3u8
 #EXTINF:-1 tvg-id="1885" tvg-name="DHA" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/9/9a/DHA_logo.png" group-title="TURKISH CHANNELS",DHA
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://603c568fccdf5.streamlock.net/live/dhaweb1_C5efC/playlist.m3u8
 #EXTINF:-1 tvg-id="1888" tvg-name="Sözcü TV" tvg-logo="https://upload.wikimedia.org/wikipedia/tr/e/ed/SZC_TV_logo.png" group-title="TURKISH CHANNELS",Sözcü TV
 https://www.youtube.com/watch?v=ztmY_cCtUl0
 #EXTINF:-1 tvg-id="1891" tvg-name="Halk TV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/4/42/Halk_TV_logo.png" group-title="TURKISH CHANNELS",Halk TV
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://halktv-live.daioncdn.net/halktv/halktv.m3u8
 #EXTINF:-1 tvg-id="1894" tvg-name="Bengü Türk - 1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Beng%C3%BCt%C3%BCrk_TV.png/1200px-Beng%C3%BCt%C3%BCrk_TV.png" group-title="TURKISH CHANNELS",Bengü Türk - 1
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://ensonhaber-live.ercdn.net/benguturk/benguturk.m3u8
 #EXTINF:-1 tvg-id="1894" tvg-name="Bengü Türk - 2" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Beng%C3%BCt%C3%BCrk_TV.png/1200px-Beng%C3%BCt%C3%BCrk_TV.png" group-title="TURKISH CHANNELS",Bengü Türk - 2
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://tv.ensonhaber.com/benguturk/benguturk.m3u8
 #EXTINF:-1 tvg-id="1895" tvg-name="TGRT Haber" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/e/e1/TGRT_Haber_logosu.png" group-title="TURKISH CHANNELS",TGRT Haber
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://b01c02nl.mediatriple.net/videoonlylive/mtsxxkzwwuqtglive/broadcast_5fe4598be8e5d.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="1896" tvg-name="A Haber" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/7/7c/Ahaber_Logo.png" group-title="TURKISH CHANNELS",A Haber
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://www.giniko.com/watch.php?id=394
 #EXTINF:-1 tvg-id="1674" tvg-name="A Spor" tvg-logo="https://i.imgur.com/0NuCCxm.png" group-title="TURKISH CHANNELS",A Spor
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://www.trtizle.com/canli/tv/trt-spor$$m3u8
 #EXTINF:-1 tvg-id="1449" tvg-name="TRT 1 - 1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/TRT_1_logo_%282021-%29.svg/512px-TRT_1_logo_%282021-%29.svg.png" group-title="TURKISH CHANNELS",TRT 1 - 1
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://tv-trt1.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="1449" tvg-name="TRT 1 - 2" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/TRT_1_logo_%282021-%29.svg/512px-TRT_1_logo_%282021-%29.svg.png" group-title="TURKISH CHANNELS",TRT 1 - 2
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://www.trtizle.com/canli/tv/trt-1
 #EXTINF:-1 tvg-id="1451" tvg-name="TRT Arabic" tvg-logo="https://i.imgur.com/dEfI2M9.png" group-title="TURKISH CHANNELS",TRT Arabic
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://tv-trtarabi.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="1452" tvg-name="TRT Avaz" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/TRT_Avaz_logo.svg/512px-TRT_Avaz_logo.svg.png" group-title="TURKISH CHANNELS",TRT Avaz
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://tv-trtavaz.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="1455" tvg-name="TRT EBA Ilkokul" tvg-logo="https://i.imgur.com/IUha5eQ.jpg" group-title="TURKISH CHANNELS",TRT EBA Ilkokul
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://tv-e-okul00.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="1456" tvg-name="TRT EBA Lise" tvg-logo="https://i.imgur.com/IUha5eQ.jpg" group-title="TURKISH CHANNELS",TRT EBA Lise
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://tv-e-okul02.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="1457" tvg-name="TRT EBA Ortaokul" tvg-logo="https://i.imgur.com/IUha5eQ.jpg" group-title="TURKISH CHANNELS",TRT EBA Ortaokul
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://tv-e-okul01.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="1458" tvg-name="TRT Haber - 1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/TRT_Haber_Eyl%C3%BCl_2020_Logo.svg/512px-TRT_Haber_Eyl%C3%BCl_2020_Logo.svg.png" group-title="TURKISH CHANNELS",TRT Haber - 1
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://tv-trthaber.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="1458" tvg-name="TRT Haber - 2" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/TRT_Haber_Eyl%C3%BCl_2020_Logo.svg/512px-TRT_Haber_Eyl%C3%BCl_2020_Logo.svg.png" group-title="TURKISH CHANNELS",TRT Haber - 2
 https://ensonhaber-live.ercdn.net/trthaber/trthaber.m3u8
 #EXTINF:-1 tvg-id="1459" tvg-name="TRT Kurdi" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/TRT_Kurd%C3%AE_logo.svg/512px-TRT_Kurd%C3%AE_logo.svg.png" group-title="TURKISH CHANNELS",TRT Kurdi
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://tv-trtkurdi.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="1460" tvg-name="TRT Muzik" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/TRT_M%C3%BCzik.svg/512px-TRT_M%C3%BCzik.svg.png" group-title="TURKISH CHANNELS",TRT Muzik
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://tv-trtmuzik.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="1461" tvg-name="TRT Turk" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/TRT_T%C3%BCrk_logo.svg/512px-TRT_T%C3%BCrk_logo.svg.png" group-title="TURKISH CHANNELS",TRT Turk
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://tv-trtturk.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="166" tvg-name="CN Arabic" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/b/bb/Cartoon_Network_Arabic_logo.png" group-title="KIDS CHANNELS",CN Arabic
-https://shls-cartoon-net-prod-dub.shahid.net/out/v1/dc4aa87372374325a66be458f29eab0f/index.m3u8?t=YJeS9ubsOCjxmebUgop1dQ&e=1797145382
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://shls-cartoon-net-prod-dub.shahid.net/out/v1/dc4aa87372374325a66be458f29eab0f/index.m3u8?t=MMJ71rw7bGkzeWenXUDKfw&e=1797145850
 #EXTINF:-1 tvg-id="170" tvg-name="Gulli Arabic" tvg-logo="https://upload.wikimedia.org/wikipedia/fr/9/98/Gulli_Bil_Arabi_138_138.jpg" group-title="KIDS CHANNELS",Gulli Arabic
-https://shls-gulli-bil-arabi-prod-dub.shahid.net/out/v1/5454d215afba410c90b233f400730958/index.m3u8?t=XLTmq-3MlZ36Zg8FgcuOrg&e=1797145382
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://shls-gulli-bil-arabi-prod-dub.shahid.net/out/v1/5454d215afba410c90b233f400730958/index.m3u8?t=MpVsy4p4maf9RjEukWdr6A&e=1797145850
 #EXTINF:-1 tvg-id="171" tvg-name="Boomerang AR" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Boomerang_2014_logo.svg/280px-Boomerang_2014_logo.svg.png" group-title="KIDS CHANNELS",Boomerang AR
-http://ar.ycncdn.online/live/082/index.m3u8?t=2FMRB4Xx7uT_FoK4gf8eCQ&e=1797145382
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/082/index.m3u8?t=ZxcyVQkkcUeehAPMZvvjuA&e=1797145850
 #EXTINF:-1 tvg-id="173" tvg-name="Spacetoon - 1" tvg-logo="https://upload.wikimedia.org/wikipedia/en/2/2b/Spacetoon_logo.png" group-title="KIDS CHANNELS",Spacetoon - 1
-https://shls-spacetoon-prod-dub.shahid.net/out/v1/6240b773a3f34cca95d119f9e76aec02/index.m3u8?t=lNBmRk16-unfnPz_Dt3t0g&e=1797145382
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://shls-spacetoon-prod-dub.shahid.net/out/v1/6240b773a3f34cca95d119f9e76aec02/index.m3u8?t=jDNwaYfY6bOL_wPzfY7ytA&e=1797145850
 #EXTINF:-1 tvg-id="173" tvg-name="Spacetoon - 2" tvg-logo="https://upload.wikimedia.org/wikipedia/en/2/2b/Spacetoon_logo.png" group-title="KIDS CHANNELS",Spacetoon - 2
-https://streams.spacetoon.com/live/stchannel/smil:livesmil.smil/chunks.m3u8?t=JWKDXCv-nM9nbO95wAkoLg&e=1797145382
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://streams.spacetoon.com/live/stchannel/smil:livesmil.smil/chunks.m3u8?t=qI6vtwgXif1VMuUizx7qgw&e=1797145850
 #EXTINF:-1 tvg-id="987" tvg-name="beIN Jeem - 1" tvg-logo="https://assets.bein.com/mena/sites/3/2020/06/Jeem-HD-1-01.png" group-title="KIDS CHANNELS",beIN Jeem - 1
-http://ar.ycncdn.online/live/075/index.m3u8?t=3DCQrRZyGI58KNX5Zo0M1g&e=1797145382
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/075/index.m3u8?t=ZyUzk7qY4oRVQvaGQrh7Xg&e=1797145850
 #EXTINF:-1 tvg-id="988" tvg-name="beIN Baraem" tvg-logo="https://www.bein.com/en/wp-content/uploads/sites/3/2020/06/Bara3em-1.png" group-title="KIDS CHANNELS",beIN Baraem
-http://ar.ycncdn.online/live/070/index.m3u8?t=y3Hn6-UVY7PJoR8XLLFlbQ&e=1797145383
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/070/index.m3u8?t=A7srwXLRNTiAtOSIt5EU4A&e=1797145851
 #EXTINF:-1 tvg-id="989" tvg-name="OSN Kids" tvg-logo="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh5w0X1fgeN8OXfTjhXfjfRpGukdaZxMmvCdIxKHSLewSXzvgnNyU6iAQtwNYtLUUqiHMh48dUkHosVZlIysSeN9eQFPP4PY8sFpKGDY1TUtj-Mqip1bnk7GXPTiu6sAJgzRfxsbLUf4Ysmb2vDdKUJfaJZKHCmnVH1T8B7TNicZlNx4Q5sYRu9lcu4/s1600/1232_1.png" group-title="KIDS CHANNELS",OSN Kids
-http://ar.ycncdn.online/live/045/index.m3u8?t=Kvgws4eJEjuVsqbMRJoy4A&e=1797145383
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/045/index.m3u8?t=dPTz3P_frHee-T9AhhQrgA&e=1797145851
 #EXTINF:-1 tvg-id="990" tvg-name="MBC 3 - KSA" tvg-logo="https://i.imgur.com/cvnDXs8.png" group-title="KIDS CHANNELS",MBC 3 - KSA
-https://shls-mbc3-prod-dub.shahid.net/out/v1/d5bbe570e1514d3d9a142657d33d85e6/index.m3u8?t=dkXvRa9PTDziPaCWnS3KpQ&e=1797145383
+https://shls-mbc3-prod-dub.shahid.net/out/v1/d5bbe570e1514d3d9a142657d33d85e6/index.m3u8?t=PhzqNpw31w4xgM30Dm4Zsg&e=1797145851
 #EXTINF:-1 tvg-id="990" tvg-name="MBC 3 - USA" tvg-logo="https://i.imgur.com/cvnDXs8.png" group-title="KIDS CHANNELS",MBC 3 - USA
-https://shls-mbc3-usa-prod.shahid.net/out/v1/f7584f50d13c4c01b0fac2be04c61c7e/index.m3u8?t=nUcyIHKVbGkEO5BJlBmqVQ&e=1797145383
+https://shls-mbc3-usa-prod.shahid.net/out/v1/f7584f50d13c4c01b0fac2be04c61c7e/index.m3u8?t=0icjnwqecgE44543hUVA5g&e=1797145851
 #EXTINF:-1 tvg-id="990" tvg-name="MBC 3 - EUR" tvg-logo="https://i.imgur.com/cvnDXs8.png" group-title="KIDS CHANNELS",MBC 3 - EUR
-https://shls-mbc3-eur-prod-dub.shahid.net/out/v1/fce09dd6a967431a871efb3b8dec9f82/index.m3u8?t=JDcW3gP0mzkjCyOhFAnSjA&e=1797145383
+https://shls-mbc3-eur-prod-dub.shahid.net/out/v1/fce09dd6a967431a871efb3b8dec9f82/index.m3u8?t=n-gUGCqxuEmgVnbEk9T7vw&e=1797145851
 #EXTINF:-1 tvg-id="1002" tvg-name="Rotana Kids" tvg-logo="https://i.imgur.com/93iaml1.png" group-title="KIDS CHANNELS",Rotana Kids
-https://shls-rotanakids-prod-dub.shahid.net/out/v1/df6e0eb3cdc4410b98209aafc8677cef/index.m3u8?t=RAEKjxYDRaFOfyloDUrejg&e=1797145383
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://shls-rotanakids-prod-dub.shahid.net/out/v1/df6e0eb3cdc4410b98209aafc8677cef/index.m3u8?t=U-UhHCCgtIAnHS9jvcSxbQ&e=1797145851
 #EXTINF:-1 tvg-id="1004" tvg-name="Toyor Aljanah" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/f/f5/Toyor_Aljanah.png/revision/latest?cb=20190914133539" group-title="KIDS CHANNELS",Toyor Aljanah
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://www.youtube.com/embed/live_stream?channel=UCZbpK_Lgctew3YNELlG2ecw
 #EXTINF:-1 tvg-id="1005" tvg-name="Karameesh" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/f/f9/%D9%83%D8%B1%D8%A7%D9%85%D9%8A%D8%B4.jpg" group-title="KIDS CHANNELS",Karameesh
-http://ar.ycncdn.online/live/085/index.m3u8?t=gM5yWp-6Q_Zn3i_Sfnmbrw&e=1797145383
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/085/index.m3u8?t=0O4euY4sZwWjsd-WTu6XFw&e=1797145851
 #EXTINF:-1 tvg-id="1006" tvg-name="Taha Kids" tvg-logo="https://i.imgur.com/k5a8vHU.png" group-title="KIDS CHANNELS",Taha Kids
-https://media2.livaat.com/TAHA-TV/index.m3u8?t=_GExa_QUd2HmcN_N-a4JcQ&e=1797145383
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://media2.livaat.com/TAHA-TV/index.m3u8?t=ksMMOOlkw5u0o45HTPbSrA&e=1797145851
 #EXTINF:-1 tvg-id="1007" tvg-name="Atfal Wa Mawahib" tvg-logo="https://lyricstranslate.com/files/styles/artist/public/Screenshot_20200606-163241.jpg" group-title="KIDS CHANNELS",Atfal Wa Mawahib
-https://5a8308add0b31.streamlock.net/atfal1.com/atfal2/playlist.m3u8?t=mP45QxOEHkhHz_LUbQVjKA&e=1797145384
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://5a8308add0b31.streamlock.net/atfal1.com/atfal2/playlist.m3u8?t=v4wq4PSiY-EKp07qf6fxUA&e=1797145852
 #EXTINF:-1 tvg-id="1008" tvg-name="Almajd Kids" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/7/7a/%D9%82%D9%86%D8%A7%D8%A9_%D8%A7%D9%84%D9%85%D8%AC%D8%AF_%D9%84%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84.jpg/revision/latest?cb=20190621093107" group-title="KIDS CHANNELS",Almajd Kids
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 https://tv.taghtia.com/api/embed/almajd-kids
 #EXTINF:-1 tvg-id="1009" tvg-name="Almajd Bassma" tvg-logo="https://static.wikia.nocookie.net/tvpedia/images/2/21/Basma_Channel.png/revision/latest/thumbnail/width/360/height/360?cb=20210618181946&path-prefix=ru" group-title="KIDS CHANNELS",Almajd Bassma
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 http://www.elahmad.coo/tv/live/channel.php?id=almajd_bassma
 #EXTINF:-1 tvg-id="1010" tvg-name="Almajd Rawda" tvg-logo="https://almajdtv.com/wp-content/uploads/2021/08/Rawda_logo.png" group-title="KIDS CHANNELS",Almajd Rawda
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
 http://www.elahmad.coo/tv/live/channel.php?id=almajd_rawda
 #EXTINF:-1 tvg-id="1011" tvg-name="Majids Kids" tvg-logo="https://i.imgur.com/cnRR0fQ.png" group-title="KIDS CHANNELS",Majids Kids
-https://admdn5.cdn.mgmlcdn.com/majid/smil:majid.stream.smil/playlist.m3u8?t=B3XLopntuUe5MVXMsrPmtQ&e=1797145384
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://admdn5.cdn.mgmlcdn.com/majid/smil:majid.stream.smil/playlist.m3u8?t=81GPJZYSq2b4mnf5Yy9Rpw&e=1797145852
 #EXTINF:-1 tvg-id="1012" tvg-name="CANAL J" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Canal_J_Logo_2019.svg/1200px-Canal_J_Logo_2019.svg.png" group-title="KIDS CHANNELS",CANAL J
-http://ar.ycncdn.online/live/110/index.m3u8?t=0h_YXKRF8Q74sui-ikMJZg&e=1797145384
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/110/index.m3u8?t=O4yeBjEP5QmgWu8g0eCbMA&e=1797145852
 #EXTINF:-1 tvg-id="1013" tvg-name="Gulli" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/e/eb/Gulli_2017_nouveau_logo.jpg" group-title="KIDS CHANNELS",Gulli
-http://ar.ycncdn.online/live/129/index.m3u8?t=1buhMpBoN2e-i4UE81kMkw&e=1797145384
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/129/index.m3u8?t=RFtf3i71AEyLjhM5ouk9EQ&e=1797145852
 #EXTINF:-1 tvg-id="1014" tvg-name="Disney XD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Disney_XD_-_2015.svg/1200px-Disney_XD_-_2015.svg.png" group-title="KIDS CHANNELS",Disney XD
-http://ar.ycncdn.online/live/122/index.m3u8?t=ZGw0srm3szk9NODoeW3oXg&e=1797145384
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/122/index.m3u8?t=8gqPFX04fuh7xiOwKD_Opg&e=1797145853
 #EXTINF:-1 tvg-id="1015" tvg-name="Boomerang FR" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Boomerang_2014_logo.svg/280px-Boomerang_2014_logo.svg.png" group-title="KIDS CHANNELS",Boomerang FR
-http://ar.ycncdn.online/live/082/index.m3u8?t=SUxhliJVpwz4oU5T5lwgVQ&e=1797145385
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/082/index.m3u8?t=SCl2a1v9QyynZS1rGp-9vw&e=1797145853
 #EXTINF:-1 tvg-id="1016" tvg-name="Disney JR" tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQmGQIsgzsWTdPvHjHB5E2VLM_DVoYqx83pt3aww-l&s" group-title="KIDS CHANNELS",Disney JR
-http://ar.ycncdn.online/live/121/index.m3u8?t=yYhUO0GkATxWGfT8q7Djig&e=1797145385
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/121/index.m3u8?t=buPLgfAZnFvwUCHhTM4XEw&e=1797145853
 #EXTINF:-1 tvg-id="1017" tvg-name="Cartoon Network" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Cartoon_Network_2010_logo.svg/640px-Cartoon_Network_2010_logo.svg.png" group-title="KIDS CHANNELS",Cartoon Network
-http://ar.ycncdn.online/live/118/index.m3u8?t=6JrwJGkYD6hc-A5MuC0Z0w&e=1797145385
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/118/index.m3u8?t=tbmE40CdMJydvRr0pF5LVA&e=1797145853
 #EXTINF:-1 tvg-id="1018" tvg-name="Nickelodeon FR" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/f/fa/Nickelodeon_logo_2009.png" group-title="KIDS CHANNELS",Nickelodeon FR
-http://ar.ycncdn.online/live/132/index.m3u8?t=JKEll3jiuFtfFZ-y4lMA6w&e=1797145385
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/132/index.m3u8?t=4wBI-FDTC6Vt73eS2Vtbrg&e=1797145853
 #EXTINF:-1 tvg-id="1019" tvg-name="Nick JR" tvg-logo="https://i.imgur.com/xpPToLh.png" group-title="KIDS CHANNELS",Nick JR
-http://ar.ycncdn.online/live/133/index.m3u8?t=aIcV2P_b2bsPhP7ijmemdg&e=1797145385
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/133/index.m3u8?t=_17mbqxn6IUx_8L9ERHZGA&e=1797145853
 #EXTINF:-1 tvg-id="1020" tvg-name="MANGAS" tvg-logo="https://i.imgur.com/D3sP87Y.png" group-title="KIDS CHANNELS",MANGAS
-http://ar.ycncdn.online/live/130/index.m3u8?t=3rFfQWmtAmgqZ4ik-r_ELw&e=1797145385
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://ar.ycncdn.online/live/130/index.m3u8?t=EbSUaeVTnE9IecFneZMrOA&e=1797145854
 #EXTINF:-1 tvg-id="1021" tvg-name="Boing TV" tvg-logo="https://mr.comingsoon.it/imgdb/guidatv/loghi-225px/28.png" group-title="KIDS CHANNELS",Boing TV
-http://flusonic-1.platinum-tv.com/boing/index.m3u8?token=test&t=83txNKhyNTpZX2WwhvIJ5Q&e=1797145385
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+http://flusonic-1.platinum-tv.com/boing/index.m3u8?token=test&t=reKQGNiBGqQitMBHWPWpqA&e=1797145854
 #EXTINF:-1 tvg-id="1805" tvg-name="Ragel We Set Settat" tvg-logo="https://i.imgur.com/E0stXgP.png" group-title="SHAHID VIP",Ragel We Set Settat
-https://shls-live-ak.akamaized.net/out/v1/8328464750f04ec6bb512585e6941631/index.m3u8?t=egUiFCNH5Aujpg7AL24pYQ&e=1797145387
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://shls-live-ak.akamaized.net/out/v1/8328464750f04ec6bb512585e6941631/index.m3u8?t=bVY0Ga5qLPVUKvaX2sjrFA&e=1797145855
 #EXTINF:-1 tvg-id="1809" tvg-name="Naser Al Qassaby" tvg-logo="https://i.imgur.com/GtA3e2R.png" group-title="SHAHID VIP",Naser Al Qassaby
-https://shls-live-ak.akamaized.net/out/v1/20e003242d244710bfe9ca0fd2b94d00/index.m3u8?t=a_sRT09ZPtmmdHV-BjUd4Q&e=1797145387
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://shls-live-ak.akamaized.net/out/v1/20e003242d244710bfe9ca0fd2b94d00/index.m3u8?t=fdzpMMnPV4DC8Rt8jxnLJg&e=1797145855
 #EXTINF:-1 tvg-id="1561" tvg-name="Shahid Wi Fi" tvg-logo="https://i.ibb.co/bK3nHHX/image.png" group-title="SHAHID VIP",Shahid Wi Fi
-https://shls-live-ak.akamaized.net/out/v1/22a1fb00da8a4b1fb15cbd70b8b59856/index.m3u8?t=NMIv-J57bkj62coLb8P0FA&e=1797145387
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://shls-live-ak.akamaized.net/out/v1/22a1fb00da8a4b1fb15cbd70b8b59856/index.m3u8?t=B0lSrC4Qt9sg9TJxDNbZXg&e=1797145855
 #EXTINF:-1 tvg-id="1564" tvg-name="Shahid WWE" tvg-logo="https://i.ibb.co/bK3nHHX/image.png" group-title="SHAHID VIP",Shahid WWE
-https://shls-live-ak.akamaized.net/out/v1/cf05f1dbbeae4878bbc4a5919cef3391/index.m3u8?t=uVc-MHVccMS5_-bAyRsHog&e=1797145387
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://shls-live-ak.akamaized.net/out/v1/cf05f1dbbeae4878bbc4a5919cef3391/index.m3u8?t=dFKaHom5vDKij-5UTXeHaw&e=1797145856
 #EXTINF:-1 tvg-id="1551" tvg-name="Shahid Maraya" tvg-logo="https://i.ibb.co/bK3nHHX/image.png" group-title="SHAHID VIP",Shahid Maraya
-https://shls-live-ak.akamaized.net/out/v1/a4a39d8e92e34b0780ca602270a59512/index.m3u8?t=GiQaqvJWRAYYm0NXAQ-D9w&e=1797145388
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://shls-live-ak.akamaized.net/out/v1/a4a39d8e92e34b0780ca602270a59512/index.m3u8?t=PHqW88xCEtFAFvwEXtkHXQ&e=1797145856
 #EXTINF:-1 tvg-id="1554" tvg-name="Shahid Bab Al Hara" tvg-logo="https://i.ibb.co/bK3nHHX/image.png" group-title="SHAHID VIP",Shahid Bab Al Hara
-https://shls-live-ak.akamaized.net/out/v1/948c54279b594944adde578c95f1d7d1/index.m3u8?t=OYGnlyLeVedAdfA6xo1L-A&e=1797145388
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://shls-live-ak.akamaized.net/out/v1/948c54279b594944adde578c95f1d7d1/index.m3u8?t=JkYqG-BaqU9-uFhaHilBrg&e=1797145856
 #EXTINF:-1 tvg-id="1570" tvg-name="Shahid El Kebeer" tvg-logo="https://i.ibb.co/bK3nHHX/image.png" group-title="SHAHID VIP",Shahid El Kebeer
-https://shls-live-ak.akamaized.net/out/v1/5f5de4f9efe24f758f1364dde5e2a45c/index.m3u8?t=gElap5Ts_gH8XVCMrmLVpg&e=1797145388
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://shls-live-ak.akamaized.net/out/v1/5f5de4f9efe24f758f1364dde5e2a45c/index.m3u8?t=9CN7gNpO0zPopb_VkioikA&e=1797145856
 #EXTINF:-1 tvg-id="1557" tvg-name="Shahid Fareej" tvg-logo="https://i.ibb.co/bK3nHHX/image.png" group-title="SHAHID VIP",Shahid Fareej
-https://shls-live-ak.akamaized.net/out/v1/0ef83323c0374a1187c182645db2a45f/index.m3u8?t=0-mcaRflqL7u0oLMmCz3zQ&e=1797145388
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://shls-live-ak.akamaized.net/out/v1/0ef83323c0374a1187c182645db2a45f/index.m3u8?t=eVpHKqfjB81ajBQG7lrNrA&e=1797145856
 #EXTINF:-1 tvg-id="1558" tvg-name="Shahid Al Meerath" tvg-logo="https://i.ibb.co/bK3nHHX/image.png" group-title="SHAHID VIP",Shahid Al Meerath
-https://shls-live-ak.akamaized.net/out/v1/0fcbe9a01dc6474cbec18c1027326c50/index.m3u8?t=g85rDOFzkbyy_SB4BissqQ&e=1797145388
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://shls-live-ak.akamaized.net/out/v1/0fcbe9a01dc6474cbec18c1027326c50/index.m3u8?t=4WrLRu6JWxSJFGAZ65ouqQ&e=1797145856
 #EXTINF:-1 tvg-id="1565" tvg-name="Desi Play" tvg-logo="https://i.imgur.com/qovIt8v.jpg" group-title="SHAHID VIP",Desi Play
-https://shls-live-ak.akamaized.net/out/v1/05f3eb584b674d8099779eabb6521b58/index.m3u8?t=eM5Kp3sB_qJ0yHgbtd1mcA&e=1797145388
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://shls-live-ak.akamaized.net/out/v1/05f3eb584b674d8099779eabb6521b58/index.m3u8?t=oZB5jmWlT8SkclDsiSeVqw&e=1797145856
 #EXTINF:-1 tvg-id="1553" tvg-name="Shahid The Game" tvg-logo="https://i.ibb.co/bK3nHHX/image.png" group-title="SHAHID VIP",Shahid The Game
-https://shls-live-ak.akamaized.net/out/v1/d6e1fdee781f4506a6ac147fee5ba715/index.m3u8?t=LTBLb-h--dSE5BE2ePT41w&e=1797145389
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://shls-live-ak.akamaized.net/out/v1/d6e1fdee781f4506a6ac147fee5ba715/index.m3u8?t=dpVDIJSp15Vs4Kr75JRJ_w&e=1797145857
 #EXTINF:-1 tvg-id="1559" tvg-name="Shahid Selfie" tvg-logo="https://i.ibb.co/bK3nHHX/image.png" group-title="SHAHID VIP",Shahid Selfie
-https://shls-live-ak.akamaized.net/out/v1/2a0f4768f7fa42ed813674628b487e95/index.m3u8?t=ftgA54Ae3yPvWfWu1IqDFg&e=1797145389
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://shls-live-ak.akamaized.net/out/v1/2a0f4768f7fa42ed813674628b487e95/index.m3u8?t=PS8iVqEOMjw9KQTKlGlPxA&e=1797145857
 #EXTINF:-1 tvg-id="1569" tvg-name="Shahid Tash" tvg-logo="https://i.ibb.co/bK3nHHX/image.png" group-title="SHAHID VIP",Shahid Tash
-https://shls-live-ak.akamaized.net/out/v1/e34e3ac9d2534543a13b44c2b458b0c2/index.m3u8?t=KQonkld46Q5o-IzVMto9jg&e=1797145389
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://shls-live-ak.akamaized.net/out/v1/e34e3ac9d2534543a13b44c2b458b0c2/index.m3u8?t=90fTF76GuPry8V1Rb74jWw&e=1797145857
 #EXTINF:-1 tvg-id="1552" tvg-name="Shahid Top Chef" tvg-logo="https://i.ibb.co/bK3nHHX/image.png" group-title="SHAHID VIP",Shahid Top Chef
-https://shls-live-ak.akamaized.net/out/v1/e7350ddf46c94dddafe14b099394ff56/index.m3u8?t=hm0lPoWlhRQ3w73niTd86w&e=1797145389
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://shls-live-ak.akamaized.net/out/v1/e7350ddf46c94dddafe14b099394ff56/index.m3u8?t=qseWJyFGXOss728XjNyltg&e=1797145857
 #EXTINF:-1 tvg-id="1563" tvg-name="Shahid Movies Action" tvg-logo="https://i.ibb.co/bK3nHHX/image.png" group-title="SHAHID VIP",Shahid Movies Action
-https://shls-live-ak.akamaized.net/out/v1/46079e838e65490c8299f902a7731168/index.m3u8?t=W_CWGQwgxx_b_eCvtPae2A&e=1797145389
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://shls-live-ak.akamaized.net/out/v1/46079e838e65490c8299f902a7731168/index.m3u8?t=7u230Evx6IMxqhohE3Yszg&e=1797145857
 #EXTINF:-1 tvg-id="1562" tvg-name="Shahid Movies Thriller" tvg-logo="https://i.ibb.co/bK3nHHX/image.png" group-title="SHAHID VIP",Shahid Movies Thriller
-https://shls-live-ak.akamaized.net/out/v1/f6d718e841f8442f8374de47f18c93a7/index.m3u8?t=2RWMiFqVAAv7IbUu8HrhKA&e=1797145389
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://shls-live-ak.akamaized.net/out/v1/f6d718e841f8442f8374de47f18c93a7/index.m3u8?t=h04Q2PIvTYKN0kab-HUtzQ&e=1797145857
 #EXTINF:-1 tvg-id="1555" tvg-name="Shahid Al Asouf" tvg-logo="https://i.ibb.co/bK3nHHX/image.png" group-title="SHAHID VIP",Shahid Al Asouf
-https://shls-live-ak.akamaized.net/out/v1/0afd546fcb5342f69d6bfff2dd1596e9/index.m3u8?t=8HhTsLwd-0ZdFRNowFFUYA&e=1797145390
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://shls-live-ak.akamaized.net/out/v1/0afd546fcb5342f69d6bfff2dd1596e9/index.m3u8?t=Dc83udcX3fMDHvknlb6Kkw&e=1797145858
 #EXTINF:-1 tvg-id="1560" tvg-name="Shahid Masrah Misr" tvg-logo="https://i.ibb.co/bK3nHHX/image.png" group-title="SHAHID VIP",Shahid Masrah Misr
-https://shls-live-ak.akamaized.net/out/v1/8fae48b64942450cb5d60b3fb6910de0/index.m3u8?t=K-vmqBXRe74wf4TazpQ4Dw&e=1797145390
+#EXTVLCOPT:http-referrer=http://yacinneeee.live
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+https://shls-live-ak.akamaized.net/out/v1/8fae48b64942450cb5d60b3fb6910de0/index.m3u8?t=lzkc3IumAcaaI12Knebmzw&e=1797145858
