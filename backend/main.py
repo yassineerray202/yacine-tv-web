@@ -20,7 +20,10 @@ from fastapi.responses import PlainTextResponse, StreamingResponse
 
 from providers import syria_live_entries
 
-BASE_KEY = os.getenv("YACINE_RESPONSE_KEY", "").strip()
+# Native APK decoder: crpt() prepends this fixed prefix to the response
+# header value "t", then XORs the Base64-decoded bytes with that repeating key.
+# This is catalogue API response decoding, not playback DRM handling.
+YACINE_RESPONSE_PREFIX = "c!xZj+N9&G@Ev@vw"
 DEFAULT_BASES = [
     # APK RemoteYacineConfig.java identifies def33.ycnapi.com as its default host.
     "https://def33.ycnapi.com/api",
@@ -47,10 +50,17 @@ playback_targets: dict[str, PlaybackTarget] = {}
 active_base: str | None = None
 
 def decode_response(body: str, timestamp: str) -> dict[str, Any]:
-    encrypted = base64.b64decode(body.strip(), validate=True)
-    key = (BASE_KEY + timestamp).encode("utf-8")
-    if not key:
-        raise ValueError("Empty response key")
+    """Decode the Yacine catalogue API envelope exactly like native C.dec().
+
+    The APK's native crpt() builds its repeating XOR key as the fixed prefix
+    followed by the response header "t". The body is URL-safe Base64.
+    """
+    encoded = body.strip()
+    if not encoded:
+        raise ValueError("Empty encrypted API response")
+    encoded += "=" * (-len(encoded) % 4)
+    encrypted = base64.b64decode(encoded, altchars=b"-_", validate=True)
+    key = (YACINE_RESPONSE_PREFIX + str(timestamp)).encode("utf-8")
     decoded = bytes(value ^ key[index % len(key)] for index, value in enumerate(encrypted))
     result = json.loads(decoded.decode("utf-8"))
     if not isinstance(result, dict):
@@ -60,10 +70,8 @@ def decode_response(body: str, timestamp: str) -> dict[str, Any]:
 def api_request(path: str) -> dict[str, Any]:
     global active_base
     errors: list[str] = []
-    # Match the CloudStream traffic: category/catalogue calls use HTTPS,
-    # while /channel/{id} stream-detail calls use HTTP on the observed host.
-    if not BASE_KEY:
-        raise HTTPException(status_code=503, detail="Yacine API key is not configured.")
+    # The APK supplies the response timestamp in header "t". If absent,
+    # its interceptor falls back to the current Unix time in milliseconds.
     preferred_scheme = "https://"
     bases = []
     if active_base and active_base.startswith(preferred_scheme):
@@ -73,7 +81,7 @@ def api_request(path: str) -> dict[str, Any]:
         try:
             response = session.get(f"{base}/{path.lstrip('/')}", timeout=TIMEOUT)
             response.raise_for_status()
-            timestamp = response.headers.get("t") or str(int(time.time()))
+            timestamp = response.headers.get("t") or str(int(time.time() * 1000))
             payload = decode_response(response.text, timestamp)
             active_base = base
             return payload
