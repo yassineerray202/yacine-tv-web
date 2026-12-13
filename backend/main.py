@@ -68,7 +68,6 @@ def api_request(path: str) -> dict[str, Any]:
     if active_base and active_base.startswith(preferred_scheme):
         bases.append(active_base)
     bases.extend(base for base in API_BASES if base.startswith(preferred_scheme) and base not in bases)
-    bases.extend(base for base in API_BASES if base not in bases)
     for base in bases:
         try:
             response = session.get(f"{base}/{path.lstrip('/')}", timeout=TIMEOUT)
@@ -78,12 +77,7 @@ def api_request(path: str) -> dict[str, Any]:
             active_base = base
             return payload
         except Exception as exc:
-            errors.append(f"{base}: {type(exc).__name__}: {str(exc)[:180]}")
-    raise HTTPException(
-        status_code=502,
-        detail="Yacine upstream API is unavailable or returned an unreadable response. "
-               + ("Tried " + ", ".join(errors) if errors else ""),
-    )
+    raise HTTPException(status_code=502, detail="Yacine upstream API is unavailable.")
 
 def data_list(payload: Any) -> list[dict[str, Any]]:
     if isinstance(payload, list):
@@ -390,7 +384,6 @@ def watch_channel(channel_id: str, request: Request):
     """Resolve a fresh provider URL on every playback attempt, then proxy it."""
     payload = api_request(f"channel/{channel_id}")
     candidates = data_list(payload)
-    errors: list[str] = []
     for stream in candidates:
         # Do not attempt DRM-protected streams or bypass their protection.
         if stream.get("drm"):
@@ -401,12 +394,9 @@ def watch_channel(channel_id: str, request: Request):
         token = register_playback(source_url, clean_headers(stream.get("headers")))
         try:
             return play(token, request)
-        except HTTPException as exc:
-            errors.append(str(exc.detail)[:160])
-    detail = "No playable non-DRM stream source was returned for this channel."
-    if errors:
-        detail += " Source errors: " + " | ".join(errors)
-    raise HTTPException(status_code=502, detail=detail)
+        except HTTPException:
+            continue
+    raise HTTPException(status_code=502, detail="No playable non-DRM stream source was returned for this channel.")
 
 
 @app.get("/providers")
