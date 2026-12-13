@@ -22,7 +22,8 @@ from providers import syria_live_entries
 
 BASE_KEY = os.getenv("YACINE_RESPONSE_KEY", "").strip()
 DEFAULT_BASES = [
-    # Catalogue endpoints work over HTTPS; the captured channel-detail requests used HTTP.
+    # APK RemoteYacineConfig.java identifies def33.ycnapi.com as its default host.
+    "https://def33.ycnapi.com/api",
     "https://def90.ycnapi.com/api",
     "https://def11.ycnapi.com/api",
     "https://deft.yacinelive.com/api",
