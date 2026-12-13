@@ -6,6 +6,7 @@ import os
 import sys
 import tempfile
 import unittest
+from fastapi import HTTPException
 from pathlib import Path
 from unittest.mock import patch
 
@@ -46,6 +47,22 @@ def parse_m3u(path: Path):
 
 
 class PlaylistFormatTests(unittest.TestCase):
+    def test_yacine_refresh_stops_after_shared_upstream_403(self):
+        responses = [
+            {"data": [{"id": "1", "name": "Sports"}]},
+            {"data": [{"id": "101"}, {"id": "102"}]},
+            HTTPException(
+                status_code=502,
+                detail="Yacine upstream API is unavailable. HTTPError: 403 Client Error: Forbidden",
+            ),
+        ]
+        with patch.object(generator.yacine_api, "api_request", side_effect=responses) as request:
+            with self.assertRaisesRegex(RuntimeError, "HTTP 403"):
+                generator.yacine_entries()
+        # Categories, channel list, and one failed channel only. Do not
+        # hammer the same blocked upstream for the remaining channel IDs.
+        self.assertEqual(request.call_count, 3)
+
     def test_generated_playlists_pair_entries_and_keep_smarters_hygiene(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
