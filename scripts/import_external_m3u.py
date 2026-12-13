@@ -86,14 +86,34 @@ def parse_m3u(data: bytes, base_url: str) -> list[tuple[str, str]]:
     return entries
 
 
+def looks_like_media(data: bytes, url: str) -> bool:
+    """Reject HTML/error pages masquerading as reachable stream URLs."""
+    sample = data[:8192].lstrip(b"\\xef\\xbb\\xbf\\x00\\r\\n\\t ")
+    lower = sample[:1024].lower()
+    if not sample or lower.startswith((b"<!doctype html", b"<html", b"<?xml")):
+        return False
+    if b"#extm3u" in sample[:4096]:
+        return True
+    path = urlsplit(url).path.lower()
+    # MPEG-TS packets begin with sync byte 0x47 at 188-byte intervals.
+    if len(data) >= 376 and data[0] == 0x47 and data[188] == 0x47:
+        return True
+    # ISO BMFF (MP4) commonly advertises an ftyp box near the beginning.
+    if b"ftyp" in data[:64]:
+        return True
+    # Recognizable audio containers/frames.
+    if data.startswith((b"ID3", b"OggS", b"fLaC")) or data[:2] == b"\\xff\\xfb":
+        return True
+    # A playlist-looking URL must return a manifest, not an arbitrary page.
+    if path.endswith((".m3u8", ".m3u")):
+        return False
+    return False
+
+
 def reachable(url: str) -> bool:
     try:
         data, final = fetch(url, limit=1024 * 1024)
-        # HLS playlists are checked for a manifest signature. Direct media
-        # resources are accepted when a non-empty response is returned.
-        if b"#EXTM3U" in data[:4096]:
-            return True
-        return bool(data) and public_https_url(final) == final
+        return public_https_url(final) == final and looks_like_media(data, final)
     except (ValueError, OSError):
         return False
 
