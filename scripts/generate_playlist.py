@@ -187,15 +187,17 @@ def main() -> None:
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    # Keep provider-required Referer/User-Agent directives in BOTH playlists.
-    # Removing these lines creates a syntactically valid but unplayable playlist
-    # for upstreams that reject requests without the CloudStream headers.
+    # IPTV Smarters does not understand VLC-only #EXTVLCOPT directives.
+    # Build its playlist without those lines so they are not appended to
+    # channel names by its parser. Header-dependent streams may still require
+    # the backend proxy; a static M3U cannot attach arbitrary request headers.
+    smarters_lines = ["#EXTM3U"]
+    for item in unique.values():
+        add_entry(smarters_lines, item, include_vlc_options=False)
     smarters_output = ROOT / "public" / "smarters.m3u"
-    smarters_output.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    smarters_output.write_text("\n".join(smarters_lines) + "\n", encoding="utf-8")
 
-    # Keep the provider's captured Referer and User-Agent directives in
-    # OTTPlayer too. The Yacine app's successful HLS requests use both headers;
-    # omitting them can make an otherwise valid playlist fail at playback.
+    # Keep VLC-specific directives only in the VLC-oriented playlist.
     ottplayer_lines = ["#EXTM3U"]
     for item in unique.values():
         add_entry(ottplayer_lines, item, include_vlc_options=True)
