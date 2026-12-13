@@ -80,7 +80,7 @@ class PlaylistFormatTests(unittest.TestCase):
                 self.assertEqual(len(entries), 2, name)
                 ids = []
                 for extinf, url in entries:
-                    match = __import__('re').search(r'\\btvg-id="([^"]+)"', extinf)
+                    match = __import__('re').search(r'\btvg-id="([^"]+)"', extinf)
                     self.assertIsNotNone(match, (name, extinf))
                     ids.append(match.group(1))
                     if 'tvg-id="101"' in extinf:
