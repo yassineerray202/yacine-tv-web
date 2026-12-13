@@ -33,15 +33,18 @@ jobs:
           CHANNEL_REFRESH_FEED_URL: ${{ secrets.CHANNEL_REFRESH_FEED_URL }}
           CHANNEL_CHECK_TIMEOUT: "12"
         run: python scripts/update_catalog.py
+      - name: Validate required refresh configuration
+        env:
+          YACINE_RESPONSE_KEY: ${{ secrets.YACINE_RESPONSE_KEY }}
+          PUBLIC_API_URL: ${{ vars.PUBLIC_API_URL }}
+        run: |
+          test -n "$YACINE_RESPONSE_KEY" || { echo "::error::Missing Actions secret YACINE_RESPONSE_KEY"; exit 1; }
+          case "$PUBLIC_API_URL" in https://*) ;; *) echo "::error::Set Actions variable PUBLIC_API_URL to the deployed HTTPS Render API URL"; exit 1 ;; esac
       - name: Generate fresh Yacine and provider playlists
         env:
           YACINE_API_BASE_URL: ${{ secrets.YACINE_API_BASE_URL }}
           YACINE_API_FALLBACKS: ${{ vars.YACINE_API_FALLBACKS }}
           YACINE_RESPONSE_KEY: ${{ secrets.YACINE_RESPONSE_KEY }}
-          OSTORA_XTREAM_BASE_URL: ${{ secrets.OSTORA_XTREAM_BASE_URL }}
-          OSTORA_XTREAM_USERNAME: ${{ secrets.OSTORA_XTREAM_USERNAME }}
-          OSTORA_XTREAM_PASSWORD: ${{ secrets.OSTORA_XTREAM_PASSWORD }}
-          OSTORA_STREAM_EXTENSION: ${{ vars.OSTORA_STREAM_EXTENSION }}
           SYRIA_LIVE_BASE_URL: ${{ vars.SYRIA_LIVE_BASE_URL }}
           PUBLIC_API_URL: ${{ vars.PUBLIC_API_URL }}
         run: python scripts/generate_playlist.py
