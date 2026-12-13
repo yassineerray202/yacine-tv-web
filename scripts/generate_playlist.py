@@ -192,8 +192,26 @@ def main() -> None:
     # channel names by its parser. Header-dependent streams may still require
     # the backend proxy; a static M3U cannot attach arbitrary request headers.
     smarters_lines = ["#EXTM3U"]
+    public_api = os.getenv("PUBLIC_API_URL", "").strip().rstrip("/")
+    seen_proxy_channels: set[str] = set()
     for item in unique.values():
-        add_entry(smarters_lines, item, include_vlc_options=False)
+        if public_api and item.get("provider") == "Yacine TV" and item.get("id"):
+            channel_id = clean(item.get("id"))
+            if channel_id in seen_proxy_channels:
+                continue
+            seen_proxy_channels.add(channel_id)
+            name = clean(item.get("name"), "Live channel")
+            group = clean(item.get("group") or "Yacine TV")
+            logo = valid_url(item.get("logo"))
+            smarters_lines.append(
+                f'#EXTINF:-1 tvg-id="{channel_id}" tvg-name="{name}" '
+                f'tvg-logo="{logo}" group-title="{group}",{name}'
+            )
+            smarters_lines.append(f"{public_api}/watch/{channel_id}")
+        else:
+            add_entry(smarters_lines, item, include_vlc_options=False)
+    if not public_api:
+        print("WARNING: PUBLIC_API_URL is unset; Smarters entries still use direct upstream URLs. Deploy the backend and set the repository variable PUBLIC_API_URL to enable fresh proxied playback.")
     smarters_output = ROOT / "public" / "smarters.m3u"
     smarters_output.write_text("\n".join(smarters_lines) + "\n", encoding="utf-8")
 
