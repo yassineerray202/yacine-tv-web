@@ -1,6 +1,6 @@
-# Yacine TV Web — static IPTV playlists
+# Yacine TV — automatically refreshed M3U playlists
 
-This project publishes static M3U files through GitHub Pages. The scheduled static-playlist workflow does not require a Yacine API key, a backend, Render, or a proxy service. It imports an authorized public M3U feed when one is configured.
+This repository uses GitHub Actions to read the Yacine TV catalogue API, decode its native catalogue response format, fetch current non-DRM stream URLs, and publish static M3U playlists through GitHub Pages. **No Render service, external backend, API key, or proxy host is required.**
 
 ## IPTV Smarters playlist
 
@@ -8,40 +8,30 @@ Use this URL in IPTV Smarters:
 
 `https://yassineerray202.github.io/yacine-tv-web/smarters.m3u`
 
-The workflow also publishes:
+Other published playlists:
 
 - `https://yassineerray202.github.io/yacine-tv-web/playlist.m3u`
 - `https://yassineerray202.github.io/yacine-tv-web/ottplayer.m3u`
 
-## Configure automatic refresh
+## Automatic refresh
 
-1. Open the repository on GitHub.
-2. Go to **Settings → Secrets and variables → Actions → Variables**.
-3. Create a repository variable named `EXTERNAL_M3U_URL`.
-4. Set its value to your authorized HTTPS M3U feed URL. Do not include username/password credentials in the URL.
-5. Open **Actions → Check and refresh channel links → Run workflow** to run it immediately.
+- GitHub Actions attempts a refresh every **5 minutes**.
+- It also runs after relevant code changes and can be started manually from **Actions → Refresh Yacine playlists → Run workflow**.
+- Each refresh reads the Yacine categories and channel list, then requests current stream URLs from `channel/{id}`.
+- The APK-native catalogue decoder uses the response header `t` and the fixed native prefix implemented in `backend/main.py`. No response-key secret is required.
+- Only non-DRM HTTPS stream sources are published.
+- If Yacine returns no usable channels or the API is unavailable, the workflow fails and keeps the last known-good playlist files.
+- GitHub Pages publishes the refreshed files after the workflow commits them.
 
-The workflow also runs every **5 minutes**. If `EXTERNAL_M3U_URL` is not configured, it completes without changing the committed last-known-good playlists. A successful no-change run does not mean that a feed was refreshed.
+## Important playback note
 
-## Import safety and publishing behaviour
-
-- Only credential-free HTTPS feed and media URLs are accepted.
-- HTTP, embedded URL credentials, private/reserved IP destinations, localhost, and non-standard ports are rejected.
-- Redirect destinations are validated before the next request is made.
-- Duplicate media URLs are removed.
-- Each imported media URL is checked for a recognizable media response before publication.
-- If the feed cannot be fetched or no channel passes checks, the previous playlist is preserved.
-- Smarters, OTTPlayer, and generic playlist variants contain no VLC-only directives.
-- The importer does not decrypt protected feeds, bypass DRM, or obtain streams from unauthorized sources.
-
-Reachability checks confirm that a URL returns recognizable media bytes; they do not guarantee that every app can decode or play every format. The importer does not print stream URLs.
+This is a static playlist refresh, not a live proxy. Stream URLs are refreshed on the five-minute schedule, but a provider may expire a URL sooner or restrict playback by region, app, IP address, or request headers. A playlist refresh cannot guarantee that every stream remains playable between runs. Protected/DRM streams are not decrypted or bypassed.
 
 ## Local tests
 
 ```bash
-python scripts/test_static_import.py
+pip install -r backend/requirements.txt
 python scripts/test_playlist_format.py
+python scripts/test_static_import.py
 python -m unittest discover -s backend -p "test_*.py"
 ```
-
-The GitHub Build and test workflow runs the project tests on pushes and pull requests.
