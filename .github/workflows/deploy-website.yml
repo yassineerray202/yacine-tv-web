@@ -5,6 +5,11 @@ on:
     branches: [main]
     paths-ignore:
       - "public/playlist.m3u"
+      - "public/smarters.m3u"
+      - "public/ottplayer.m3u"
+      - "public/yacine.m3u"
+      - "public/channels.json"
+      - "data/channel_status.json"
   workflow_run:
     workflows: ["Check and refresh channel links"]
     types: [completed]
@@ -22,6 +27,7 @@ concurrency:
 
 jobs:
   build:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
