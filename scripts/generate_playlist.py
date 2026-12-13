@@ -131,6 +131,12 @@ def yacine_entries() -> list[dict]:
 
 
 def main() -> None:
+    if not os.getenv("YACINE_RESPONSE_KEY", "").strip():
+        raise SystemExit("Missing GitHub Actions secret YACINE_RESPONSE_KEY. Add it in Settings > Secrets and variables > Actions before refreshing.")
+    public_api = os.getenv("PUBLIC_API_URL", "").strip().rstrip("/")
+    if not public_api.startswith("https://"):
+        raise SystemExit("Missing or invalid GitHub Actions variable PUBLIC_API_URL. Set it to your deployed HTTPS Render API URL before refreshing.")
+
     entries: list[dict] = []
     failures: list[str] = []
     yacine: list[dict] = []
@@ -160,7 +166,6 @@ def main() -> None:
             + " | ".join(failures)
         )
 
-    public_api = os.getenv("PUBLIC_API_URL", "").strip().rstrip("/")
     unique: dict[str, dict] = {}
     for item in entries:
         url = valid_stream_url(item.get("url"))
