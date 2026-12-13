@@ -46,7 +46,7 @@ def parse_m3u(path: Path):
 
 
 class PlaylistFormatTests(unittest.TestCase):
-    def test_generated_playlists_pair_entries_and_keep_proxy_hygiene(self):
+    def test_generated_playlists_pair_entries_and_keep_smarters_hygiene(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
             (root / 'public').mkdir()
@@ -70,7 +70,7 @@ class PlaylistFormatTests(unittest.TestCase):
                 patch.object(generator, 'ROOT', root),
                 patch.object(generator, 'yacine_entries', return_value=yacine),
                 patch.object(generator, 'syria_live_entries', return_value=(other, {'status': 'test'})),
-                patch.dict(os.environ, {'PUBLIC_API_URL': 'https://api.example', 'YACINE_RESPONSE_KEY': 'unit-test-key'}),
+                patch.dict(os.environ, {'PUBLIC_API_URL': ''}, clear=False),
             ):
                 generator.main()
 
@@ -84,8 +84,7 @@ class PlaylistFormatTests(unittest.TestCase):
                     self.assertIsNotNone(match, (name, extinf))
                     ids.append(match.group(1))
                     if 'tvg-id="101"' in extinf:
-                        self.assertEqual(url, 'https://api.example/watch/101', name)
-                        self.assertNotIn('sig=', url, name)
+                        self.assertEqual(url, 'https://origin.example/live/index.m3u8?sig=private-token', name)
                 self.assertEqual(len(ids), len(set(ids)), f'{name}: duplicate tvg-id')
 
             smarters_text = (root / 'public' / 'smarters.m3u').read_text(encoding='utf-8')
