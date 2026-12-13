@@ -1,112 +1,16 @@
 #EXTM3U
-#EXTINF:-1 tvg-id="1424" tvg-name="beIN SPORTS 1" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS1_DIGITAL_Mono.png" group-title="beIN SPORTS (1080P)",beIN SPORTS 1
-https://dev4.fileveron.cfd/live/918454578001/index.m3u8?t=uAq-FgDmsv4MmgCYG8KlwQ&e=1797146789
-#EXTINF:-1 tvg-id="1425" tvg-name="beIN SPORTS 2" tvg-logo="https://assets.bein.com/mena/sites/4/2021/02/beIN_SPORTS2_DIGITAL_Mono.png" group-title="beIN SPORTS (1080P)",beIN SPORTS 2
-https://dev4.fileveron.cfd/live/69854211/index.m3u8?t=sk2muCD0h0oG2LI5MZb7aA&e=1797146789
-#EXTINF:-1 tvg-id="1426" tvg-name="beIN SPORTS 3" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS3_DIGITAL_Mono.png" group-title="beIN SPORTS (1080P)",beIN SPORTS 3
-https://dev4.fileveron.cfd/live/645587700/index.m3u8?t=ku7JEqyRKQdTpmnfYYbvvw&e=1797146790
-#EXTINF:-1 tvg-id="1427" tvg-name="beIN SPORTS 4" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS4_DIGITAL_Mono.png" group-title="beIN SPORTS (1080P)",beIN SPORTS 4
-https://dev4.fileveron.cfd/live/9787488847/index.m3u8?t=BBsaeDtmu6og-ARtS7L3kA&e=1797146790
-#EXTINF:-1 tvg-id="1428" tvg-name="beIN SPORTS 5" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS5_DIGITAL_Mono.png" group-title="beIN SPORTS (1080P)",beIN SPORTS 5
-https://dev4.fileveron.cfd/live/610303030/index.m3u8?t=OBK92GW405BZgRiBggM2LA&e=1797146790
-#EXTINF:-1 tvg-id="1429" tvg-name="beIN SPORTS 6" tvg-logo="https://assets.bein.com/mena/sites/4/2021/02/beIN_SPORTS6_DIGITAL_Mono.png" group-title="beIN SPORTS (1080P)",beIN SPORTS 6
-https://dev4.fileveron.cfd/live/1515000000/index.m3u8?t=KToeePJUrj5VDAZGS8Ocsg&e=1797146790
-#EXTINF:-1 tvg-id="1430" tvg-name="beIN SPORTS 7" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS7_DIGITAL_Mono.png" group-title="beIN SPORTS (1080P)",beIN SPORTS 7
-https://dev4.fileveron.cfd/live/33523510/index.m3u8?t=yV-LEK4B8XbhTJOBEMkgbQ&e=1797146790
-#EXTINF:-1 tvg-id="1431" tvg-name="beIN SPORTS 8" tvg-logo="https://assets.bein.com/mena/sites/4/2023/09/logos-_beINSPORTS8.png" group-title="beIN SPORTS (1080P)",beIN SPORTS 8
-https://dev4.fileveron.cfd/live/996251000/index.m3u8?t=jh8Jp3iHwaC6ormlV4VOPw&e=1797146790
-#EXTINF:-1 tvg-id="1432" tvg-name="beIN SPORTS 9" tvg-logo="https://assets.bein.com/mena/sites/4/2023/09/logos-_beINSPORTS9.png" group-title="beIN SPORTS (1080P)",beIN SPORTS 9
-https://dev4.fileveron.cfd/live/34114434/index.m3u8?t=kpVKLV50lKQsNqFb3clsOw&e=1797146790
-#EXTINF:-1 tvg-id="1423" tvg-name="beIN XTRA 3" tvg-logo="https://assets.bein.com/mena/sites/4/2023/09/logos-_beINSPORTSXTRA3.png" group-title="beIN SPORTS (1080P)",beIN XTRA 3
-https://dev4.fileveron.cfd/live/61512788878/index.m3u8?t=2tZbTKo3qdZYJmF2xBhtdA&e=1797146791
-#EXTINF:-1 tvg-id="1435" tvg-name="beIN France 3 - Multi" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS3_FRENCH_Digital_Mono.png" group-title="beIN SPORTS (1080P)",beIN France 3 - Multi
-https://twitter.com/i/broadcasts/1RDGlaNRdbOJL$$m3u8
-#EXTINF:-1 tvg-id="1436" tvg-name="beIN News" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/NEWS_DIGITAL_Mono.png" group-title="beIN SPORTS (1080P)",beIN News
-https://dev4.fileveron.cfd/live/674534/index.m3u8?t=jmZkKDcaOJz8Pwj7s59x0w&e=1797146791
-#EXTINF:-1 tvg-id="1437" tvg-name="beIN SPORTS" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/bein_SPORTS_FTA_DIGITAL_Mono.png" group-title="beIN SPORTS (1080P)",beIN SPORTS
-https://dev4.fileveron.cfd/live/5756345/index.m3u8?t=4QjU3OPbtDUbWNleeXtTpQ&e=1797146791
-#EXTINF:-1 tvg-id="1483" tvg-name="beIN English 3" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS3_ENGLISH_Digital_Mono.png" group-title="beIN SPORTS (1080P)",beIN English 3
-https://sp.rmbl.ws/s8/2/Q/x/v/y/Qxeyg.caa.mp4$$get_video
-#EXTINF:-1 tvg-id="4" tvg-name="beIN SPORTS 1" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS1_DIGITAL_Mono.png" group-title="beIN SPORTS (720P)",beIN SPORTS 1
-https://dev4.fileveron.cfd/live/918454578001/index.m3u8?t=P4PKojz1x8Ai_mipkpRaVQ&e=1797146792
-#EXTINF:-1 tvg-id="5" tvg-name="beIN SPORTS 2" tvg-logo="https://assets.bein.com/mena/sites/4/2021/02/beIN_SPORTS2_DIGITAL_Mono.png" group-title="beIN SPORTS (720P)",beIN SPORTS 2
-https://dev4.fileveron.cfd/live/69854211/index.m3u8?t=mlGS1Q9onrvznKtzYtQXUQ&e=1797146792
-#EXTINF:-1 tvg-id="6" tvg-name="beIN SPORTS 3" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS3_DIGITAL_Mono.png" group-title="beIN SPORTS (720P)",beIN SPORTS 3
-https://dev4.fileveron.cfd/live/645587700/index.m3u8?t=r_DwL1MmrhntitsthnLUBA&e=1797146792
-#EXTINF:-1 tvg-id="7" tvg-name="beIN SPORTS 4" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS4_DIGITAL_Mono.png" group-title="beIN SPORTS (720P)",beIN SPORTS 4
-https://dev4.fileveron.cfd/live/9787488847/index.m3u8?t=RMp9efgN1ez9TCCjh0X5tg&e=1797146792
-#EXTINF:-1 tvg-id="8" tvg-name="beIN SPORTS 5" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS5_DIGITAL_Mono.png" group-title="beIN SPORTS (720P)",beIN SPORTS 5
-https://dev4.fileveron.cfd/live/610303030/index.m3u8?t=6VIUSt9p-XSEWd6PzxE7sA&e=1797146792
-#EXTINF:-1 tvg-id="9" tvg-name="beIN SPORTS 6" tvg-logo="https://assets.bein.com/mena/sites/4/2021/02/beIN_SPORTS6_DIGITAL_Mono.png" group-title="beIN SPORTS (720P)",beIN SPORTS 6
-https://dev4.fileveron.cfd/live/1515000000/index.m3u8?t=HAl2NAAGheWX1Tg9WyJxQg&e=1797146792
-#EXTINF:-1 tvg-id="10" tvg-name="beIN SPORTS 7" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS7_DIGITAL_Mono.png" group-title="beIN SPORTS (720P)",beIN SPORTS 7
-https://dev4.fileveron.cfd/live/33523510/index.m3u8?t=K-hpVZFJC6V-rt4HmLPa2Q&e=1797146792
-#EXTINF:-1 tvg-id="11" tvg-name="beIN SPORTS 8" tvg-logo="https://assets.bein.com/mena/sites/4/2023/09/logos-_beINSPORTS8.png" group-title="beIN SPORTS (720P)",beIN SPORTS 8
-https://dev4.fileveron.cfd/live/996251000/index.m3u8?t=JQLgC5UuxbB7yshn7E8fiw&e=1797146792
-#EXTINF:-1 tvg-id="12" tvg-name="beIN SPORTS 9" tvg-logo="https://assets.bein.com/mena/sites/4/2023/09/logos-_beINSPORTS9.png" group-title="beIN SPORTS (720P)",beIN SPORTS 9
-https://dev4.fileveron.cfd/live/34114434/index.m3u8?t=UFgwJTXKnBDb5lkQe0Arqw&e=1797146792
-#EXTINF:-1 tvg-id="2" tvg-name="beIN XTRA 2" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS_XTRA2_Digital_Mono.png" group-title="beIN SPORTS (720P)",beIN XTRA 2
-https://dev4.fileveron.cfd/live/33523510/index.m3u8?t=wpQkkroU8tzRzxhKdZ9cag&e=1797146793
-#EXTINF:-1 tvg-id="3" tvg-name="beIN XTRA 3" tvg-logo="https://assets.bein.com/mena/sites/4/2023/09/logos-_beINSPORTSXTRA3.png" group-title="beIN SPORTS (720P)",beIN XTRA 3
-https://dev4.fileveron.cfd/live/61512788878/index.m3u8?t=92cEEvNqG1iu90R1mTZejw&e=1797146793
-#EXTINF:-1 tvg-id="16" tvg-name="beIN News" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/NEWS_DIGITAL_Mono.png" group-title="beIN SPORTS (720P)",beIN News
-https://dev4.fileveron.cfd/live/674534/index.m3u8?t=EXdiFA2WqgUDU78WfpLaxA&e=1797146793
-#EXTINF:-1 tvg-id="20" tvg-name="beIN English 3" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS3_ENGLISH_Digital_Mono.png" group-title="beIN SPORTS (720P)",beIN English 3
-https://sp.rmbl.ws/s8/2/Q/x/e/y/Qxeyg.gaa.mp4?u=1k6g2k&b=1
-#EXTINF:-1 tvg-id="24" tvg-name="beIN SPORTS 1" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS1_DIGITAL_Mono.png" group-title="beIN SPORTS (360P)",beIN SPORTS 1
-https://dev4.fileveron.cfd/live/978480008877005/index.m3u8?t=wJcEOvlxe_zdWfVdpeAKZw&e=1797146794
-#EXTINF:-1 tvg-id="25" tvg-name="beIN SPORTS 2" tvg-logo="https://assets.bein.com/mena/sites/4/2021/02/beIN_SPORTS2_DIGITAL_Mono.png" group-title="beIN SPORTS (360P)",beIN SPORTS 2
-https://dev4.fileveron.cfd/live/10011244/index.m3u8?t=jnheIEMeWEcSIv2HGR9SfA&e=1797146794
-#EXTINF:-1 tvg-id="26" tvg-name="beIN SPORTS 3" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS3_DIGITAL_Mono.png" group-title="beIN SPORTS (360P)",beIN SPORTS 3
-https://dev4.fileveron.cfd/live/161988840/index.m3u8?t=X1DZ9EGJ4Y0jgVkGqkYtIA&e=1797146794
-#EXTINF:-1 tvg-id="27" tvg-name="beIN SPORTS 4" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS4_DIGITAL_Mono.png" group-title="beIN SPORTS (360P)",beIN SPORTS 4
-https://dev4.fileveron.cfd/live/0103088447/index.m3u8?t=6gPFCWO_cwbcpw6acK1yHA&e=1797146794
-#EXTINF:-1 tvg-id="28" tvg-name="beIN SPORTS 5" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS5_DIGITAL_Mono.png" group-title="beIN SPORTS (360P)",beIN SPORTS 5
-https://dev4.fileveron.cfd/live/115451004/index.m3u8?t=GGdXw89XWuxbnp_1ynDxyQ&e=1797146794
-#EXTINF:-1 tvg-id="29" tvg-name="beIN SPORTS 6" tvg-logo="https://assets.bein.com/mena/sites/4/2021/02/beIN_SPORTS6_DIGITAL_Mono.png" group-title="beIN SPORTS (360P)",beIN SPORTS 6
-https://dev4.fileveron.cfd/live/788550011/index.m3u8?t=RQbhk5sEuC4jAAMp0FI8vQ&e=1797146794
-#EXTINF:-1 tvg-id="30" tvg-name="beIN SPORTS 7" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS7_DIGITAL_Mono.png" group-title="beIN SPORTS (360P)",beIN SPORTS 7
-https://dev4.fileveron.cfd/live/14066007/index.m3u8?t=D-s349M97qtNPOtaX0hxaA&e=1797146794
-#EXTINF:-1 tvg-id="31" tvg-name="beIN SPORTS 8" tvg-logo="https://assets.bein.com/mena/sites/4/2023/09/logos-_beINSPORTS8.png" group-title="beIN SPORTS (360P)",beIN SPORTS 8
-https://dev4.fileveron.cfd/live/500021000/index.m3u8?t=ZTel4Mmt8j59nnGaoTWTNg&e=1797146794
-#EXTINF:-1 tvg-id="32" tvg-name="beIN SPORTS 9" tvg-logo="https://assets.bein.com/mena/sites/4/2023/09/logos-_beINSPORTS9.png" group-title="beIN SPORTS (360P)",beIN SPORTS 9
-https://dev4.fileveron.cfd/live/34114434/index.m3u8?t=ecgNi57ymmkwXy5pEVSvKg&e=1797146794
-#EXTINF:-1 tvg-id="22" tvg-name="beIN XTRA 2" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS_XTRA2_Digital_Mono.png" group-title="beIN SPORTS (360P)",beIN XTRA 2
-https://dev4.fileveron.cfd/live/515141000/index.m3u8?t=PqyDfHC45G_8VmVEj1-zng&e=1797146795
-#EXTINF:-1 tvg-id="23" tvg-name="beIN XTRA 3" tvg-logo="https://assets.bein.com/mena/sites/4/2023/09/logos-_beINSPORTSXTRA3.png" group-title="beIN SPORTS (360P)",beIN XTRA 3
-https://dev4.fileveron.cfd/live/179885588/index.m3u8?t=dSg0DiJ9GVsNhEDjj3FTPA&e=1797146795
-#EXTINF:-1 tvg-id="36" tvg-name="beIN News" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/NEWS_DIGITAL_Mono.png" group-title="beIN SPORTS (360P)",beIN News
-https://dev4.fileveron.cfd/live/674534/index.m3u8?t=-3Pb_H2HJb7nBCReCmemmQ&e=1797146795
-#EXTINF:-1 tvg-id="37" tvg-name="beIN SPORTS" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/bein_SPORTS_FTA_DIGITAL_Mono.png" group-title="beIN SPORTS (360P)",beIN SPORTS
-https://dev4.fileveron.cfd/live/14066007/index.m3u8?t=52vhT6-CPUA4ZvigJjLZ5g&e=1797146795
-#EXTINF:-1 tvg-id="44" tvg-name="beIN SPORTS 1" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS1_DIGITAL_Mono.png" group-title="beIN SPORTS (244P)",beIN SPORTS 1
-https://dev4.fileveron.cfd/live/31009988005/index.m3u8?t=mpMACOa_3NJGDyQ8HIWHTA&e=1797146796
-#EXTINF:-1 tvg-id="45" tvg-name="beIN SPORTS 2" tvg-logo="https://assets.bein.com/mena/sites/4/2021/02/beIN_SPORTS2_DIGITAL_Mono.png" group-title="beIN SPORTS (244P)",beIN SPORTS 2
-https://dev4.fileveron.cfd/live/4798998070/index.m3u8?t=F-p1NRtKLAtDGeNPx12oew&e=1797146796
-#EXTINF:-1 tvg-id="46" tvg-name="beIN SPORTS 3" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS3_DIGITAL_Mono.png" group-title="beIN SPORTS (244P)",beIN SPORTS 3
-https://dev4.fileveron.cfd/live/551818447/index.m3u8?t=IJMfsd4lUJDeoNaTsQFsvA&e=1797146796
-#EXTINF:-1 tvg-id="47" tvg-name="beIN SPORTS 4" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS4_DIGITAL_Mono.png" group-title="beIN SPORTS (244P)",beIN SPORTS 4
-https://dev4.fileveron.cfd/live/131326625/index.m3u8?t=7Ek5RrfDeS-hIjVdljCVlA&e=1797146796
-#EXTINF:-1 tvg-id="48" tvg-name="beIN SPORTS 5" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS5_DIGITAL_Mono.png" group-title="beIN SPORTS (244P)",beIN SPORTS 5
-https://dev4.fileveron.cfd/live/181818444/index.m3u8?t=L7SBkl9An8vUNxovgmtBaw&e=1797146796
-#EXTINF:-1 tvg-id="49" tvg-name="beIN SPORTS 6" tvg-logo="https://assets.bein.com/mena/sites/4/2021/02/beIN_SPORTS6_DIGITAL_Mono.png" group-title="beIN SPORTS (244P)",beIN SPORTS 6
-https://dev4.fileveron.cfd/live/9883322/index.m3u8?t=M7PlxzKhwLoPNrLR47JPkw&e=1797146796
-#EXTINF:-1 tvg-id="50" tvg-name="beIN SPORTS 7" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS7_DIGITAL_Mono.png" group-title="beIN SPORTS (244P)",beIN SPORTS 7
-https://dev4.fileveron.cfd/live/79247621/index.m3u8?t=KVbL3BlNeKnYClY-Bk9B9A&e=1797146796
-#EXTINF:-1 tvg-id="51" tvg-name="beIN SPORTS 8" tvg-logo="https://assets.bein.com/mena/sites/4/2023/09/logos-_beINSPORTS8.png" group-title="beIN SPORTS (244P)",beIN SPORTS 8
-https://dev4.fileveron.cfd/live/770001000/index.m3u8?t=tXL_gDpzGVuPdgMCGUJ7Aw&e=1797146796
-#EXTINF:-1 tvg-id="52" tvg-name="beIN SPORTS 9" tvg-logo="https://assets.bein.com/mena/sites/4/2023/09/logos-_beINSPORTS9.png" group-title="beIN SPORTS (244P)",beIN SPORTS 9
-https://dev4.fileveron.cfd/live/34114434/index.m3u8?t=4AIszUnpOuJQyYctuJFzGA&e=1797146796
-#EXTINF:-1 tvg-id="41" tvg-name="beIN XTRA 1" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS_XTRA1_Digital_Mono.png" group-title="beIN SPORTS (244P)",beIN XTRA 1
-https://dev4.fileveron.cfd/live/770001000/index.m3u8?t=D2ZI9DKSu8r8ePJGWWqR2w&e=1797146797
-#EXTINF:-1 tvg-id="42" tvg-name="beIN XTRA 2" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/beIN_SPORTS_XTRA2_Digital_Mono.png" group-title="beIN SPORTS (244P)",beIN XTRA 2
-https://dev4.fileveron.cfd/live/99821000/index.m3u8?t=iLWdrzSTKXp-KqnyB5GhOA&e=1797146797
-#EXTINF:-1 tvg-id="43" tvg-name="beIN XTRA 3" tvg-logo="https://assets.bein.com/mena/sites/4/2023/09/logos-_beINSPORTSXTRA3.png" group-title="beIN SPORTS (244P)",beIN XTRA 3
-https://dev4.fileveron.cfd/live/8197978778/index.m3u8?t=EAXZ1YoYVzpv4hFxD1QwIg&e=1797146797
-#EXTINF:-1 tvg-id="56" tvg-name="beIN News" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/NEWS_DIGITAL_Mono.png" group-title="beIN SPORTS (244P)",beIN News
-https://dev4.fileveron.cfd/live/674534/index.m3u8?t=xVbS91QGsVZwmMJ8-A4U9g&e=1797146797
-#EXTINF:-1 tvg-id="57" tvg-name="beIN SPORTS" tvg-logo="https://assets.bein.com/mena/sites/4/2015/06/bein_SPORTS_FTA_DIGITAL_Mono.png" group-title="beIN SPORTS (244P)",beIN SPORTS
-https://dev4.fileveron.cfd/live/79247621/index.m3u8?t=qRbSGAyGubeL5W6eHvwj1Q&e=1797146797
+#EXTINF:-1 tvg-name="beIN SPORTS 1" group-title="beIN SPORTS 1080P",beIN SPORTS 1
+http://x38.new-redirect.online/page/09ebc96ac6144b52b0cd49e6f6812f52/index.m3u8
+#EXTINF:-1 tvg-name="beIN SPORTS 2" group-title="beIN SPORTS 1080P",beIN SPORTS 2
+http://x36.new-redirect.online/page/232f38398bb5487e8fbe3ac55d287219/index.m3u8
+#EXTINF:-1 tvg-name="beIN SPORTS 3" group-title="beIN SPORTS 1080P",beIN SPORTS 3
+http://x34.new-redirect.online/page/ed5d74ada0e14fdfbf542f4891ee280c/index.m3u8
+#EXTINF:-1 tvg-name="beIN SPORTS 4" group-title="beIN SPORTS 1080P",beIN SPORTS 4
+http://x33.new-redirect.online/page/cb16edd6d91e4cec8325f5a4b610d069/index.m3u8
+#EXTINF:-1 tvg-name="beIN SPORTS 5" group-title="beIN SPORTS 1080P",beIN SPORTS 5
+http://x37.new-redirect.online/page/a54b4ad135ad4bfeb118e2270594d7e2/index.m3u8
+#EXTINF:-1 tvg-name="beIN SPORTS 6" group-title="beIN SPORTS 1080P",beIN SPORTS 6
+http://x37.new-redirect.online/page/6b3a8080a1f64be6910f5d9e4657615f/index.m3u8
 #EXTINF:-1 tvg-id="60" tvg-name="beIN Boomerang" tvg-logo="https://assets.bein.com/mena/sites/3/2015/06/0000_Boomerang_tv_logo.png" group-title="beIN ENTERTAINMENT",beIN Boomerang
 http://ar.ycncdn.online/live/082/index.m3u8?t=AfgLLAkiBtQujc5VxzKAVg&e=1797146798
 #EXTINF:-1 tvg-id="61" tvg-name="beIN Jeem - 1" tvg-logo="https://assets.bein.com/mena/sites/3/2020/06/Jeem-HD-1-01.png" group-title="beIN ENTERTAINMENT",beIN Jeem - 1
