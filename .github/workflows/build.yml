@@ -21,19 +21,7 @@ jobs:
       - run: python -m unittest discover -s backend -p "test_*.py"
       - run: python scripts/test_hls_proxy.py
       - run: python scripts/test_playlist_format.py
-      - run: python scripts/test_security.py\n      - run: python scripts/test_static_import.py
+      - run: python scripts/test_security.py
+      - run: python scripts/test_static_import.py
+      - run: python scripts/test_playback_regressions.py
       - run: python -m py_compile scripts/generate_playlist.py backend/main.py
-  upstream-smoke:
-    runs-on: ubuntu-latest
-    continue-on-error: true
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: pip install -r backend/requirements.txt
-      - name: Check live categories, channels and stream details
-        env:
-          YACINE_RESPONSE_KEY: ${{ secrets.YACINE_RESPONSE_KEY }}
-          YACINE_API_BASE_URL: ${{ secrets.YACINE_API_BASE_URL }}
-        run: python backend/check_upstream.py
