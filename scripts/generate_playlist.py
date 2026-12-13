@@ -102,7 +102,17 @@ def yacine_entries() -> list[dict]:
                     yacine_api.api_request(f"channel/{channel_id}")
                 )
             except Exception as exc:
-                print(f"Skipping Yacine channel {channel_id}: {str(getattr(exc, 'detail', exc))[:240]}")
+                detail = str(getattr(exc, "detail", exc))
+                print(f"Skipping Yacine channel {channel_id}: {detail[:240]}")
+                # A 403 from the shared upstream API host is an access-level
+                # failure, not a bad individual channel. Stop immediately
+                # instead of issuing the same rejected request for hundreds
+                # of channel IDs on every scheduled run.
+                if "HTTPError: 403" in detail or "403 Client Error" in detail:
+                    raise RuntimeError(
+                        "Yacine upstream denied channel access with HTTP 403; "
+                        "stopping this refresh early and preserving the last-known-good playlists."
+                    ) from exc
                 continue
             non_drm = [
                 stream for stream in streams
