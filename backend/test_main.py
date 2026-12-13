@@ -1,6 +1,7 @@
 import base64
 import json
 import unittest
+import time
 from unittest.mock import patch
 
 import main
@@ -16,6 +17,18 @@ class ApiDecodeTests(unittest.TestCase):
         encrypted = bytes(value ^ key[index % len(key)] for index, value in enumerate(plain))
         body = base64.urlsafe_b64encode(encrypted).decode().rstrip("=")
         self.assertEqual(decode_response(body, "123456"), {"data": [{"id": 7, "name": "Sports"}]})
+
+    def test_decodes_legacy_wrapper_unix_seconds_fallback(self):
+        # aimadnet/yacinetv-api uses Unix seconds when response header "t" is absent.
+        timestamp = str(int(time.time()))
+        key = (main.YACINE_RESPONSE_PREFIX + timestamp).encode("utf-8")
+        plain = json.dumps({"data": [{"id": 8, "name": "Legacy"}]}, separators=(",", ":")).encode()
+        encrypted = bytes(value ^ key[index % len(key)] for index, value in enumerate(plain))
+        body = base64.b64encode(encrypted).decode()
+        response = type("Response", (), {"headers": {}, "text": body})()
+        with patch("main.session.get", return_value=response), patch("main.time.time", return_value=float(timestamp)):
+            payload = main.api_request("categories")
+        self.assertEqual(payload, {"data": [{"id": 8, "name": "Legacy"}]})
 
     def test_rejects_invalid_native_response(self):
         with self.assertRaises((ValueError, json.JSONDecodeError)):
