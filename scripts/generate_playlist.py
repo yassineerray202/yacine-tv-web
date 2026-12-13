@@ -193,12 +193,12 @@ def main() -> None:
     smarters_output = ROOT / "public" / "smarters.m3u"
     smarters_output.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    # OTTPlayer gets a separate clean M3U without VLC-only directives.
-    # Stream playback can still depend on whether OTTPlayer supports the
-    # upstream provider's required HTTP headers.
+    # Keep the provider's captured Referer and User-Agent directives in
+    # OTTPlayer too. The Yacine app's successful HLS requests use both headers;
+    # omitting them can make an otherwise valid playlist fail at playback.
     ottplayer_lines = ["#EXTM3U"]
     for item in unique.values():
-        add_entry(ottplayer_lines, item, include_vlc_options=False)
+        add_entry(ottplayer_lines, item, include_vlc_options=True)
     ottplayer_output = ROOT / "public" / "ottplayer.m3u"
     ottplayer_output.write_text("\n".join(ottplayer_lines) + "\n", encoding="utf-8")
 
