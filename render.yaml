@@ -15,7 +15,17 @@ services:
       - key: PLAYBACK_TOKEN_TTL
         value: 3600
       - key: CORS_ORIGINS
-        value: "*"
+        value: "https://yassineerray202.github.io"
+      - key: YACINE_RESPONSE_KEY
+        sync: false
+      - key: YACINE_API_BASE_URL
+        value: "https://def90.ycnapi.com/api"
+      - key: PUBLIC_API_URL
+        sync: false
+      - key: RATE_LIMIT_PER_MINUTE
+        value: 90
+      - key: CATALOG_CACHE_SECONDS
+        value: 60
   - type: web
     name: yacine-tv-web
     runtime: static
