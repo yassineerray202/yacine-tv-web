@@ -131,8 +131,8 @@ def yacine_entries() -> list[dict]:
 
 
 def main() -> None:
-    if not os.getenv("YACINE_RESPONSE_KEY", "").strip():
-        raise SystemExit("Missing GitHub Actions secret YACINE_RESPONSE_KEY. Add it in Settings > Secrets and variables > Actions before refreshing.")
+    # Catalogue responses are decoded with the native APK's fixed prefix
+    # plus the response "t" header; no YACINE_RESPONSE_KEY secret is needed.
     public_api = os.getenv("PUBLIC_API_URL", "").strip().rstrip("/")
     if public_api and not public_api.startswith("https://"):
         raise SystemExit("Invalid PUBLIC_API_URL. When configured, it must be the HTTPS URL of your deployed backend.")
