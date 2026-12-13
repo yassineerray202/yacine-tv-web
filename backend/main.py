@@ -9,7 +9,7 @@ import time
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from typing import Any
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit, urlunsplit
 
 import requests
 from fastapi import FastAPI, HTTPException, Request
@@ -173,7 +173,7 @@ def rewrite_dash_manifest(text: str, upstream_url: str, headers: dict[str, str],
     else:
         for node in base_nodes:
             raw = (node.text or "").strip()
-            absolute = urljoin(upstream_url, raw or "./")
+            absolute = resolve_hls_reference(upstream_url, raw or "./")
             token = register_playback(absolute, headers)
             node.text = public_url(request, f"play/{token}/")
 
@@ -186,9 +186,27 @@ def rewrite_dash_manifest(text: str, upstream_url: str, headers: dict[str, str],
     return ET.tostring(root, encoding="unicode", xml_declaration=True)
 
 
+def resolve_hls_reference(base_url: str, reference: str) -> str:
+    """Resolve a manifest URI and retain a parent signature query for relative children.
+
+    Some HLS origins put the access signature on the manifest URL rather than
+    repeating it on every relative segment/variant URI. A normal urljoin drops
+    that query string, causing the playlist to load while every segment fails.
+    Explicit child queries always take precedence.
+    """
+    reference = reference.strip()
+    absolute = urljoin(base_url, reference)
+    child = urlsplit(absolute)
+    parent = urlsplit(base_url)
+    original = urlsplit(reference)
+    if not original.scheme and not original.netloc and not original.query and parent.query:
+        absolute = urlunsplit((child.scheme, child.netloc, child.path, parent.query, child.fragment))
+    return absolute
+
+
 def rewrite_manifest(text: str, upstream_url: str, headers: dict[str, str], request: Request) -> str:
     def proxied(uri: str) -> str:
-        absolute = urljoin(upstream_url, uri.strip())
+        absolute = resolve_hls_reference(upstream_url, uri)
         token = register_playback(absolute, headers)
         return public_url(request, f"play/{token}")
 
@@ -445,7 +463,7 @@ def play(token: str, request: Request, subpath: str = ""):
         return PlainTextResponse(rewritten, media_type="application/vnd.apple.mpegurl")
 
     response_headers: dict[str, str] = {"Access-Control-Allow-Origin": "*"}
-    for name in ("content-type", "content-length", "content-range", "accept-ranges"):
+    for name in ("content-type", "content-length", "content-range", "accept-ranges", "cache-control"):
         if name in upstream.headers:
             response_headers[name] = upstream.headers[name]
     if request.method == "HEAD":
