@@ -39,6 +39,7 @@ jobs:
           OSTORA_XTREAM_PASSWORD: ${{ secrets.OSTORA_XTREAM_PASSWORD }}
           OSTORA_STREAM_EXTENSION: ${{ vars.OSTORA_STREAM_EXTENSION }}
           SYRIA_LIVE_BASE_URL: ${{ vars.SYRIA_LIVE_BASE_URL }}
+          PUBLIC_API_URL: ${{ vars.PUBLIC_API_URL }}
         run: python scripts/generate_playlist.py
       - name: Commit generated files
         run: |
