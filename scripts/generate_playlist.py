@@ -222,7 +222,7 @@ def main() -> None:
     smarters_output.write_text("\n".join(build_lines(False, bool(public_api))) + "\n", encoding="utf-8")
 
     ottplayer_output = ROOT / "public" / "ottplayer.m3u"
-    ottplayer_output.write_text("\n".join(build_lines(True, bool(public_api))) + "\n", encoding="utf-8")
+    ottplayer_output.write_text("\n".join(build_lines(False, bool(public_api))) + "\n", encoding="utf-8")
 
     if not public_api:
         print("WARNING: PUBLIC_API_URL is unset; all playlists use direct upstream URLs. Deploy the backend and set PUBLIC_API_URL to enable fresh proxied playback.")
@@ -231,7 +231,7 @@ def main() -> None:
     print(f"Playlist totals: {len(unique)} entries; proxied={proxied}; direct={direct}; HTTP-dropped=reported above")
     print(f"Published playlist data: {len(unique)} unique streams -> {output}")
     print(f"Published Smarters-compatible M3U -> {smarters_output}")
-    print(f"Published OTTPlayer clean M3U -> {ottplayer_output}")
+    print(f"Published OTTPlayer header-free M3U -> {ottplayer_output}")
     if failures:
         print("Some providers failed; successful provider results were retained: " + " | ".join(failures))
 
