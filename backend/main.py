@@ -82,8 +82,30 @@ def api_request(path: str) -> dict[str, Any]:
         try:
             response = session.get(f"{base}/{path.lstrip('/')}", timeout=TIMEOUT)
             response.raise_for_status()
-            timestamp = response.headers.get("t") or str(int(time.time() * 1000))
-            payload = decode_response(response.text, timestamp)
+            response_timestamp = response.headers.get("t")
+            if response_timestamp:
+                # The upstream response header is authoritative and is shared
+                # by both the older wrapper and the native app.
+                payload = decode_response(response.text, response_timestamp)
+            else:
+                # Compatibility with the public aimadnet wrapper: it falls
+                # back to Unix seconds when the response omits "t". The APK
+                # interceptor used milliseconds, so try both documented
+                # timestamp units without weakening URL/transport security.
+                now = time.time()
+                decode_errors: list[str] = []
+                payload = None
+                for fallback_timestamp in (str(int(now * 1000)), str(int(now))):
+                    try:
+                        payload = decode_response(response.text, fallback_timestamp)
+                        break
+                    except (ValueError, UnicodeDecodeError, json.JSONDecodeError) as decode_exc:
+                        decode_errors.append(type(decode_exc).__name__)
+                if payload is None:
+                    raise ValueError(
+                        "Could not decode response without timestamp header "
+                        f"(tried milliseconds and seconds: {', '.join(decode_errors)})"
+                    )
             active_base = base
             return payload
         except Exception as exc:
