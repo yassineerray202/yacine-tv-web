@@ -119,6 +119,7 @@ def yacine_entries() -> list[dict]:
 def main() -> None:
     entries: list[dict] = []
     failures: list[str] = []
+    yacine: list[dict] = []
 
     try:
         yacine = yacine_entries()
@@ -147,7 +148,7 @@ def main() -> None:
 
     # Never replace the working playlists with a partial snapshot when the
     # primary Yacine source did not return fresh non-DRM streams.
-    if not yacine if "yacine" in locals() else True:
+    if not yacine:
         raise SystemExit(
             "Yacine refresh failed or returned no fresh streams; preserving existing playlists. "
             + " | ".join(failures)
