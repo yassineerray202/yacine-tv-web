@@ -549,6 +549,10 @@ def play(token: str, request: Request, subpath: str = ""):
         if name in upstream.headers:
             response_headers[name] = upstream.headers[name]
     if request.method == "HEAD":
+        if is_manifest:
+            response_headers["content-type"] = "application/vnd.apple.mpegurl"
+        elif is_dash_manifest:
+            response_headers["content-type"] = "application/dash+xml"
         upstream.close()
         from fastapi import Response
         return Response(status_code=upstream.status_code, headers=response_headers)
