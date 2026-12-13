@@ -62,10 +62,12 @@ class PlaylistFormatTests(unittest.TestCase):
                     'headers': {'User-Agent': 'NewsPlayer'},
                 },
             ]
-            with patch.object(generator, 'ROOT', root),
-                 patch.object(generator, 'yacine_entries', return_value=yacine),
-                 patch.object(generator, 'syria_live_entries', return_value=(other, {'status': 'test'})),
-                 patch.dict(os.environ, {'PUBLIC_API_URL': 'https://api.example'}):
+            with (
+                patch.object(generator, 'ROOT', root),
+                patch.object(generator, 'yacine_entries', return_value=yacine),
+                patch.object(generator, 'syria_live_entries', return_value=(other, {'status': 'test'})),
+                patch.dict(os.environ, {'PUBLIC_API_URL': 'https://api.example'}),
+            ):
                 generator.main()
 
             paths = [root / 'public' / name for name in ('playlist.m3u', 'smarters.m3u', 'ottplayer.m3u')]
