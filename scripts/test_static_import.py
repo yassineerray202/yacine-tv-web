@@ -34,10 +34,22 @@ class StaticImportTests(unittest.TestCase):
         self.assertFalse(mod.looks_like_media(b"<!doctype html><title>404</title>", "https://cdn.example/live.m3u8"))
         self.assertFalse(mod.looks_like_media(b'{"error":"not found"}', "https://cdn.example/live.m3u8"))
 
-    def test_media_health_accepts_hls_and_transport_stream(self):
-        self.assertTrue(mod.looks_like_media(b"#EXTM3U\n#EXT-X-VERSION:3\n", "https://cdn.example/live.m3u8"))
+    def test_redirect_handler_rejects_unsafe_redirect_before_following(self):
+        from urllib.request import Request
+        handler = mod.PublicHTTPSRedirectHandler()
+        request = Request("https://feed.example/start.m3u")
+        with patch.object(mod, "public_https_url", side_effect=ValueError("Only public HTTPS URLs are allowed")) as validate:
+            with self.assertRaises(ValueError):
+                handler.redirect_request(request, None, 302, "Found", {}, "http://127.0.0.1/private.m3u")
+        validate.assert_called_once()
+
+    def test_media_health_accepts_hls_bom_and_transport_stream(self):
+        self.assertTrue(mod.looks_like_media(b"\xef\xbb\xbf#EXTM3U\n#EXT-X-VERSION:3\n", "https://cdn.example/live.m3u8"))
         ts = bytes([0x47]) + bytes(187) + bytes([0x47]) + bytes(187)
         self.assertTrue(mod.looks_like_media(ts, "https://cdn.example/live.ts"))
+
+    def test_media_health_accepts_mpeg_audio_frame_signature(self):
+        self.assertTrue(mod.looks_like_media(b"\xff\xfb" + bytes(512), "https://cdn.example/live.mp3"))
 
 
 
