@@ -1,4 +1,4 @@
-name: Refresh Yacine playlists
+name: Refresh Yacine and Iraq TV playlists
 on:
   workflow_dispatch:
   schedule:
@@ -37,6 +37,9 @@ jobs:
         env:
           YACINE_API_BASE_URL: ${{ vars.YACINE_API_BASE_URL }}
           YACINE_API_FALLBACKS: ${{ vars.YACINE_API_FALLBACKS }}
+          IRAQ_XTREAM_BASE_URL: ${{ secrets.IRAQ_XTREAM_BASE_URL }}
+          IRAQ_XTREAM_USERNAME: ${{ secrets.IRAQ_XTREAM_USERNAME }}
+          IRAQ_XTREAM_PASSWORD: ${{ secrets.IRAQ_XTREAM_PASSWORD }}
         run: python scripts/generate_playlist.py
       - name: Commit refreshed playlists
         run: |
