@@ -29,6 +29,7 @@ class ApiDecodeTests(unittest.TestCase):
         )
 
     def test_source_code_api_hosts_are_in_candidates(self):
+        self.assertIn("https://def33.ycnapi.com/api", API_BASES)
         self.assertIn("https://def11.ycnapi.com/api", API_BASES)
         self.assertIn("https://deft.yacinelive.com/api", API_BASES)
 
