@@ -1,6 +1,6 @@
-# Yacine TV — automatically refreshed M3U playlists
+# Yacine TV + Iraq TV — automatically refreshed M3U playlists
 
-This repository uses GitHub Actions to read the Yacine TV catalogue API, decode its native catalogue response format, fetch current non-DRM stream URLs, and publish static M3U playlists through GitHub Pages. **No Render service, external backend, API key, or proxy host is required.**
+This repository can publish Yacine TV and an authorized Iraq TV Xtream-compatible account into combined M3U playlists. Yacine uses its native catalogue decoder; Iraq TV uses the app-confirmed Xtream `player_api.php` actions and `.m3u8` URL pattern. **Iraq TV requires your own provider-issued account details.**
 
 ## IPTV Smarters playlist
 
@@ -16,10 +16,13 @@ Other published playlists:
 ## Automatic refresh
 
 - GitHub Actions attempts a refresh every **5 minutes**.
+- Iraq TV refresh uses the repository Actions secrets `IRAQ_XTREAM_BASE_URL`, `IRAQ_XTREAM_USERNAME`, and `IRAQ_XTREAM_PASSWORD`.
+- Set the base URL to the HTTPS server URL only (no `/player_api.php` suffix). The workflow never prints the credentials.
 - It also runs after relevant code changes and can be started manually from **Actions → Refresh Yacine playlists → Run workflow**.
-- Each refresh reads the Yacine categories and channel list, then requests current stream URLs from `channel/{id}`.
+- Each refresh reads Yacine categories and streams, and (when configured) Iraq TV categories and live streams.
+- Iraq TV calls `player_api.php?action=get_live_categories` and `player_api.php?action=get_live_streams`, then formats authorized live stream IDs as `.m3u8` URLs.
 - The APK-native catalogue decoder uses the response header `t` and the fixed native prefix implemented in `backend/main.py`. No response-key secret is required.
-- Only non-DRM HTTPS stream sources are published.
+- Only HTTPS provider endpoints are accepted for Iraq TV; its M3U entries contain the configured Xtream credentials in the standard provider URL format. Keep the generated playlist private.
 - If Yacine returns no usable channels or the API is unavailable, the workflow fails and keeps the last known-good playlist files.
 - GitHub Pages publishes the refreshed files after the workflow commits them.
 
