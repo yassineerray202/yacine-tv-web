@@ -16,15 +16,14 @@ export default function Player({ source, channelName, loading, error, onRetry }:
     let hls: Hls | undefined;
     let dash: dashjs.MediaPlayerClass | undefined;
     const sourcePath = (() => { try { return new URL(source.url).pathname.toLowerCase(); } catch { return source.url.toLowerCase(); } })();
-    const isDash = sourcePath.endsWith(".mpd") || sourcePath.includes(".mpd/");
+    const isDash = source.type === "dash" || sourcePath.endsWith(".mpd") || sourcePath.includes(".mpd/");
     if (isDash) {
       dash = dashjs.MediaPlayer().create();
       dash.initialize(video, source.url, false);
       dash.on(dashjs.MediaPlayer.events.ERROR, (event: { error?: { message?: string } }) => {
         setPlaybackError(event?.error?.message || "The MPEG-DASH stream could not be played. The source may have expired or be unavailable.");
       });
-    } else if (video.canPlayType("application/vnd.apple.mpegurl")) video.src = source.url;
-    else if (Hls.isSupported()) {
+    } else if (Hls.isSupported()) {
       hls = new Hls({
         enableWorker: true,
         backBufferLength: 30,
@@ -42,7 +41,8 @@ export default function Player({ source, channelName, loading, error, onRetry }:
             : "The stream could not be played. It may have expired or the source may be unavailable."
         );
       });
-    } else setPlaybackError("HLS playback is not supported by this browser.");
+    } else if (video.canPlayType("application/vnd.apple.mpegurl")) video.src = source.url;
+    else setPlaybackError("HLS playback is not supported by this browser.");
     return () => { hls?.destroy(); dash?.reset(); video.pause(); video.removeAttribute("src"); video.load(); };
   }, [source?.url, JSON.stringify(source?.headers || {})]);
   const fullscreen = () => { const el = videoRef.current; if (el?.requestFullscreen) void el.requestFullscreen(); };

@@ -1,5 +1,5 @@
 export type Category = { id: string; name: string; icon?: string | null };
-export type StreamSource = { name?: string; url: string; headers?: Record<string, string> };
+export type StreamSource = { name?: string; url: string; type?: "hls" | "dash"; headers?: Record<string, string> };
 export type Channel = {
   id: string; name: string; categoryId: string; logo?: string | null;
   status?: "online" | "offline" | "unknown"; description?: string | null;

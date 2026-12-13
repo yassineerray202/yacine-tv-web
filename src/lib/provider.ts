@@ -16,13 +16,18 @@ async function request<T>(path: string): Promise<T[]> {
   }
   const cleanPath = path.startsWith("/") ? path.slice(1) : path;
   let response: Response;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 45000);
   try {
     response = await fetch(providerBaseUrl + "/" + cleanPath, {
       headers: { Accept: "application/json" },
       cache: "no-store",
+      signal: controller.signal,
     });
   } catch {
-    throw new Error("Cannot reach the Yacine API service. Check the backend deployment and its health page.");
+    throw new Error("Cannot reach the Yacine API service. It may be waking up; wait a moment and retry.");
+  } finally {
+    clearTimeout(timer);
   }
   if (!response.ok) {
     let message = "Yacine API request failed (" + response.status + ").";

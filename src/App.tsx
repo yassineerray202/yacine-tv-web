@@ -14,8 +14,8 @@ function normalizeExport(value: unknown): { categories: Category[]; channels: Ch
   if (!value || typeof value !== "object") throw new Error("The JSON file is not a valid Yacine TV export.");
   const input = value as ImportedExport;
   if (!Array.isArray(input.channels)) throw new Error("The JSON export does not contain a channels array.");
-  const categories: Category[] = Array.isArray(input.categories) ? input.categories.map(item => ({ id: String(item.id), name: String(item.name || "Uncategorized") })) : [];
-  const channels: Channel[] = input.channels.map(item => ({
+  const categories: Category[] = Array.isArray(input.categories) ? input.categories.filter(item => item && typeof item === "object").map(item => ({ id: String(item.id), name: String(item.name || "Uncategorized") })) : [];
+  const channels: Channel[] = input.channels.filter(item => item && typeof item === "object").map(item => ({
     id: String(item.id),
     name: String(item.name || "Unknown channel"),
     categoryId: String(item.categoryId ?? "uncategorized"),
@@ -25,7 +25,7 @@ function normalizeExport(value: unknown): { categories: Category[]; channels: Ch
   const known = new Set(categories.map(item => item.id));
   for (const channel of channels) {
     if (!known.has(channel.categoryId)) {
-      const source = input.channels.find(item => String(item.id) === channel.id);
+      const source = input.channels.find(item => item && String(item.id) === channel.id);
       categories.push({ id: channel.categoryId, name: source?.categoryName || "Uncategorized" });
       known.add(channel.categoryId);
     }
@@ -60,7 +60,8 @@ export default function App() {
     setRefreshing(true); setCatalogError("");
     try {
       const cats = await provider.getCategories();
-      const lists = await Promise.all(cats.map(c => provider.getChannels(c.id)));
+      const settled = await Promise.allSettled(cats.map(c => provider.getChannels(c.id)));
+      const lists = settled.filter((r): r is PromiseFulfilledResult<Channel[]> => r.status === "fulfilled").map(r => r.value);
       const merged = new Map<string, Channel>();
       lists.flat().forEach(c => merged.set(c.id, c));
       if (cats.length && merged.size) {
@@ -87,7 +88,7 @@ export default function App() {
   useEffect(() => { writeState(state); }, [state]);
 
   const play = async (channel: Channel) => {
-    setSelected(channel); setSources([]); setSourceIndex(0); setError(""); setLoading(true);
+    setSelected(channel); setSources([]); setSourceIndex(0); setError(""); setLoading(true); setActive("home");
     setState(s => recordRecent(channel.id, s));
     try {
       const result = channel.streams?.length ? channel.streams : await provider.getStream(channel.id);
@@ -136,9 +137,9 @@ export default function App() {
           const header = String(value).replace(/[\r\n]/g, " ");
           if (key.toLowerCase() === "user-agent") lines.push("#EXTVLCOPT:http-user-agent=" + header);
           else if (key.toLowerCase() === "referer") lines.push("#EXTVLCOPT:http-referrer=" + header);
-          else lines.push("#EXTVLCOPT:http-header=" + key + "=" + header);
+          else lines.push("#EXTVLCOPT:http-header=" + key.replace(/[\r\n=]/g, " ") + "=" + header);
         }
-        lines.push(stream.url);
+        lines.push(stream.url.replace(/[\r\n]/g, ""));
       }
     }
     if (lines.length === 1) {

@@ -114,11 +114,11 @@ def validate_public_url(value: str) -> str:
     return value
 
 
-def safe_redirect_get(url: str, headers: dict[str, str], params: Any = None):
+def safe_redirect_get(url: str, headers: dict[str, str], params: Any = None, method: str = "GET"):
     current = validate_public_url(url)
     current_headers = dict(headers)
     for _ in range(6):
-        response = session.get(current, headers=current_headers, params=params, stream=True,
+        response = session.request(method, current, headers=current_headers, params=params, stream=True,
                                allow_redirects=False, timeout=(10, 30))
         params = None
         if response.is_redirect or response.is_permanent_redirect:
@@ -140,6 +140,11 @@ def clean_text(value: Any, fallback: str = "") -> str:
 
 def register_playback(url: str, headers: dict[str, str]) -> str:
     validate_public_url(url)
+    now = time.time()
+    for key in [k for k, v in playback_targets.items() if v.expires_at <= now]:
+        playback_targets.pop(key, None)
+    while len(playback_targets) >= 10000:
+        playback_targets.pop(next(iter(playback_targets)), None)
     token = secrets.token_urlsafe(24)
     playback_targets[token] = PlaybackTarget(url=url, headers=headers, expires_at=time.time() + TOKEN_TTL)
     return token
@@ -157,8 +162,12 @@ def public_url(request: Request, path: str) -> str:
     configured = os.getenv("PUBLIC_API_URL", "").strip().rstrip("/")
     if configured:
         return f"{configured}/{path.lstrip('/')}"
-    scheme = request.headers.get("x-forwarded-proto", request.url.scheme).split(",")[0].strip()
+    scheme = request.headers.get("x-forwarded-proto", request.url.scheme).split(",")[0].strip().lower()
+    if scheme not in {"http", "https"}:
+        scheme = request.url.scheme
     host = request.headers.get("host", request.url.netloc)
+    if not re.fullmatch(r"[A-Za-z0-9.\-]+(?::\d{1,5})?", host or ""):
+        host = request.url.netloc
     return f"{scheme}://{host}/{path.lstrip('/')}"
 
 def normalise_category(item: dict[str, Any]) -> dict[str, str]:
@@ -178,13 +187,17 @@ def normalise_streams(payload: Any, request: Request) -> list[dict[str, Any]]:
         if item.get("drm"):
             continue
         url = clean_text(item.get("url")).replace("www.elahmad.coo", "www.elahmad.com")
-        if not url.startswith(("http://", "https://")):
+        if not url.startswith("https://"):
             continue
         headers = clean_headers(item.get("headers"))
-        token = register_playback(url, headers)
+        try:
+            token = register_playback(url, headers)
+        except HTTPException:
+            continue
         streams.append({
             "name": clean_text(item.get("name"), f"Server {index}"),
             "url": public_url(request, f"play/{token}"),
+            "type": "dash" if urlsplit(url).path.lower().endswith(".mpd") else "hls",
             "headers": {},
         })
     return streams
@@ -240,7 +253,10 @@ def resolve_hls_reference(base_url: str, reference: str) -> str:
 def rewrite_manifest(text: str, upstream_url: str, headers: dict[str, str], request: Request) -> str:
     def proxied(uri: str) -> str:
         absolute = resolve_hls_reference(upstream_url, uri)
-        token = register_playback(absolute, headers)
+        try:
+            token = register_playback(absolute, headers)
+        except HTTPException:
+            return uri
         return public_url(request, f"play/{token}")
 
     rewritten: list[str] = []
@@ -281,7 +297,7 @@ PLAYBACK_RATE_LIMIT = max(300, int(os.getenv("PLAYBACK_RATE_LIMIT_PER_MINUTE", "
 @app.middleware("http")
 async def limit_requests(request: Request, call_next):
     now = int(time.time() // 60)
-    client = request.client.host if request.client else "unknown"
+    client = (request.headers.get("x-forwarded-for", "").split(",")[0].strip() or (request.client.host if request.client else "unknown"))
     path = request.url.path
     is_playback = path.startswith("/play/") or path.startswith("/watch/")
     limit = PLAYBACK_RATE_LIMIT if is_playback else RATE_LIMIT
@@ -329,7 +345,7 @@ def upstream_health() -> dict[str, Any]:
 
 @app.get("/categories")
 def categories() -> dict[str, Any]:
-    payload = api_request("categories")
+    payload = cached_api_request("categories")
     return {"data": [normalise_category(item) for item in data_list(payload)]}
 
 @app.get("/categories/{category_id}/channels")
@@ -347,13 +363,13 @@ def channel_streams(channel_id: str, request: Request) -> dict[str, Any]:
     return {"data": normalise_streams(payload, request)}
 
 def collect_yacine_entries(request: Request) -> list[dict[str, Any]]:
-    categories_data = [normalise_category(item) for item in data_list(api_request("categories"))]
+    categories_data = [normalise_category(item) for item in data_list(cached_api_request("categories"))]
     entries: list[dict[str, Any]] = []
     for category in categories_data:
-        if not category["id"]:
+        if not category["id"].isdigit():
             continue
         try:
-            channels = data_list(api_request(f"categories/{category['id']}/channels"))
+            channels = data_list(cached_api_request(f"categories/{category['id']}/channels"))
         except Exception as exc:
             print(f"Skipping Yacine category {category['id']}: {type(exc).__name__}")
             continue
@@ -399,6 +415,8 @@ def collect_yacine_entries(request: Request) -> list[dict[str, Any]]:
 @app.api_route("/watch/{channel_id}", methods=["GET", "HEAD"])
 def watch_channel(channel_id: str, request: Request):
     """Resolve a fresh provider URL on every playback attempt, then proxy it."""
+    if not channel_id.isdigit():
+        raise HTTPException(status_code=400, detail="Invalid channel ID.")
     payload = api_request(f"channel/{channel_id}")
     candidates = data_list(payload)
     for stream in candidates:
@@ -449,13 +467,13 @@ def playlist(request: Request, provider: str = "all") -> PlainTextResponse:
         try:
             entries.extend(collect_yacine_entries(request))
         except Exception as exc:
-            failures.append("Yacine TV: " + str(getattr(exc, "detail", exc))[:220])
+            failures.append("Yacine TV unavailable")
     if selected in ("all", "syria-live"):
         try:
             syria_entries, _ = syria_live_entries()
             entries.extend(syria_entries)
         except Exception as exc:
-            failures.append("Syria Live: " + str(exc)[:220])
+            failures.append("Syria Live unavailable")
 
     # De-duplicate by stream URL while preserving provider order.
     unique: dict[str, dict[str, Any]] = {}
@@ -483,7 +501,7 @@ def playlist(request: Request, provider: str = "all") -> PlainTextResponse:
             f'#EXTINF:-1 tvg-id="{channel_id}" tvg-name="{name}" '
             f'tvg-logo="{logo}" group-title="{group}",{name}'
         )
-        headers = item.get("headers") if isinstance(item.get("headers"), dict) else {}
+        headers = clean_headers(item.get("headers"))
         for key, value in headers.items():
             header_value = clean_text(value)
             if str(key).lower() == "user-agent":
@@ -506,7 +524,15 @@ def _safe_playlist_url(value: Any) -> str:
 @app.api_route("/play/{token}/{subpath:path}", methods=["GET", "HEAD"])
 def play(token: str, request: Request, subpath: str = ""):
     target = get_target(token)
-    target_url = urljoin(target.url, subpath) if subpath else target.url
+    if subpath:
+        parsed_sub = urlsplit(subpath)
+        if parsed_sub.scheme or parsed_sub.netloc:
+            raise HTTPException(status_code=400, detail="Invalid playback path.")
+        target_url = urljoin(target.url, subpath)
+        if urlsplit(target_url).netloc.lower() != urlsplit(target.url).netloc.lower():
+            raise HTTPException(status_code=400, detail="Invalid playback path.")
+    else:
+        target_url = target.url
     validate_public_url(target_url)
     # The shared session defaults to Accept: application/json for the
     # catalogue API. Media origins expect a media-friendly Accept header;
@@ -517,7 +543,7 @@ def play(token: str, request: Request, subpath: str = ""):
     if range_header:
         headers["Range"] = range_header
     try:
-        upstream = safe_redirect_get(target_url, headers, request.query_params)
+        upstream = safe_redirect_get(target_url, headers, request.query_params, method=request.method)
         upstream.raise_for_status()
     except (requests.RequestException, HTTPException):
         raise HTTPException(status_code=502, detail="The upstream stream could not be opened.")
@@ -549,6 +575,9 @@ def play(token: str, request: Request, subpath: str = ""):
         if name in upstream.headers:
             response_headers[name] = upstream.headers[name]
     if request.method == "HEAD":
+        if is_manifest or is_dash_manifest:
+            # Rewritten manifest length differs from upstream; do not advertise it.
+            response_headers.pop("content-length", None)
         if is_manifest:
             response_headers["content-type"] = "application/vnd.apple.mpegurl"
         elif is_dash_manifest:
