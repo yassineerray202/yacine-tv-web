@@ -123,11 +123,12 @@ def main() -> None:
     try:
         yacine = yacine_entries()
         entries.extend(yacine)
-        print(f"Yacine TV: {len(yacine)} streams")
+        print(f"Yacine TV: {len(yacine)} fresh non-DRM streams")
+        if not yacine:
+            failures.append("Yacine TV returned zero fresh non-DRM streams")
     except Exception as exc:
         failures.append("Yacine TV: " + str(getattr(exc, "detail", exc))[:240])
         print(f"Yacine TV unavailable: {failures[-1]}")
-
     try:
         ostora, status = ostora_live_entries()
         entries.extend(ostora)
@@ -143,6 +144,14 @@ def main() -> None:
     except Exception as exc:
         failures.append("Syria Live: " + str(exc)[:240])
         print(f"Syria Live unavailable: {failures[-1]}")
+
+    # Never replace the working playlists with a partial snapshot when the
+    # primary Yacine source did not return fresh non-DRM streams.
+    if not yacine if "yacine" in locals() else True:
+        raise SystemExit(
+            "Yacine refresh failed or returned no fresh streams; preserving existing playlists. "
+            + " | ".join(failures)
+        )
 
     unique: dict[str, dict] = {}
     for item in entries:
