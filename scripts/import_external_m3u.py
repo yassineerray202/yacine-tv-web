@@ -18,7 +18,7 @@ import time
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urljoin, urlsplit
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
@@ -52,7 +52,7 @@ def fetch(url: str, limit: int = 5 * 1024 * 1024) -> tuple[bytes, str]:
     for _ in range(6):
         req = Request(current, headers={"User-Agent": UA, "Accept": "application/vnd.apple.mpegurl,audio/mpegurl,*/*"})
         try:
-            with urlopen(req, timeout=TIMEOUT) as response:
+            with opener.open(req, timeout=TIMEOUT) as response:
                 final = public_https_url(response.geturl())
                 data = response.read(limit + 1)
                 if len(data) > limit:
