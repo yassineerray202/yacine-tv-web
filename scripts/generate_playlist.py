@@ -78,6 +78,7 @@ def add_entry(lines: list[str], item: dict, include_vlc_options: bool = True) ->
 
 def yacine_entries() -> list[dict]:
     result: list[dict] = []
+    http_only_dropped = 0
     categories = yacine_api.data_list(yacine_api.api_request("categories"))
     for category in categories:
         category_id = str(category.get("id") or "")
@@ -110,10 +111,11 @@ def yacine_entries() -> list[dict]:
             public_api = os.getenv("PUBLIC_API_URL", "").strip().rstrip("/")
             usable = [stream for stream in non_drm if urlparse(valid_stream_url(stream.get("url"))).scheme == "https"]
             if public_api and non_drm and not usable:
+                http_only_dropped += 1
                 print(f"HTTP-only channel dropped (proxy requires HTTPS): {channel_name} [{category_name}]")
             for index, stream in enumerate(usable if public_api else non_drm, 1):
                 stream_name = clean(stream.get("name"), f"Source {index}")
-                display = channel_name if len(usable) == 1 else f"{channel_name} - {stream_name}"
+                display = channel_name if os.getenv("PUBLIC_API_URL", "").strip() or len(usable) == 1 else f"{channel_name} - {stream_name}"
                 result.append({
                     "provider": "Yacine TV",
                     "id": channel_id,
@@ -123,6 +125,8 @@ def yacine_entries() -> list[dict]:
                     "url": valid_stream_url(stream.get("url")),
                     "headers": stream.get("headers") if isinstance(stream.get("headers"), dict) else {},
                 })
+    if os.getenv('PUBLIC_API_URL', '').strip():
+        print(f'HTTP-only Yacine channels dropped: {http_only_dropped}')
     return result
 
 
@@ -224,7 +228,7 @@ def main() -> None:
         print("WARNING: PUBLIC_API_URL is unset; all playlists use direct upstream URLs. Deploy the backend and set PUBLIC_API_URL to enable fresh proxied playback.")
     proxied = sum(1 for item in unique.values() if public_api and item.get("provider") == "Yacine TV")
     direct = len(unique) - proxied
-    print(f"Playlist totals: {len(unique)} entries; proxied={proxied}; direct={direct}; HTTP-dropped=see per-channel log")
+    print(f"Playlist totals: {len(unique)} entries; proxied={proxied}; direct={direct}; HTTP-dropped=reported above")
     print(f"Published playlist data: {len(unique)} unique streams -> {output}")
     print(f"Published Smarters-compatible M3U -> {smarters_output}")
     print(f"Published OTTPlayer clean M3U -> {ottplayer_output}")
