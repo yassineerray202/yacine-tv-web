@@ -8,8 +8,10 @@ type ApiEnvelope<T> = { data?: T[] } | T[];
 async function request<T>(path: string): Promise<T[]> {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), 20000);
-  let response: Response;
   const cleanPath = path.startsWith("/") ? path.slice(1) : path;
+  let response: Response;
+
+  try {
     response = await fetch(`${providerBaseUrl}/${cleanPath}`, {
       headers: { Accept: "application/json" },
       cache: "no-store",
@@ -23,9 +25,11 @@ async function request<T>(path: string): Promise<T[]> {
   } finally {
     window.clearTimeout(timer);
   }
+
   if (!response.ok) {
     throw new Error(`Yacine catalogue API returned HTTP ${response.status} for ${path}.`);
   }
+
   const payload = await response.json() as ApiEnvelope<T>;
   return Array.isArray(payload) ? payload : Array.isArray(payload.data) ? payload.data : [];
 }
