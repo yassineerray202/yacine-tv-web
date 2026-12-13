@@ -86,9 +86,15 @@ def api_request(path: str) -> dict[str, Any]:
             payload = decode_response(response.text, timestamp)
             active_base = base
             return payload
-        except Exception:
+        except Exception as exc:
+            # Keep trying the configured hosts, but preserve a short diagnostic
+            # so Actions logs reveal whether the failure is HTTP, decoding, or JSON.
+            errors.append(f"{base}: {type(exc).__name__}: {str(exc)[:160]}")
             continue
-    raise HTTPException(status_code=502, detail="Yacine upstream API is unavailable.")
+    detail = "Yacine upstream API is unavailable."
+    if errors:
+        detail += " " + " | ".join(errors)
+    raise HTTPException(status_code=502, detail=detail)
 
 def data_list(payload: Any) -> list[dict[str, Any]]:
     if isinstance(payload, list):
