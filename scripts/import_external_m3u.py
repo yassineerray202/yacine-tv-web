@@ -105,7 +105,7 @@ def looks_like_media(data: bytes, url: str) -> bool:
     lower = sample[:1024].lower()
     if not sample or lower.startswith((b"<!doctype html", b"<html", b"<?xml")):
         return False
-    if b"#extm3u" in sample[:4096]:
+    if b"#extm3u" in sample[:4096].lower():
         return True
     path = urlsplit(url).path.lower()
     # MPEG-TS packets begin with sync byte 0x47 at 188-byte intervals.
