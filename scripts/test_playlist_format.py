@@ -70,7 +70,7 @@ class PlaylistFormatTests(unittest.TestCase):
                 patch.object(generator, 'ROOT', root),
                 patch.object(generator, 'yacine_entries', return_value=yacine),
                 patch.object(generator, 'syria_live_entries', return_value=(other, {'status': 'test'})),
-                patch.dict(os.environ, {'PUBLIC_API_URL': 'https://api.example'}),
+                patch.dict(os.environ, {'PUBLIC_API_URL': 'https://api.example', 'YACINE_RESPONSE_KEY': 'unit-test-key'}),
             ):
                 generator.main()
 
