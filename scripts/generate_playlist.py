@@ -134,8 +134,8 @@ def main() -> None:
     if not os.getenv("YACINE_RESPONSE_KEY", "").strip():
         raise SystemExit("Missing GitHub Actions secret YACINE_RESPONSE_KEY. Add it in Settings > Secrets and variables > Actions before refreshing.")
     public_api = os.getenv("PUBLIC_API_URL", "").strip().rstrip("/")
-    if not public_api.startswith("https://"):
-        raise SystemExit("Missing or invalid GitHub Actions variable PUBLIC_API_URL. Set it to your deployed HTTPS Render API URL before refreshing.")
+    if public_api and not public_api.startswith("https://"):
+        raise SystemExit("Invalid PUBLIC_API_URL. When configured, it must be the HTTPS URL of your deployed backend.")
 
     entries: list[dict] = []
     failures: list[str] = []
