@@ -9,14 +9,17 @@ from starlette.requests import Request
 from main import API_BASES, data_list, decode_response, normalise_category, normalise_channel, rewrite_dash_manifest, playback_targets, watch_channel
 
 class ApiDecodeTests(unittest.TestCase):
-    def test_decodes_timestamp_keyed_response(self):
-        test_key = "unit-test-only-key"
-        key = (test_key + "123456").encode("utf-8")
-        plain = json.dumps({"data": [{"id": 7, "name": "Sports"}]}).encode()
+    def test_decodes_native_apk_timestamp_keyed_response(self):
+        # Mirrors the APK's crpt(): fixed native prefix + response header "t".
+        key = (main.YACINE_RESPONSE_PREFIX + "123456").encode("utf-8")
+        plain = json.dumps({"data": [{"id": 7, "name": "Sports"}]}, separators=(",", ":")).encode()
         encrypted = bytes(value ^ key[index % len(key)] for index, value in enumerate(plain))
-        body = base64.b64encode(encrypted).decode()
-        with patch.object(main, "BASE_KEY", test_key):
-            self.assertEqual(decode_response(body, "123456"), {"data": [{"id": 7, "name": "Sports"}]})
+        body = base64.urlsafe_b64encode(encrypted).decode().rstrip("=")
+        self.assertEqual(decode_response(body, "123456"), {"data": [{"id": 7, "name": "Sports"}]})
+
+    def test_rejects_invalid_native_response(self):
+        with self.assertRaises((ValueError, json.JSONDecodeError)):
+            decode_response("not-valid-base64!", "123456")
 
     def test_data_list_accepts_wrapped_payload(self):
         self.assertEqual(data_list({"data": [{"id": 1}]}), [{"id": 1}])
