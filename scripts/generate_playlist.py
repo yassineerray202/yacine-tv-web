@@ -18,7 +18,7 @@ BACKEND = ROOT / "backend"
 sys.path.insert(0, str(BACKEND))
 
 import main as yacine_api  # noqa: E402
-from providers import ostora_live_entries, syria_live_entries  # noqa: E402
+from providers import syria_live_entries  # noqa: E402
 
 
 def clean(value: object, fallback: str = "") -> str:
@@ -135,14 +135,6 @@ def main() -> None:
     except Exception as exc:
         failures.append("Yacine TV: " + str(getattr(exc, "detail", exc))[:240])
         print(f"Yacine TV unavailable: {failures[-1]}")
-    try:
-        ostora, status = ostora_live_entries()
-        entries.extend(ostora)
-        print(f"Ostora: {len(ostora)} streams ({status.get('status', 'unknown')})")
-    except Exception as exc:
-        failures.append("Ostora: " + str(exc)[:240])
-        print(f"Ostora unavailable: {failures[-1]}")
-
     try:
         syria, status = syria_live_entries()
         entries.extend(syria)
