@@ -19,7 +19,8 @@ BACKEND = ROOT / "backend"
 sys.path.insert(0, str(BACKEND))
 
 import main as yacine_api  # noqa: E402
-from providers import syria_live_entries  # noqa: E402
+from providers import syria_live_entries
+from iraq_tv import configured as iraq_configured, playlist_entries as iraq_playlist_entries  # noqa: E402
 
 
 def clean(value: object, fallback: str = "") -> str:
@@ -150,6 +151,7 @@ def main() -> None:
     entries: list[dict] = []
     failures: list[str] = []
     yacine: list[dict] = []
+    iraq: list[dict] = []
 
     try:
         yacine = yacine_entries()
@@ -160,6 +162,17 @@ def main() -> None:
     except Exception as exc:
         failures.append("Yacine TV: " + str(getattr(exc, "detail", exc))[:240])
         print(f"Yacine TV unavailable: {failures[-1]}")
+    if iraq_configured():
+        try:
+            iraq = iraq_playlist_entries()
+            entries.extend(iraq)
+            print(f"Iraq TV: {len(iraq)} live HLS channels")
+            if not iraq:
+                failures.append("Iraq TV returned zero live channels")
+        except Exception as exc:
+            failures.append("Iraq TV: " + str(exc)[:240])
+            print(f"Iraq TV unavailable: {failures[-1]}")
+
     try:
         syria, status = syria_live_entries()
         entries.extend(syria)
@@ -170,9 +183,9 @@ def main() -> None:
 
     # Never replace the working playlists with a partial snapshot when the
     # primary Yacine source did not return fresh non-DRM streams.
-    if not yacine:
+    if not yacine and not iraq:
         raise SystemExit(
-            "Yacine refresh failed or returned no fresh streams; preserving existing playlists. "
+            "No configured primary provider returned fresh streams; preserving existing playlists. "
             + " | ".join(failures)
         )
 
