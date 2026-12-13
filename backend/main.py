@@ -371,19 +371,28 @@ def collect_yacine_entries(request: Request) -> list[dict[str, Any]]:
             usable = [
                 stream for stream in streams
                 if not stream.get("drm")
-                and clean_text(stream.get("url")).startswith(("http://", "https://"))
+                and clean_text(stream.get("url")).startswith("https://")
             ]
-            for index, stream in enumerate(usable, start=1):
-                entries.append({
-                    "provider": "Yacine TV",
-                    "id": channel["id"],
-                    "name": clean_text(channel["name"], "Channel") if len(usable) == 1 else
-                            clean_text(channel["name"], "Channel") + " - " + clean_text(stream.get("name"), f"Server {index}"),
-                    "group": category["name"],
-                    "logo": clean_text(channel.get("logo")),
-                    "url": public_url(request, f"watch/{channel['id']}"),
-                    "headers": {},
-                })
+            if not usable:
+                http_only = any(
+                    not stream.get("drm")
+                    and clean_text(stream.get("url")).startswith("http://")
+                    for stream in streams
+                )
+                if http_only:
+                    print(f"HTTP-only Yacine channel dropped: {clean_text(channel['name'])} [{category['name']}]")
+                continue
+            # One stable playlist item per channel. watch_channel() tries the
+            # available HTTPS sources in order on every player request.
+            entries.append({
+                "provider": "Yacine TV",
+                "id": channel["id"],
+                "name": clean_text(channel["name"], "Channel"),
+                "group": category["name"],
+                "logo": clean_text(channel.get("logo")),
+                "url": public_url(request, f"watch/{channel['id']}"),
+                "headers": {},
+            })
     return entries
 
 
@@ -432,7 +441,7 @@ def playlist(request: Request, provider: str = "all") -> PlainTextResponse:
     selected = provider.strip().lower()
     valid = {"all", "yacine", "syria-live"}
     if selected not in valid:
-        raise HTTPException(status_code=400, detail="provider must be all, yacine, ostora, or syria-live")
+        raise HTTPException(status_code=400, detail="provider must be all, yacine, or syria-live")
 
     entries: list[dict[str, Any]] = []
     failures: list[str] = []
@@ -468,7 +477,8 @@ def playlist(request: Request, provider: str = "all") -> PlainTextResponse:
         name = clean_text(item.get("name"), "Live channel").replace('"', "'")
         group = clean_text(item.get("group"), clean_text(item.get("provider"), "Live TV")).replace('"', "'")
         logo = clean_text(item.get("logo")).replace('"', "'")
-        channel_id = clean_text(item.get("id"), name).replace('"', "'")
+        raw_id = clean_text(item.get("id"), name).replace('"', "'")
+        channel_id = raw_id if item.get("provider") == "Yacine TV" else f"{clean_text(item.get('provider'), 'live')}:{raw_id}"
         lines.append(
             f'#EXTINF:-1 tvg-id="{channel_id}" tvg-name="{name}" '
             f'tvg-logo="{logo}" group-title="{group}",{name}'
