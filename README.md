@@ -37,6 +37,23 @@ GitHub Actions refreshes the static M3U snapshot on its 10-minute schedule and a
 
 Refresh workflow success means the catalogue was fetched and the generated files were committed. It is not a live playback test.
 
+## Test whether channels are reachable
+
+Run the channel checker from the repository root after installing the backend requirements (or with Python's standard library only):
+
+```bash
+python scripts/test_channels.py public/smarters.m3u --timeout 12 --csv channel-test-results.csv
+```
+
+The checker requests each channel URL, validates the HLS manifest, follows the first variant playlist when present, and requests the first media segment. It prints a per-channel status and can write a CSV report. It does not print signed URLs or token query strings.
+
+- `OK`: manifest and first segment were reachable from the machine running the test.
+- `HTTP_*` / `SEGMENT_HTTP_*`: the server rejected a playlist or segment request.
+- `NOT_HLS`: the URL returned something other than an HLS manifest.
+- `NETWORK_ERROR`: DNS, TLS, connection, or timeout failure.
+
+This is a reachability check, not proof of successful video decoding or compatibility with IPTV Smarters. Run it from a network similar to the device/player being used; a stream can be reachable from GitHub Actions but blocked on another network, or vice versa. A static M3U also cannot make a player send arbitrary provider headers unless that player supports them.
+
 ## Backend endpoints
 
 - `/health` — confirms the service is running.
