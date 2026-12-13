@@ -1,11 +1,13 @@
-from fastapi import HTTPException
+import os
 
 from main import api_request, data_list
 
 
 def main() -> None:
+    if not os.getenv("YACINE_RESPONSE_KEY", "").strip():
+        print("SKIP: YACINE_RESPONSE_KEY is not configured; live upstream smoke test was not run.")
+        return
     categories = data_list(api_request("categories"))
-    print(f"Upstream API base: {__import__('main').active_base}")
     print(f"Categories returned: {len(categories)}")
     if not categories:
         raise SystemExit("The upstream API returned no categories.")
