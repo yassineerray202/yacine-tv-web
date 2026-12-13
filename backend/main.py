@@ -18,7 +18,7 @@ from fastapi.responses import PlainTextResponse, StreamingResponse
 
 from providers import ostora_live_entries, syria_live_entries
 
-BASE_KEY = os.getenv("YACINE_RESPONSE_KEY") or "c!xZj+N9&G@Ev@vw"
+BASE_KEY = os.getenv("YACINE_RESPONSE_KEY", "").strip()
 DEFAULT_BASES = [
     # Catalogue endpoints work over HTTPS; the captured channel-detail requests used HTTP.
     "https://def90.ycnapi.com/api",
@@ -60,7 +60,9 @@ def api_request(path: str) -> dict[str, Any]:
     errors: list[str] = []
     # Match the CloudStream traffic: category/catalogue calls use HTTPS,
     # while /channel/{id} stream-detail calls use HTTP on the observed host.
-    preferred_scheme = "http://" if path.lstrip("/").startswith("channel/") else "https://"
+    if not BASE_KEY:
+        raise HTTPException(status_code=503, detail="Yacine API key is not configured.")
+    preferred_scheme = "https://"
     bases = []
     if active_base and active_base.startswith(preferred_scheme):
         bases.append(active_base)
@@ -226,7 +228,7 @@ def rewrite_manifest(text: str, upstream_url: str, headers: dict[str, str], requ
     return "\n".join(rewritten) + "\n"
 
 app = FastAPI(title="Yacine TV API bridge", version="1.0.0")
-origins = [x.strip() for x in os.getenv("CORS_ORIGINS", "*").split(",") if x.strip()]
+origins = [x.strip() for x in os.getenv("CORS_ORIGINS", "https://yassineerray202.github.io").split(",") if x.strip()]
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins or ["*"],
