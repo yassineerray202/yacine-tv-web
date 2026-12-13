@@ -20,6 +20,22 @@ https://YOUR-API-HOST/playlist.m3u?provider=yacine
 
 The backend resolves a fresh non-DRM source when VLC opens a channel, sends the provider headers upstream, and rewrites HLS/DASH manifest references through the proxy. It does not bypass DRM or paid protections.
 
+### Static playlist formats
+
+The refresh job publishes three deliberately different variants:
+
+- `playlist.m3u` — VLC-oriented output; retains supported `#EXTVLCOPT` User-Agent/Referer directives for direct non-Yacine provider URLs.
+- `smarters.m3u` — IPTV Smarters-friendly output; never includes `#EXTVLCOPT` directives.
+- `ottplayer.m3u` — header-free OTTPlayer variant; intentionally omits VLC-only directives.
+
+When `PUBLIC_API_URL` is configured, Yacine entries in all three variants use the stable `/watch/{channel_id}` backend route rather than publishing temporary upstream URLs. Other providers remain direct where supported.
+
+The parser regression test validates every generated file's `#EXTINF`/URL pairing, unique `tvg-id` values, absence of VLC directives in Smarters, and absence of direct signed Yacine URLs when proxy mode is enabled. Run it with:
+
+```bash
+python scripts/test_playlist_format.py
+```
+
 ## Deploy the playback backend
 
 1. Open the repository in GitHub and choose **Deploy to Render** / create a new Blueprint from this repository.
