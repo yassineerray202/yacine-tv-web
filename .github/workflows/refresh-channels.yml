@@ -1,50 +1,44 @@
-name: Refresh Yacine TV playlist
+name: Check and refresh channel links
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "*/5 * * * *"
   push:
     branches: [main]
     paths:
-      - "scripts/generate_playlist.py"
-      - "backend/**"
+      - "scripts/import_external_m3u.py"
+      - "scripts/test_static_import.py"
       - ".github/workflows/refresh-channels.yml"
-  schedule:
-    - cron: "*/5 * * * *"
 permissions:
   contents: write
 concurrency:
-  group: yacine-playlist-refresh
+  group: static-playlist-refresh
   cancel-in-progress: false
 jobs:
   refresh:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install backend dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r backend/requirements.txt
-      - name: Generate playlist from Yacine API
+      - name: Test the M3U importer
+        run: python scripts/test_static_import.py
+      - name: Refresh from authorized external M3U feed
         env:
-          YACINE_RESPONSE_KEY: ${{ secrets.YACINE_RESPONSE_KEY }}
-          PUBLIC_API_URL: ${{ vars.PUBLIC_API_URL }}
-          PROVIDER_TIMEOUT: "20"
-        run: python scripts/generate_playlist.py
-      - name: Validate playlist format
-        run: |
-          python -m py_compile scripts/generate_playlist.py backend/main.py backend/providers.py
-          python scripts/test_playlist_format.py
+          EXTERNAL_M3U_URL: ${{ vars.EXTERNAL_M3U_URL }}
+          CHANNEL_CHECK_TIMEOUT: "12"
+        run: python scripts/import_external_m3u.py
       - name: Commit refreshed playlists
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/playlist.m3u public/smarters.m3u public/ottplayer.m3u
           if ! git diff --cached --quiet; then
-            git commit -m "chore: refresh Yacine TV channel links"
-            git pull --rebase -X theirs origin main
+            git commit -m "chore: refresh static IPTV playlists"
             git push
           else
-            echo "No playlist changes were produced."
+            echo "No playlist changes; the last-known-good files are unchanged."
           fi
