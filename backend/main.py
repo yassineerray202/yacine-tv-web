@@ -19,6 +19,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import PlainTextResponse, StreamingResponse
 
 from providers import syria_live_entries
+from iraq_tv import configured as iraq_configured, live_categories as iraq_live_categories, live_channels as iraq_live_channels, stream_for as iraq_stream_for, playlist_entries as iraq_playlist_entries
 
 # Native APK decoder: crpt() prepends this fixed prefix to the response
 # header value "t", then XORs the Base64-decoded bytes with that repeating key.
@@ -477,6 +478,33 @@ def watch_channel(channel_id: str, request: Request):
     raise HTTPException(status_code=502, detail="No playable non-DRM stream source was returned for this channel.")
 
 
+@app.get("/iraq/categories")
+def iraq_categories() -> dict[str, Any]:
+    try:
+        return {"data": iraq_live_categories()}
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=f"Iraq TV catalogue unavailable: {type(exc).__name__}") from exc
+
+
+@app.get("/iraq/categories/{category_id}/channels")
+def iraq_category_channels(category_id: str) -> dict[str, Any]:
+    try:
+        rows = iraq_live_channels(category_id)
+        return {"data": [{"id": row["id"], "name": row["name"], "categoryId": row["categoryId"], "logo": row["logo"]} for row in rows]}
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=f"Iraq TV channels unavailable: {type(exc).__name__}") from exc
+
+
+@app.get("/iraq/channel/{channel_id}")
+def iraq_channel_streams(channel_id: str) -> dict[str, Any]:
+    try:
+        return {"data": [iraq_stream_for(channel_id)]}
+    except (ValueError, LookupError) as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=f"Iraq TV playback unavailable: {type(exc).__name__}") from exc
+
+
 @app.get("/providers")
 def provider_status() -> dict[str, Any]:
     """Configuration and capability status; never exposes account secrets."""
@@ -484,6 +512,9 @@ def provider_status() -> dict[str, Any]:
         "providers": [
             {"id": "yacine", "name": "Yacine TV", "mode": "plugin-api",
              "status": "configured_unverified", "catalogue": "/categories", "playlist": "/playlist.m3u?provider=yacine"},
+            {"id": "iraq-tv", "name": "Iraq TV", "mode": "xtream-compatible",
+             "status": "configured_unverified" if iraq_configured() else "needs_configuration",
+             "catalogue": "/iraq/categories", "playlist": "/playlist.m3u?provider=iraq-tv"},
             {"id": "syria-live", "name": "Syria Live", "mode": "public-page-direct-media",
              "status": "site_configured_unverified" if os.getenv("SYRIA_LIVE_BASE_URL", "https://getkoora.quest").strip() else "needs_configuration",
              "playlist": "/playlist.m3u?provider=syria-live",
@@ -498,9 +529,9 @@ def provider_status() -> dict[str, Any]:
 def playlist(request: Request, provider: str = "all") -> PlainTextResponse:
     """Build a fresh combined M3U from whichever configured providers respond."""
     selected = provider.strip().lower()
-    valid = {"all", "yacine", "syria-live"}
+    valid = {"all", "yacine", "syria-live", "iraq-tv"}
     if selected not in valid:
-        raise HTTPException(status_code=400, detail="provider must be all, yacine, or syria-live")
+        raise HTTPException(status_code=400, detail="provider must be all, yacine, syria-live, or iraq-tv")
 
     entries: list[dict[str, Any]] = []
     failures: list[str] = []
@@ -515,6 +546,11 @@ def playlist(request: Request, provider: str = "all") -> PlainTextResponse:
             entries.extend(syria_entries)
         except Exception as exc:
             failures.append("Syria Live unavailable")
+    if selected in ("all", "iraq-tv"):
+        try:
+            entries.extend(iraq_playlist_entries())
+        except Exception as exc:
+            failures.append("Iraq TV unavailable: " + type(exc).__name__)
 
     # De-duplicate by stream URL while preserving provider order.
     unique: dict[str, dict[str, Any]] = {}
