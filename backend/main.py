@@ -397,12 +397,14 @@ def watch_channel(channel_id: str, request: Request):
         if stream.get("drm"):
             continue
         source_url = clean_text(stream.get("url")).replace("www.elahmad.coo", "www.elahmad.com")
-        if not source_url.startswith(("http://", "https://")):
+        # The secure proxy only accepts public HTTPS sources; skip HTTP candidates.
+        if not source_url.startswith("https://"):
             continue
-        token = register_playback(source_url, clean_headers(stream.get("headers")))
         try:
+            token = register_playback(source_url, clean_headers(stream.get("headers")))
             return play(token, request)
         except HTTPException:
+            # A rejected candidate must not prevent trying later provider servers.
             continue
     raise HTTPException(status_code=502, detail="No playable non-DRM stream source was returned for this channel.")
 
