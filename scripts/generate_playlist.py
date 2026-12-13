@@ -90,7 +90,7 @@ def yacine_entries() -> list[dict]:
                 yacine_api.api_request(f"categories/{category_id}/channels")
             )
         except Exception as exc:
-            print(f"Skipping Yacine category {category_id}: {type(exc).__name__}")
+            print(f"Skipping Yacine category {category_id}: {str(getattr(exc, 'detail', exc))[:240]}")
             continue
         for channel in channels:
             channel_id = str(channel.get("id") or "")
@@ -102,7 +102,7 @@ def yacine_entries() -> list[dict]:
                     yacine_api.api_request(f"channel/{channel_id}")
                 )
             except Exception as exc:
-                print(f"Skipping Yacine channel {channel_id}: {type(exc).__name__}")
+                print(f"Skipping Yacine channel {channel_id}: {str(getattr(exc, 'detail', exc))[:240]}")
                 continue
             non_drm = [
                 stream for stream in streams
