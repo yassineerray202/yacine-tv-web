@@ -6,6 +6,7 @@ playlist instead of replacing it with an empty file.
 """
 from __future__ import annotations
 
+import os
 import re
 import sys
 import time
@@ -102,11 +103,15 @@ def yacine_entries() -> list[dict]:
             except Exception as exc:
                 print(f"Skipping Yacine channel {channel_id}: {type(exc).__name__}")
                 continue
-            usable = [
+            non_drm = [
                 stream for stream in streams
                 if not stream.get("drm") and valid_stream_url(stream.get("url"))
             ]
-            for index, stream in enumerate(usable, 1):
+            public_api = os.getenv("PUBLIC_API_URL", "").strip().rstrip("/")
+            usable = [stream for stream in non_drm if urlparse(valid_stream_url(stream.get("url"))).scheme == "https"]
+            if public_api and non_drm and not usable:
+                print(f"HTTP-only channel dropped (proxy requires HTTPS): {channel_name} [{category_name}]")
+            for index, stream in enumerate(usable if public_api else non_drm, 1):
                 stream_name = clean(stream.get("name"), f"Source {index}")
                 display = channel_name if len(usable) == 1 else f"{channel_name} - {stream_name}"
                 result.append({
@@ -151,11 +156,14 @@ def main() -> None:
             + " | ".join(failures)
         )
 
+    public_api = os.getenv("PUBLIC_API_URL", "").strip().rstrip("/")
     unique: dict[str, dict] = {}
     for item in entries:
         url = valid_stream_url(item.get("url"))
-        if url:
-            unique.setdefault(url, item)
+        if not url:
+            continue
+        key = f"yacine:{item.get('id')}" if public_api and item.get("provider") == "Yacine TV" else url
+        unique.setdefault(key, item)
 
     output = ROOT / "public" / "playlist.m3u"
     if not unique:
@@ -172,48 +180,51 @@ def main() -> None:
             + " | ".join(failures)
         )
 
-    lines = ["#EXTM3U"]
-    for item in unique.values():
-        add_entry(lines, item)
-
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text("\n".join(lines) + "\n", encoding="utf-8")
-
-    # IPTV Smarters does not understand VLC-only #EXTVLCOPT directives.
-    # Build its playlist without those lines so they are not appended to
-    # channel names by its parser. Header-dependent streams may still require
-    # the backend proxy; a static M3U cannot attach arbitrary request headers.
-    smarters_lines = ["#EXTM3U"]
-    public_api = os.getenv("PUBLIC_API_URL", "").strip().rstrip("/")
-    seen_proxy_channels: set[str] = set()
-    for item in unique.values():
-        if public_api and item.get("provider") == "Yacine TV" and item.get("id"):
-            channel_id = clean(item.get("id"))
-            if channel_id in seen_proxy_channels:
-                continue
-            seen_proxy_channels.add(channel_id)
+    def build_lines(include_vlc_options: bool, proxy_yacine: bool) -> list[str]:
+        lines = ["#EXTM3U"]
+        for item in unique.values():
             name = clean(item.get("name"), "Live channel")
-            group = clean(item.get("group") or "Yacine TV")
+            group = clean(item.get("group") or item.get("provider"), "Live TV")
             logo = valid_url(item.get("logo"))
-            smarters_lines.append(
+            raw_id = clean(item.get("id") or name)
+            channel_id = f"{item.get('provider', 'live')}:{raw_id}" if item.get("provider") != "Yacine TV" else raw_id
+            lines.append(
                 f'#EXTINF:-1 tvg-id="{channel_id}" tvg-name="{name}" '
                 f'tvg-logo="{logo}" group-title="{group}",{name}'
             )
-            smarters_lines.append(f"{public_api}/watch/{channel_id}")
-        else:
-            add_entry(smarters_lines, item, include_vlc_options=False)
-    if not public_api:
-        print("WARNING: PUBLIC_API_URL is unset; Smarters entries still use direct upstream URLs. Deploy the backend and set the repository variable PUBLIC_API_URL to enable fresh proxied playback.")
+            if proxy_yacine and item.get("provider") == "Yacine TV" and item.get("id"):
+                lines.append(f"{public_api}/watch/{clean(item.get('id'))}")
+            else:
+                headers = item.get("headers") if isinstance(item.get("headers"), dict) else {}
+                for key, value in (headers.items() if include_vlc_options else []):
+                    key_lower = str(key).lower()
+                    header_value = clean(value)
+                    if key_lower == "user-agent":
+                        lines.append("#EXTVLCOPT:http-user-agent=" + header_value)
+                    elif key_lower == "referer":
+                        lines.append("#EXTVLCOPT:http-referrer=" + header_value)
+                    else:
+                        lines.append("#EXTVLCOPT:http-header=" + clean(key) + "=" + header_value)
+                lines.append(valid_stream_url(item.get("url")))
+        return lines
+
+    lines = build_lines(include_vlc_options=True, proxy_yacine=bool(public_api))
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    # Smarters must not receive VLC-only directives. All three variants use
+    # the same /watch/{id} bridge for Yacine whenever the backend is configured.
     smarters_output = ROOT / "public" / "smarters.m3u"
-    smarters_output.write_text("\n".join(smarters_lines) + "\n", encoding="utf-8")
+    smarters_output.write_text("\n".join(build_lines(False, bool(public_api))) + "\n", encoding="utf-8")
 
-    # Keep VLC-specific directives only in the VLC-oriented playlist.
-    ottplayer_lines = ["#EXTM3U"]
-    for item in unique.values():
-        add_entry(ottplayer_lines, item, include_vlc_options=True)
     ottplayer_output = ROOT / "public" / "ottplayer.m3u"
-    ottplayer_output.write_text("\n".join(ottplayer_lines) + "\n", encoding="utf-8")
+    ottplayer_output.write_text("\n".join(build_lines(True, bool(public_api))) + "\n", encoding="utf-8")
 
+    if not public_api:
+        print("WARNING: PUBLIC_API_URL is unset; all playlists use direct upstream URLs. Deploy the backend and set PUBLIC_API_URL to enable fresh proxied playback.")
+    proxied = sum(1 for item in unique.values() if public_api and item.get("provider") == "Yacine TV")
+    direct = len(unique) - proxied
+    print(f"Playlist totals: {len(unique)} entries; proxied={proxied}; direct={direct}; HTTP-dropped=see per-channel log")
     print(f"Published playlist data: {len(unique)} unique streams -> {output}")
     print(f"Published Smarters-compatible M3U -> {smarters_output}")
     print(f"Published OTTPlayer clean M3U -> {ottplayer_output}")
