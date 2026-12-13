@@ -26,6 +26,8 @@ jobs:
         run: pip install -r backend/requirements.txt
       - name: Test HLS proxy URL resolution
         run: python scripts/test_hls_proxy.py
+      - name: Test security regressions
+        run: python scripts/test_security.py
       - name: Import fresh feed (if configured), check streams and regenerate M3U
         env:
           CHANNEL_REFRESH_FEED_URL: ${{ secrets.CHANNEL_REFRESH_FEED_URL }}
