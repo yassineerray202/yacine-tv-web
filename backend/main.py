@@ -256,7 +256,10 @@ def rewrite_manifest(text: str, upstream_url: str, headers: dict[str, str], requ
         try:
             token = register_playback(absolute, headers)
         except HTTPException:
-            return uri
+            # Never fall back to the original URI: it may carry a signed
+            # query string. Fail this manifest so /watch/ can try the
+            # next candidate server instead.
+            raise HTTPException(status_code=502, detail="A stream reference could not be proxied.")
         return public_url(request, f"play/{token}")
 
     rewritten: list[str] = []

@@ -101,6 +101,11 @@ class PlaybackRegressionTests(unittest.TestCase):
             chunks = asyncio.run(collect())
         self.assertEqual(chunks, segment)
 
+    def test_manifest_rewrite_never_exposes_unproxyable_signed_uri(self):
+        manifest = '#EXTM3U\n#EXT-X-KEY:METHOD=AES-128,URI="http://keys.example/key.bin?sig=secret"\nseg-1.ts\n'
+        with self.assertRaises(HTTPException):
+            main.rewrite_manifest(manifest, "https://cdn.example/live/index.m3u8", {}, make_request())
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
