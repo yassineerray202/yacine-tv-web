@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""Parser-level regression tests for all generated static M3U variants."""
+from __future__ import annotations
+
+import os
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import scripts.generate_playlist as generator
+
+
+def parse_m3u(path: Path):
+    lines = path.read_text(encoding="utf-8").splitlines()
+    if not lines or lines[0].strip() != "#EXTM3U":
+        raise AssertionError(f"{path.name}: missing #EXTM3U header")
+    entries = []
+    pending = None
+    for line_number, raw in enumerate(lines[1:], start=2):
+        line = raw.strip()
+        if not line:
+            raise AssertionError(f"{path.name}:{line_number}: blank line")
+        if line.startswith("#EXTINF:"):
+            if pending is not None:
+                raise AssertionError(f"{path.name}:{line_number}: EXTINF without URL")
+            pending = line
+        elif line.startswith("#EXTVLCOPT:"):
+            if pending is None:
+                raise AssertionError(f"{path.name}:{line_number}: VLC option outside an entry")
+        elif line.startswith('#'):
+            if pending is None:
+                raise AssertionError(f"{path.name}:{line_number}: unexpected directive {line.split(":", 1)[0]}")
+        else:
+            if pending is None:
+                raise AssertionError(f"{path.name}:{line_number}: URL without EXTINF")
+            entries.append((pending, line))
+            pending = None
+    if pending is not None:
+        raise AssertionError(f"{path.name}: final EXTINF has no URL")
+    return entries
+
+
+class PlaylistFormatTests(unittest.TestCase):
+    def test_generated_playlists_pair_entries_and_keep_proxy_hygiene(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            (root / 'public').mkdir()
+            yacine = [
+                {
+                    'provider': 'Yacine TV', 'id': '101', 'name': 'Sports One',
+                    'group': 'Sports', 'logo': 'https://img.example/logo.png',
+                    'url': 'https://origin.example/live/index.m3u8?sig=private-token',
+                    'headers': {'User-Agent': 'PlayerTest', 'Referer': 'https://origin.example/'},
+                },
+            ]
+            other = [
+                {
+                    'provider': 'Syria Live', 'id': '202', 'name': 'News',
+                    'group': 'News', 'logo': '',
+                    'url': 'https://public.example/news/index.m3u8',
+                    'headers': {'User-Agent': 'NewsPlayer'},
+                },
+            ]
+            with patch.object(generator, 'ROOT', root),
+                 patch.object(generator, 'yacine_entries', return_value=yacine),
+                 patch.object(generator, 'syria_live_entries', return_value=(other, {'status': 'test'})),
+                 patch.dict(os.environ, {'PUBLIC_API_URL': 'https://api.example'}):
+                generator.main()
+
+            paths = [root / 'public' / name for name in ('playlist.m3u', 'smarters.m3u', 'ottplayer.m3u')]
+            parsed = {path.name: parse_m3u(path) for path in paths}
+            for name, entries in parsed.items():
+                self.assertEqual(len(entries), 2, name)
+                ids = []
+                for extinf, url in entries:
+                    match = __import__('re').search(r'\\btvg-id="([^"]+)"', extinf)
+                    self.assertIsNotNone(match, (name, extinf))
+                    ids.append(match.group(1))
+                    if 'tvg-id="101"' in extinf:
+                        self.assertEqual(url, 'https://api.example/watch/101', name)
+                        self.assertNotIn('sig=', url, name)
+                self.assertEqual(len(ids), len(set(ids)), f'{name}: duplicate tvg-id')
+
+            smarters_text = (root / 'public' / 'smarters.m3u').read_text(encoding='utf-8')
+            self.assertNotIn('#EXTVLCOPT:', smarters_text)
+            playlist_text = (root / 'public' / 'playlist.m3u').read_text(encoding='utf-8')
+            ott_text = (root / 'public' / 'ottplayer.m3u').read_text(encoding='utf-8')
+            self.assertNotEqual(playlist_text, ott_text, 'playlist.m3u and ottplayer.m3u should have distinct formats')
+            self.assertIn('#EXTVLCOPT:', playlist_text)
+            self.assertNotIn('#EXTVLCOPT:', ott_text)
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)
