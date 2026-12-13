@@ -275,16 +275,23 @@ CACHE_SECONDS = max(0, int(os.getenv("CATALOG_CACHE_SECONDS", "60")))
 RATE_LIMIT = max(10, int(os.getenv("RATE_LIMIT_PER_MINUTE", "90")))
 
 
+PLAYBACK_RATE_LIMIT = max(300, int(os.getenv("PLAYBACK_RATE_LIMIT_PER_MINUTE", "3000")))
+
+
 @app.middleware("http")
 async def limit_requests(request: Request, call_next):
     now = int(time.time() // 60)
     client = request.client.host if request.client else "unknown"
-    count, minute = rate_buckets.get(client, (0, now))
+    path = request.url.path
+    is_playback = path.startswith("/play/") or path.startswith("/watch/")
+    limit = PLAYBACK_RATE_LIMIT if is_playback else RATE_LIMIT
+    bucket = ("playback:" if is_playback else "api:") + client
+    count, minute = rate_buckets.get(bucket, (0, now))
     if minute != now:
         count, minute = 0, now
     count += 1
-    rate_buckets[client] = (count, minute)
-    if count > RATE_LIMIT and request.url.path not in {"/health", "/"}:
+    rate_buckets[bucket] = (count, minute)
+    if count > limit and path not in {"/health", "/"}:
         return PlainTextResponse("Too many requests.", status_code=429)
     if len(rate_buckets) > 10000:
         for key, (_, bucket_minute) in list(rate_buckets.items()):
@@ -318,7 +325,7 @@ def health() -> dict[str, str]:
 def upstream_health() -> dict[str, Any]:
     payload = cached_api_request("categories")
     categories = data_list(payload)
-    return {"status": "ok", "api_base": active_base, "categories": len(categories)}
+    return {"status": "ok", "categories": len(categories)}
 
 @app.get("/categories")
 def categories() -> dict[str, Any]:
