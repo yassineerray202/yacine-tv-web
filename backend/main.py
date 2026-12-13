@@ -25,9 +25,10 @@ from providers import syria_live_entries
 # This is catalogue API response decoding, not playback DRM handling.
 YACINE_RESPONSE_PREFIX = "c!xZj+N9&G@Ev@vw"
 DEFAULT_BASES = [
-    # APK RemoteYacineConfig.java identifies def33.ycnapi.com as its default host.
-    "https://def33.ycnapi.com/api",
+    # def90.ycnapi.com was observed serving the channel/{id} API responses.
     "https://def90.ycnapi.com/api",
+    # Keep the APK-configured host as the first fallback.
+    "https://def33.ycnapi.com/api",
     "https://def11.ycnapi.com/api",
     "https://deft.yacinelive.com/api",
 ]
