@@ -25,7 +25,7 @@ def clean(value: object, fallback: str = "") -> str:
     # Remove invisible Unicode control/format characters from M3U metadata
     # and HTTP header values (notably copied Referer strings).
     raw = str(value or fallback)
-    raw = "".join(ch for ch in raw if not unicodedata.category(ch).startswith("C"))
+    raw = "".join(ch for ch in raw if not unicodedata.category(ch).startswith(("C", "Z")) and ch != "\u3164")
     return re.sub(r'[\r\n"]', " ", raw).strip()
 
 
