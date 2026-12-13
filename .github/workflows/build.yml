@@ -29,4 +29,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -r backend/requirements.txt
       - name: Check live categories, channels and stream details
+        env:
+          YACINE_RESPONSE_KEY: ${{ secrets.YACINE_RESPONSE_KEY }}
+          YACINE_API_BASE_URL: ${{ secrets.YACINE_API_BASE_URL }}
         run: python backend/check_upstream.py
