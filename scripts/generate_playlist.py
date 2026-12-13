@@ -9,6 +9,7 @@ from __future__ import annotations
 import re
 import sys
 import time
+import unicodedata
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
@@ -21,7 +22,11 @@ from providers import ostora_live_entries, syria_live_entries  # noqa: E402
 
 
 def clean(value: object, fallback: str = "") -> str:
-    return re.sub(r'[\r\n"]', " ", str(value or fallback)).strip()
+    # Remove invisible Unicode control/format characters from M3U metadata
+    # and HTTP header values (notably copied Referer strings).
+    raw = str(value or fallback)
+    raw = "".join(ch for ch in raw if not unicodedata.category(ch).startswith("C"))
+    return re.sub(r'[\r\n"]', " ", raw).strip()
 
 
 def valid_url(value: object) -> str:
