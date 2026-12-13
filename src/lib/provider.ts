@@ -9,8 +9,8 @@ async function request<T>(path: string): Promise<T[]> {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), 20000);
   let response: Response;
-  try {
-    response = await fetch(`${providerBaseUrl}/${path.replace(/^\\//, "")}`, {
+  const cleanPath = path.startsWith("/") ? path.slice(1) : path;
+    response = await fetch(`${providerBaseUrl}/${cleanPath}`, {
       headers: { Accept: "application/json" },
       cache: "no-store",
       signal: controller.signal,
