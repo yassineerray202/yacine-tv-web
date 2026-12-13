@@ -321,7 +321,7 @@ def health() -> dict[str, str]:
 
 @app.get("/health/upstream")
 def upstream_health() -> dict[str, Any]:
-    payload = api_request("categories")
+    payload = cached_api_request("categories")
     categories = data_list(payload)
     return {"status": "ok", "api_base": active_base, "categories": len(categories)}
 
@@ -334,7 +334,7 @@ def categories() -> dict[str, Any]:
 def category_channels(category_id: str) -> dict[str, Any]:
     if not category_id.isdigit():
         raise HTTPException(status_code=400, detail="Invalid category ID.")
-    payload = api_request(f"categories/{category_id}/channels")
+    payload = cached_api_request(f"categories/{category_id}/channels")
     return {"data": [normalise_channel(item, category_id) for item in data_list(payload)]}
 
 @app.get("/channel/{channel_id}")
