@@ -7,7 +7,7 @@ on:
       - "scripts/import_external_m3u.py"
       - ".github/workflows/refresh-channels.yml"
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "*/5 * * * *"
 permissions:
   contents: write
 concurrency:
