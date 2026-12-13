@@ -47,22 +47,35 @@ def public_https_url(value: str) -> str:
     return value
 
 
+class PublicHTTPSRedirectHandler(HTTPRedirectHandler):
+    """Validate every redirect target before urllib makes the next request."""
+    max_redirections = 5
+    max_repeats = 2
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        destination = urljoin(req.full_url, newurl)
+        public_https_url(destination)
+        return super().redirect_request(req, fp, code, msg, headers, destination)
+
+
+# The old importer referenced opener without ever creating it.
+opener = build_opener(PublicHTTPSRedirectHandler())
+
+
 def fetch(url: str, limit: int = 5 * 1024 * 1024) -> tuple[bytes, str]:
     current = public_https_url(url)
-    for _ in range(6):
-        req = Request(current, headers={"User-Agent": UA, "Accept": "application/vnd.apple.mpegurl,audio/mpegurl,*/*"})
-        try:
-            with opener.open(req, timeout=TIMEOUT) as response:
-                final = public_https_url(response.geturl())
-                data = response.read(limit + 1)
-                if len(data) > limit:
-                    raise ValueError("Feed exceeds size limit")
-                return data, final
-        except HTTPError as exc:
-            raise ValueError(f"Feed returned HTTP {exc.code}") from exc
-        except URLError as exc:
-            raise ValueError("Feed could not be reached") from exc
-    raise ValueError("Too many redirects")
+    req = Request(current, headers={"User-Agent": UA, "Accept": "application/vnd.apple.mpegurl,audio/mpegurl,*/*"})
+    try:
+        with opener.open(req, timeout=TIMEOUT) as response:
+            final = public_https_url(response.geturl())
+            data = response.read(limit + 1)
+            if len(data) > limit:
+                raise ValueError("Feed exceeds size limit")
+            return data, final
+    except HTTPError as exc:
+        raise ValueError(f"Feed returned HTTP {exc.code}") from exc
+    except URLError as exc:
+        raise ValueError("Feed could not be reached") from exc
 
 
 def parse_m3u(data: bytes, base_url: str) -> list[tuple[str, str]]:
@@ -88,7 +101,7 @@ def parse_m3u(data: bytes, base_url: str) -> list[tuple[str, str]]:
 
 def looks_like_media(data: bytes, url: str) -> bool:
     """Reject HTML/error pages masquerading as reachable stream URLs."""
-    sample = data[:8192].lstrip(b"\\xef\\xbb\\xbf\\x00\\r\\n\\t ")
+    sample = data[:8192].lstrip(b"\xef\xbb\xbf\x00\r\n\t ")
     lower = sample[:1024].lower()
     if not sample or lower.startswith((b"<!doctype html", b"<html", b"<?xml")):
         return False
@@ -102,7 +115,7 @@ def looks_like_media(data: bytes, url: str) -> bool:
     if b"ftyp" in data[:64]:
         return True
     # Recognizable audio containers/frames.
-    if data.startswith((b"ID3", b"OggS", b"fLaC")) or data[:2] == b"\\xff\\xfb":
+    if data.startswith((b"ID3", b"OggS", b"fLaC")) or data[:2] == b"\xff\xfb":
         return True
     # A playlist-looking URL must return a manifest, not an arbitrary page.
     if path.endswith((".m3u8", ".m3u")):
