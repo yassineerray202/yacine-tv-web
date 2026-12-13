@@ -10,9 +10,9 @@ The GitHub-hosted M3U is a **static snapshot**:
 https://raw.githubusercontent.com/yassineerray202/yacine-tv-web/main/public/smarters.m3u
 ```
 
-It contains provider-returned stream URLs and VLC header directives when supplied. A successful playlist refresh does **not** prove that every upstream stream can be opened by VLC. Some upstreams may reject direct player requests or require headers/redirect handling that a static M3U cannot reliably provide.
+The Smarters file contains stable `/watch/{channel_id}` links for Yacine channels when the Render backend is configured. A successful refresh does **not** prove that every upstream stream can be opened by IPTV Smarters; it only confirms playlist generation.
 
-For channels that require provider headers or fresh signed URLs, use the **dynamic backend playlist** after deploying the Render Blueprint:
+The generated Smarters playlist is the recommended option for IPTV Smarters. The backend resolves a fresh non-DRM source each time a channel is opened and rewrites HLS/DASH media references through the proxy. For VLC, the backend also offers a dynamic playlist:
 
 ```
 https://YOUR-API-HOST/playlist.m3u?provider=yacine
@@ -38,12 +38,13 @@ python scripts/test_playlist_format.py
 
 ## Deploy the playback backend
 
-1. Open the repository in GitHub and choose **Deploy to Render** / create a new Blueprint from this repository.
-2. Render reads `render.yaml` and creates the FastAPI service and static website.
+1. Open [Deploy to Render](https://render.com/deploy?repo=https://github.com/yassineerray202/yacine-tv-web) and sign in to Render.
+2. Render reads `render.yaml`; review the Blueprint and create the services. When prompted, enter `YACINE_RESPONSE_KEY` directly in Render as a secret (never in chat).
 3. Wait for the `yacine-tv-api` service to finish deploying.
 4. Copy its public service URL (for example, `https://your-api-name.onrender.com`).
 5. Check `https://YOUR-API-HOST/health`, then `https://YOUR-API-HOST/health/upstream`.
-6. Add `https://YOUR-API-HOST/playlist.m3u?provider=yacine` to VLC.
+6. In GitHub, open **Settings → Secrets and variables → Actions** and add repository secret `YACINE_RESPONSE_KEY` with the same private value you entered in Render. Under **Variables**, add `PUBLIC_API_URL` with the exact Render API URL, including `https://` and no trailing slash.
+7. Run **Actions → Check and refresh channel links → Run workflow**. After it completes successfully, use `https://yassineerray202.github.io/yacine-tv-web/smarters.m3u` in IPTV Smarters.
 
 The free Render web service may sleep when idle, so its first request can take longer while it wakes. The backend URL must be a real deployed Render URL; GitHub Pages and raw GitHub URLs cannot execute FastAPI routes.
 
@@ -82,8 +83,11 @@ This is a reachability check, not proof of successful video decoding or compatib
 ## Provider behaviour and limitations
 
 - **Yacine TV:** discovered from the configured plugin API; DRM-marked sources are skipped.
-- **Ostora:** requires an authorized Xtream-compatible account configured through Render environment variables.
 - **Syria Live:** only publicly exposed direct HLS/DASH media URLs are supported; protected or obfuscated player flows are not decoded.
+
+## Troubleshooting IPTV Smarters
+
+If the playlist has no Yacine channels, check that the GitHub Actions secret `YACINE_RESPONSE_KEY` and variable `PUBLIC_API_URL` are configured, then rerun the refresh workflow. If playback fails, check the Render `/health` and `/health/upstream` endpoints. A refresh or catalogue check is not proof that media segments are playable.
 
 ## Troubleshooting VLC
 
