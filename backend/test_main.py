@@ -25,7 +25,7 @@ class ApiDecodeTests(unittest.TestCase):
         plain = json.dumps({"data": [{"id": 8, "name": "Legacy"}]}, separators=(",", ":")).encode()
         encrypted = bytes(value ^ key[index % len(key)] for index, value in enumerate(plain))
         body = base64.b64encode(encrypted).decode()
-        response = type("Response", (), {"headers": {}, "text": body})()
+        response = type("Response", (), {"headers": {}, "text": body, "raise_for_status": lambda self: None})()
         with patch("main.session.get", return_value=response), patch("main.time.time", return_value=float(timestamp)):
             payload = main.api_request("categories")
         self.assertEqual(payload, {"data": [{"id": 8, "name": "Legacy"}]})
