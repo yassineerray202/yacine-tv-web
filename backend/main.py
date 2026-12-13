@@ -430,7 +430,11 @@ def _safe_playlist_url(value: Any) -> str:
 def play(token: str, request: Request, subpath: str = ""):
     target = get_target(token)
     target_url = urljoin(target.url, subpath) if subpath else target.url
+    # The shared session defaults to Accept: application/json for the
+    # catalogue API. Media origins expect a media-friendly Accept header;
+    # otherwise some return an HTML/JSON error instead of HLS bytes.
     headers = dict(target.headers)
+    headers["Accept"] = request.headers.get("accept") or "*/*"
     range_header = request.headers.get("range")
     if range_header:
         headers["Range"] = range_header
