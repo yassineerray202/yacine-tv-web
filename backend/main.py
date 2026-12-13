@@ -4,6 +4,8 @@ import base64
 import json
 import os
 import re
+import ipaddress
+import socket
 import secrets
 import time
 import xml.etree.ElementTree as ET
@@ -96,19 +98,54 @@ def data_list(payload: Any) -> list[dict[str, Any]]:
 def clean_headers(raw: Any) -> dict[str, str]:
     if not isinstance(raw, dict):
         return {}
-    blocked = {"host", "content-length", "connection", "transfer-encoding"}
-    return {
-        str(key): str(value)
-        for key, value in raw.items()
-        if str(key).lower() not in blocked and isinstance(value, (str, int, float))
-    }
+    allowed = {"user-agent", "referer"}
+    return {str(key): str(value) for key, value in raw.items()
+            if str(key).lower() in allowed and isinstance(value, (str, int, float))}
+
+
+def validate_public_url(value: str) -> str:
+    parsed = urlsplit(value)
+    if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+        raise HTTPException(status_code=400, detail="Only public HTTPS media URLs are allowed.")
+    host = parsed.hostname.rstrip(".").lower()
+    if host in {"localhost", "localhost.localdomain"}:
+        raise HTTPException(status_code=400, detail="Local media destinations are blocked.")
+    try:
+        addresses = {ipaddress.ip_address(item[4][0].split("%")[0])
+                     for item in socket.getaddrinfo(host, parsed.port or 443, type=socket.SOCK_STREAM)}
+    except (OSError, ValueError):
+        raise HTTPException(status_code=400, detail="Media host could not be resolved.")
+    if not addresses or any(not address.is_global for address in addresses):
+        raise HTTPException(status_code=400, detail="Private or reserved media destinations are blocked.")
+    return value
+
+
+def safe_redirect_get(url: str, headers: dict[str, str], params: Any = None):
+    current = validate_public_url(url)
+    current_headers = dict(headers)
+    for _ in range(6):
+        response = session.get(current, headers=current_headers, params=params, stream=True,
+                               allow_redirects=False, timeout=(10, 30))
+        params = None
+        if response.is_redirect or response.is_permanent_redirect:
+            location = response.headers.get("location")
+            response.close()
+            if not location:
+                raise HTTPException(status_code=502, detail="Invalid upstream redirect.")
+            next_url = urljoin(current, location)
+            validate_public_url(next_url)
+            if urlsplit(next_url).netloc.lower() != urlsplit(current).netloc.lower():
+                current_headers = {k: v for k, v in current_headers.items() if k.lower() == "user-agent"}
+            current = next_url
+            continue
+        return response
+    raise HTTPException(status_code=502, detail="Too many upstream redirects.")
 
 def clean_text(value: Any, fallback: str = "") -> str:
     return re.sub(r"[\r\n]", " ", str(value or fallback)).strip()
 
 def register_playback(url: str, headers: dict[str, str]) -> str:
-    if not url.startswith(("http://", "https://")):
-        raise ValueError("Upstream returned a non-HTTP stream URL")
+    validate_public_url(url)
     token = secrets.token_urlsafe(24)
     playback_targets[token] = PlaybackTarget(url=url, headers=headers, expires_at=time.time() + TOKEN_TTL)
     return token
@@ -258,11 +295,15 @@ def categories() -> dict[str, Any]:
 
 @app.get("/categories/{category_id}/channels")
 def category_channels(category_id: str) -> dict[str, Any]:
+    if not category_id.isdigit():
+        raise HTTPException(status_code=400, detail="Invalid category ID.")
     payload = api_request(f"categories/{category_id}/channels")
     return {"data": [normalise_channel(item, category_id) for item in data_list(payload)]}
 
 @app.get("/channel/{channel_id}")
 def channel_streams(channel_id: str, request: Request) -> dict[str, Any]:
+    if not channel_id.isdigit():
+        raise HTTPException(status_code=400, detail="Invalid channel ID.")
     payload = api_request(f"channel/{channel_id}")
     return {"data": normalise_streams(payload, request)}
 
@@ -359,7 +400,7 @@ def provider_status() -> dict[str, Any]:
 def playlist(request: Request, provider: str = "all") -> PlainTextResponse:
     """Build a fresh combined M3U from whichever configured providers respond."""
     selected = provider.strip().lower()
-    valid = {"all", "yacine", "ostora", "syria-live"}
+    valid = {"all", "yacine", "syria-live"}
     if selected not in valid:
         raise HTTPException(status_code=400, detail="provider must be all, yacine, ostora, or syria-live")
 
@@ -370,12 +411,6 @@ def playlist(request: Request, provider: str = "all") -> PlainTextResponse:
             entries.extend(collect_yacine_entries(request))
         except Exception as exc:
             failures.append("Yacine TV: " + str(getattr(exc, "detail", exc))[:220])
-    if selected in ("all", "ostora"):
-        try:
-            ostora_entries, _ = ostora_live_entries()
-            entries.extend(ostora_entries)
-        except Exception as exc:
-            failures.append("Ostora: " + str(exc)[:220])
     if selected in ("all", "syria-live"):
         try:
             syria_entries, _ = syria_live_entries()
@@ -432,6 +467,7 @@ def _safe_playlist_url(value: Any) -> str:
 def play(token: str, request: Request, subpath: str = ""):
     target = get_target(token)
     target_url = urljoin(target.url, subpath) if subpath else target.url
+    validate_public_url(target_url)
     # The shared session defaults to Accept: application/json for the
     # catalogue API. Media origins expect a media-friendly Accept header;
     # otherwise some return an HTML/JSON error instead of HLS bytes.
@@ -441,9 +477,9 @@ def play(token: str, request: Request, subpath: str = ""):
     if range_header:
         headers["Range"] = range_header
     try:
-        upstream = session.get(target_url, headers=headers, params=request.query_params, stream=True, allow_redirects=True, timeout=(10, 30))
+        upstream = safe_redirect_get(target_url, headers, request.query_params)
         upstream.raise_for_status()
-    except requests.RequestException:
+    except (requests.RequestException, HTTPException):
         raise HTTPException(status_code=502, detail="The upstream stream could not be opened.")
 
     content_type = upstream.headers.get("content-type", "")
@@ -468,7 +504,7 @@ def play(token: str, request: Request, subpath: str = ""):
         rewritten = rewrite_manifest(text, upstream.url, target.headers, request)
         return PlainTextResponse(rewritten, media_type="application/vnd.apple.mpegurl")
 
-    response_headers: dict[str, str] = {"Access-Control-Allow-Origin": "*"}
+    response_headers: dict[str, str] = {}
     for name in ("content-type", "content-length", "content-range", "accept-ranges", "cache-control"):
         if name in upstream.headers:
             response_headers[name] = upstream.headers[name]
