@@ -30,6 +30,16 @@ class StaticImportTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             mod.parse_m3u(b"https://cdn.example/a.m3u8", "https://feed.example/list.m3u")
 
+    def test_media_health_rejects_html_error_pages(self):
+        self.assertFalse(mod.looks_like_media(b"<!doctype html><title>404</title>", "https://cdn.example/live.m3u8"))
+        self.assertFalse(mod.looks_like_media(b'{"error":"not found"}', "https://cdn.example/live.m3u8"))
+
+    def test_media_health_accepts_hls_and_transport_stream(self):
+        self.assertTrue(mod.looks_like_media(b"#EXTM3U\\n#EXT-X-VERSION:3\\n", "https://cdn.example/live.m3u8"))
+        ts = bytes([0x47]) + bytes(187) + bytes([0x47]) + bytes(187)
+        self.assertTrue(mod.looks_like_media(ts, "https://cdn.example/live.ts"))
+
+
 
 if __name__ == "__main__":
     unittest.main()
