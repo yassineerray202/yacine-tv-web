@@ -35,6 +35,59 @@ def _get_json(url: str, params: dict[str, str]) -> Any:
     return response.json()
 
 
+
+def albasha_live_entries() -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Fetch ALBASHA's public live catalogue using its documented form API.
+
+    Only public HTTPS media URLs are published. HTTP-only, DRM, and malformed
+    records are skipped; no cached sample URLs or credentials are embedded.
+    """
+    endpoint = os.getenv("ALBASHA_API_URL", "https://albashatv.site/api.php").strip()
+    if not endpoint.startswith("https://"):
+        return [], {"configured": True, "status": "invalid_configuration",
+                    "message": "ALBASHA_API_URL must use HTTPS."}
+    response = requests.post(
+        endpoint,
+        data={"method": "o6", "event": "view"},
+        headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json",
+                 "Content-Type": "application/x-www-form-urlencoded"},
+        timeout=TIMEOUT,
+    )
+    response.raise_for_status()
+    payload = response.json()
+    if isinstance(payload, dict):
+        payload = payload.get("data", payload.get("channels", []))
+    if not isinstance(payload, list):
+        raise ValueError("ALBASHA API did not return a live-channel array.")
+
+    entries: list[dict[str, Any]] = []
+    for item in payload:
+        if not isinstance(item, dict) or item.get("drm"):
+            continue
+        raw_url = _safe_http_url(item.get("url"))
+        if not raw_url or not raw_url.startswith("https://"):
+            continue
+        headers: dict[str, str] = {}
+        user_agent = str(item.get("user_agent") or "").strip()
+        referer = str(item.get("refrens") or "").strip()
+        if user_agent and len(user_agent) <= 512 and not any(c in user_agent for c in "\\r\\n"):
+            headers["User-Agent"] = user_agent
+        if referer.startswith("https://") and len(referer) <= 2048:
+            headers["Referer"] = referer
+        channel_id = str(item.get("id") or "").strip()
+        name = str(item.get("name") or f"ALBASHA {channel_id or 'Live'}").strip()
+        entries.append({
+            "provider": "ALBASHA TV",
+            "id": channel_id or raw_url,
+            "name": name,
+            "group": str(item.get("group_title") or item.get("category") or "ALBASHA TV"),
+            "logo": _safe_http_url(item.get("logo") or item.get("img")),
+            "url": raw_url,
+            "headers": headers,
+        })
+    return entries, {"configured": True, "status": "ok" if entries else "no_public_https_streams",
+                     "channels": len(entries), "http_or_invalid_skipped": len(payload) - len(entries)}
+
 def ostora_live_entries() -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Read live channels from a newly configured Xtream-compatible endpoint."""
     base = os.getenv("OSTORA_XTREAM_BASE_URL", "").strip().rstrip("/")
