@@ -19,7 +19,7 @@ BACKEND = ROOT / "backend"
 sys.path.insert(0, str(BACKEND))
 
 import main as yacine_api  # noqa: E402
-from providers import syria_live_entries  # noqa: E402
+from providers import albasha_live_entries, syria_live_entries  # noqa: E402
 
 
 def clean(value: object, fallback: str = "") -> str:
@@ -161,6 +161,13 @@ def main() -> None:
         failures.append("Yacine TV: " + str(getattr(exc, "detail", exc))[:240])
         print(f"Yacine TV unavailable: {failures[-1]}")
     try:
+        albasha, status = albasha_live_entries()
+        entries.extend(albasha)
+        print(f"ALBASHA TV: {len(albasha)} public HTTPS streams ({status.get('status', 'unknown')})")
+    except Exception as exc:
+        failures.append("ALBASHA TV: " + str(exc)[:240])
+        print(f"ALBASHA TV unavailable: {failures[-1]}")
+    try:
         syria, status = syria_live_entries()
         entries.extend(syria)
         print(f"Syria Live: {len(syria)} streams ({status.get('status', 'unknown')})")
@@ -168,11 +175,11 @@ def main() -> None:
         failures.append("Syria Live: " + str(exc)[:240])
         print(f"Syria Live unavailable: {failures[-1]}")
 
-    # Never replace the working playlists with a partial snapshot when the
-    # primary Yacine source did not return fresh non-DRM streams.
-    if not yacine:
+    # Keep the last-known-good files only when no provider returned fresh
+    # usable entries. Yacine and ALBASHA can now refresh independently.
+    if not entries:
         raise SystemExit(
-            "Yacine refresh failed or returned no fresh streams; preserving existing playlists. "
+            "All providers failed or returned no fresh usable streams; preserving existing playlists. "
             + " | ".join(failures)
         )
 
