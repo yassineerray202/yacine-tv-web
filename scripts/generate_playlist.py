@@ -101,10 +101,10 @@ def main() -> None:
         print(f"Sarib TV unavailable: {failures[-1]}")
 
     if not entries:
-        raise SystemExit(
-            "ALBASHA and Sarib returned no fresh usable streams; preserving existing playlists. "
-            + " | ".join(failures)
-        )
+        print("No fresh approved streams; preserving the existing M3U playlists. Catalogue metadata can still be committed.")
+        if failures:
+            print("Provider errors: " + " | ".join(failures))
+        return
 
     unique: dict[str, dict] = {}
     for item in entries:
@@ -112,7 +112,8 @@ def main() -> None:
         if url:
             unique.setdefault(url, item)
     if not unique:
-        raise SystemExit("No valid ALBASHA/Sarib streams; preserving existing playlists.")
+        print("No valid ALBASHA/Sarib streams; preserving the existing M3U playlists.")
+        return
 
     def build_lines(include_vlc_options: bool) -> list[str]:
         lines = ["#EXTM3U"]
