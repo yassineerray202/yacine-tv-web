@@ -318,5 +318,5 @@ def refresh_sarib_metadata(output_path: Path) -> dict[str, Any]:
         # Deliberately omit url, urls, license, keys, cookies and headers.
         safe_channels.append({key: str(item.get(key) or "")[:500] for key in ("id", "name", "group", "group_title", "logo", "category") if item.get(key) is not None})
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(json.dumps({"source": source, "categories": safe_categories, "channels": safe_channels}, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    output_path.write_text(json.dumps({"source": source, "categories": safe_categories, "channels": safe_channels}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return {"status": "ok", "channels": len(safe_channels), "categories": len(safe_categories)}
