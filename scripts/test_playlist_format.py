@@ -82,6 +82,7 @@ class PlaylistFormatTests(unittest.TestCase):
             {"id": 5, "name": "DRM", "url": "https://streams.example/live.mpd?drmLicense=abc"},
             {"id": 6, "name": "Private IP", "url": "https://127.0.0.1/live.m3u8"},
             {"id": 7, "name": "Player options", "url": "https://streams.example/live.m3u8|User-Agent=secret"},
+            {"id": 8, "name": "Embedded key", "url": "https://streams.example/live.mpd?keys=deadbeef"},
         ]}
         response = type("Response", (), {"json": lambda self: payload, "raise_for_status": lambda self: None})()
         with patch("backend.providers.requests.get", return_value=response):
@@ -89,7 +90,7 @@ class PlaylistFormatTests(unittest.TestCase):
         self.assertEqual(len(entries), 1)
         self.assertEqual(entries[0]["provider"], "Sarib TV")
         self.assertEqual(entries[0]["url"], "https://streams.example/live.m3u8")
-        self.assertEqual(status["rejected"], 6)
+        self.assertEqual(status["rejected"], 7)
 
     def test_generated_playlists_use_only_sarib(self):
         with tempfile.TemporaryDirectory() as temp_dir:
