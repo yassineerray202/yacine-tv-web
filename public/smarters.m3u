@@ -7,7 +7,7 @@ https://blc2cr.linkip.org/live/90154_.m3u8
 https://blc2cr.linkip.org/live/90151_.m3u8
 #EXTINF:-1 tvg-id="Sarib TV:Netflix horror" tvg-name="Netflix horror" tvg-logo="https://cdn.enabbaladi.net/arabic/wp-content/uploads/2019/04/Netflix.jpg" group-title="Movies",Netflix horror
 https://blcco.linkip.org/live/921_.m3u8
-#EXTINF:-1 tvg-id="Sarib TV:XTV Sport 1" tvg-name="XTV Sport 1" tvg-logo="https://prod-media.beinsports.com/image/1681434540853_62e93e43-2e3d-4189-96e7-be622ac1d4ca.jpg" group-title="XTV Sport",XTV Sport 1
+#EXTINF:-1 tvg-id="Sarib TV:XTV  Sport 1" tvg-name="XTV  Sport 1" tvg-logo="https://prod-media.beinsports.com/image/1681434540853_62e93e43-2e3d-4189-96e7-be622ac1d4ca.jpg" group-title="XTV Sport",XTV  Sport 1
 https://scorezone.fun/api/stream/live/sports/play.m3u8?r=1&cat=bein&ci=23&si=2
 #EXTINF:-1 tvg-id="Sarib TV:Star Masr" tvg-name="Star Masr" tvg-logo="https://www.eand.ae/en/c/devices/smart-tvs/starzplay-shahid-vip/overview/_jcr_content/root/container/container8837473431/container2131989153/teaser_8845565638.coreimg.png/1686146905138/starz-play-overview-img.png" group-title="STARZ PLAY",Star Masr
 https://blc2cr.linkip.org/live/90152_.m3u8
@@ -35,8 +35,20 @@ https://blc2cr.linkip.org/live/90158_.m3u8
 https://blc2cr.linkip.org/live/90160_.m3u8
 #EXTINF:-1 tvg-id="Sarib TV:شاهد افلام" tvg-name="شاهد افلام" tvg-logo="https://static.srpcdigital.com/styles/1037xauto/public/2022/01/24/1642946841761624700.jpg.webp" group-title="Movies",شاهد افلام
 https://shd-amg-fast.edgenextcdn.net/tx001/playlist.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:نتفلكس اطفال" tvg-name="نتفلكس اطفال" tvg-logo="https://media.filfan.com/NewsPics/FilfanNew/large/401123_0.jfif" group-title="Movies",نتفلكس اطفال
+https://prime-ott.us.ci/TVN0080/index.mpd
 #EXTINF:-1 tvg-id="Sarib TV:Watch Tash" tvg-name="Watch Tash" tvg-logo="https://static.srpcdigital.com/styles/1037xauto/public/2022/01/24/1642946841761624700.jpg.webp" group-title="Movies",Watch Tash
 https://shd-amg-fast.edgenextcdn.net/tx015/playlist.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ثمانية سبورت 2" tvg-name="ثمانية سبورت 2" tvg-logo="https://pbs.twimg.com/profile_images/1763202599698759680/KMKU4U_X_400x400.jpg" group-title="8 Sport",ثمانية سبورت 2
+https://fastlyrwb-live.cdn.intigral-ott.net/bpk-tv/STCT2/wv-pr/manifest.mpd&keys=97e293d59ed72db87f12fe7075d8bb4c:c633955e4477ed5acbae68a2b0f1d216
+#EXTINF:-1 tvg-id="Sarib TV:تجربة بث2" tvg-name="تجربة بث2" tvg-logo="" group-title="BOX",تجربة بث2
+https://live-event-1-enc.edgenextcdn.net/out/v1/5e6bf6cec93b4d70be12d109cdd43d4c/index.mpd
+#EXTINF:-1 tvg-id="Sarib TV:ثمانية سبورت 3" tvg-name="ثمانية سبورت 3" tvg-logo="https://pbs.twimg.com/profile_images/1763202599698759680/KMKU4U_X_400x400.jpg" group-title="8 Sport",ثمانية سبورت 3
+https://fastlyrwb-live.cdn.intigral-ott.net/bpk-tv/STCT3/wv-pr/manifest.mpd&keys=4bc8e4e871589a45e7c0c7d245c243c6:4c5e8108e0f3cea4b588f5727d3de482
+#EXTINF:-1 tvg-id="Sarib TV:STC derma" tvg-name="STC derma" tvg-logo="" group-title="Movies",STC derma
+https://fastlyrwb-live.cdn.intigral-ott.net/bpk-tv/STCD/wv-pr/manifest.mpd&keys=4307d51136956e78dd17fe4884ba66d1:e81223c66a46efacd95b83c9ebbb8c1c
+#EXTINF:-1 tvg-id="Sarib TV:MBC action" tvg-name="MBC action" tvg-logo="" group-title="MBC",MBC action
+https://shd-gcp-live.lg.mncdn.com/live/bitmovin-mbc-action/8ea6ca1108d03e03da5e61372354f5c8/index.mpd?aws.manifestfilter=video_height:144-720;video_codec:H264&video_height=144-720&video_codec=H264
 #EXTINF:-1 tvg-id="Sarib TV:شاهد رعب" tvg-name="شاهد رعب" tvg-logo="" group-title="Movies",شاهد رعب
 https://blc2cr.linkip.org/live/90087_.m3u8
 #EXTINF:-1 tvg-id="Sarib TV:سبيستون" tvg-name="سبيستون" tvg-logo="" group-title="Play kids",سبيستون
