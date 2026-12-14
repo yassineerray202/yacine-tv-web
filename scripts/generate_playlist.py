@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BACKEND = ROOT / "backend"
 sys.path.insert(0, str(BACKEND))
 
-from providers import ntv_live_entries, refresh_sarib_metadata, sarib_channels_entries  # noqa: E402
+from providers import refresh_sarib_metadata, sarib_channels_entries  # noqa: E402
 
 
 def clean(value: object, fallback: str = "") -> str:
@@ -48,10 +48,8 @@ def main() -> None:
     print(f"Sarib catalogue refreshed: {metadata['channels']} channels, {metadata['categories']} categories")
 
     sarib_entries, sarib_status = sarib_channels_entries()
-    ntv_entries, ntv_status = ntv_live_entries()
     print(f"Sarib provider: {len(sarib_entries)} compatible public HTTPS streams ({sarib_status.get('status', 'unknown')})")
-    print(f"NTV live source: {len(ntv_entries)} current live events ({ntv_status.get('status', 'unknown')})")
-    entries = sarib_entries + ntv_entries
+    entries = sarib_entries
     if not entries:
         print("No compatible streams returned; preserving last-known-good playlists.")
         return
@@ -73,7 +71,7 @@ def main() -> None:
         (public / filename).write_text(
             "\n".join(build_lines(safe_entries, False)) + "\n", encoding="utf-8"
         )
-    print(f"Published {len(safe_entries)} channels from Sarib + NTV to all three playlists.")
+    print(f"Published {len(safe_entries)} channels from Sarib to all three playlists.")
 
 
 if __name__ == "__main__":
