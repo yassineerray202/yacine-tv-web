@@ -91,35 +91,37 @@ class PlaylistFormatTests(unittest.TestCase):
         self.assertEqual(entries[0]["url"], "https://streams.example/live.m3u8")
         self.assertEqual(status["rejected"], 6)
 
-    def test_generated_playlists_include_only_albasha_and_sarib(self):
+    def test_generated_playlists_use_only_sarib(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
             (root / "public").mkdir()
-            albasha = [{
-                "provider": "ALBASHA TV", "id": "alb-1", "name": "Sports One",
+            sarib = [{
+                "provider": "Sarib TV", "id": "sarib-1", "name": "Sports One",
                 "group": "Sports", "logo": "https://img.example/logo.png",
-                "url": "https://origin.example/live/index.m3u8",
-                "headers": {"User-Agent": "PlayerTest", "Referer": "https://origin.example/"},
+                "url": "https://origin.example/live/index.m3u8", "headers": {},
+            }, {
+                "provider": "Sarib TV", "id": "sarib-2", "name": "Movies One",
+                "group": "Movies", "logo": "", "url": "https://origin.example/movie.m3u8",
+                "headers": {},
             }]
             with (
                 patch.object(generator, "ROOT", root),
-                patch.object(generator, "albasha_live_entries", return_value=(albasha, {"status": "ok"})),
-                patch.object(generator, "sarib_channels_entries", return_value=([], {"status": "no_approved_public_https_streams"})),
-                patch.object(generator, "refresh_sarib_metadata", return_value={"channels": 2, "categories": 1}),
+                patch.object(generator, "sarib_channels_entries", return_value=(sarib, {"status": "ok"})),
+                patch.object(generator, "refresh_sarib_metadata", return_value={"channels": 2, "categories": 2}),
             ):
                 generator.main()
             paths = [root / "public" / name for name in ("playlist.m3u", "smarters.m3u", "ottplayer.m3u")]
             parsed = {path.name: parse_m3u(path) for path in paths}
             for name, entries in parsed.items():
-                self.assertEqual(len(entries), 1, name)
-                self.assertIn("ALBASHA TV:alb-1", entries[0][0])
+                self.assertEqual(len(entries), 2, name)
+                self.assertIn("Sarib TV:sarib-1", entries[0][0])
                 self.assertEqual(entries[0][1], "https://origin.example/live/index.m3u8")
             smarters = (root / "public" / "smarters.m3u").read_text(encoding="utf-8")
             self.assertNotIn("#EXTVLCOPT:", smarters)
             all_text = (root / "public" / "playlist.m3u").read_text(encoding="utf-8")
+            self.assertNotIn("ALBASHA", all_text)
             self.assertNotIn("Yacine TV", all_text)
             self.assertNotIn("Syria Live", all_text)
-            self.assertIn("#EXTVLCOPT:", all_text)
 
 
 
