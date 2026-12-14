@@ -70,7 +70,7 @@ def albasha_live_entries() -> tuple[list[dict[str, Any]], dict[str, Any]]:
         headers: dict[str, str] = {}
         user_agent = str(item.get("user_agent") or "").strip()
         referer = str(item.get("refrens") or "").strip()
-        if user_agent and len(user_agent) <= 512 and not any(c in user_agent for c in "\\r\\n"):
+        if user_agent and len(user_agent) <= 512 and "\r" not in user_agent and "\n" not in user_agent:
             headers["User-Agent"] = user_agent
         if referer.startswith("https://") and len(referer) <= 2048:
             headers["Referer"] = referer
