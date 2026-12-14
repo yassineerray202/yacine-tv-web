@@ -41,3 +41,155 @@ https://shd-amg-fast.edgenextcdn.net/tx015/playlist.m3u8
 https://blc2cr.linkip.org/live/90087_.m3u8
 #EXTINF:-1 tvg-id="Sarib TV:سبيستون" tvg-name="سبيستون" tvg-logo="" group-title="Play kids",سبيستون
 https://live-uae-next.spacetoongo.com/ST_MENA_NEXT/hls/r9p2hjipmw2kl.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6221819-ch1" tvg-name="Al Kuwait SC vs Al Fahaheel FC (Stream SD [en])" tvg-logo="" group-title="NTV | Soccer",Al Kuwait SC vs Al Fahaheel FC (Stream SD [en])
+https://live.vivo155.com/live/sd-1-4648569.m3u8?txSecret=4708d32bee3bbc54e40225bf263b930c&txTime=6B20293E
+#EXTINF:-1 tvg-id="Sarib TV:ic_6196414-ch1" tvg-name="Smouha SC vs Zamalek SC (Stream HD [en])" tvg-logo="" group-title="NTV | Soccer",Smouha SC vs Zamalek SC (Stream HD [en])
+https://live.vivo155.com/live/hd-en-1-4614756.m3u8?txSecret=f16082a11111728a584e82099a130e9f&txTime=6B20293E
+#EXTINF:-1 tvg-id="Sarib TV:ic_6196414-ch2" tvg-name="Smouha SC vs Zamalek SC (Stream SD [en])" tvg-logo="" group-title="NTV | Soccer",Smouha SC vs Zamalek SC (Stream SD [en])
+https://live.vivo155.com/live/sd-1-4614756.m3u8?txSecret=6bc5521c451d763f4df01e53d1d3f3d7&txTime=6B20293E
+#EXTINF:-1 tvg-id="Sarib TV:ic_6196415-ch1" tvg-name="Zed FC vs Petrojet FC (Stream HD [en])" tvg-logo="" group-title="NTV | Soccer",Zed FC vs Petrojet FC (Stream HD [en])
+https://live.vivo155.com/live/hd-en-1-4614758.m3u8?txSecret=c9ad7f6137e6701bfc3a22eec218b326&txTime=6B20293E
+#EXTINF:-1 tvg-id="Sarib TV:ic_6196415-ch2" tvg-name="Zed FC vs Petrojet FC (Stream SD [en])" tvg-logo="" group-title="NTV | Soccer",Zed FC vs Petrojet FC (Stream SD [en])
+https://live.vivo155.com/live/sd-1-4614758.m3u8?txSecret=e3720377b3341313cd242658065b2629&txTime=6B20293E
+#EXTINF:-1 tvg-id="Sarib TV:ic_6196413-ch1" tvg-name="UD Leiria U23 vs Sporting Braga U23 (Stream SD [en])" tvg-logo="" group-title="NTV | Soccer",UD Leiria U23 vs Sporting Braga U23 (Stream SD [en])
+https://live.vivo155.com/live/sd-1-4609557.m3u8?txSecret=eb23afa115e5f39fa2c9430ed7b0e661&txTime=6B20293E
+#EXTINF:-1 tvg-id="Sarib TV:ic_6196420-ch1" tvg-name="FK Neftchi Baku vs Imisli FK (Stream SD [en])" tvg-logo="" group-title="NTV | Soccer",FK Neftchi Baku vs Imisli FK (Stream SD [en])
+https://live.vivo155.com/live/sd-1-4595665.m3u8?txSecret=5b53477486026c76cbdf37285913a121&txTime=6B20293E
+#EXTINF:-1 tvg-id="Sarib TV:ic_6196426-ch1" tvg-name="PFC Slavia Sofia vs PFC CSKA Sofia (Stream SD [en])" tvg-logo="" group-title="NTV | Soccer",PFC Slavia Sofia vs PFC CSKA Sofia (Stream SD [en])
+https://live.vivo155.com/live/sd-1-4673692.m3u8?txSecret=c555f3ac31d3310f70ac892eb57d9561&txTime=6B20293E
+#EXTINF:-1 tvg-id="Sarib TV:ic_6035533-ch1" tvg-name="Chelbasket Chelyabinsk vs BK Dynamo Grozny (Stream SD [en])" tvg-logo="" group-title="NTV | Basketball",Chelbasket Chelyabinsk vs BK Dynamo Grozny (Stream SD [en])
+https://live.vivo155.com/live/sd-2-3939641.m3u8?txSecret=cdcca0dfcb14cea35c5fbd7f1070c382&txTime=6B202940
+#EXTINF:-1 tvg-id="Sarib TV:ic_6196409-ch1" tvg-name="BC Orbi vs Kavkasia BC (Stream SD [en])" tvg-logo="" group-title="NTV | Basketball",BC Orbi vs Kavkasia BC (Stream SD [en])
+https://live.vivo155.com/live/sd-2-3964320.m3u8?txSecret=8e832adccda0ef438161b52620f8754c&txTime=6B202940
+#EXTINF:-1 tvg-id="Sarib TV:ic_6196417-ch1" tvg-name="Kupol Rodniki Izhevsk vs Temp Sumz Revda (Stream SD [en])" tvg-logo="" group-title="NTV | Basketball",Kupol Rodniki Izhevsk vs Temp Sumz Revda (Stream SD [en])
+https://live.vivo155.com/live/sd-2-3939753.m3u8?txSecret=a717c4b5e82051d2b62e3899a63030c5&txTime=6B202940
+#EXTINF:-1 tvg-id="Sarib TV:ic_6196425-ch1" tvg-name="BC Tambov vs Dinamo UFA (Stream SD [en])" tvg-logo="" group-title="NTV | Basketball",BC Tambov vs Dinamo UFA (Stream SD [en])
+https://live.vivo155.com/live/sd-2-3939766.m3u8?txSecret=5b474d60d3e9037ce266cb08635a32eb&txTime=6B202940
+#EXTINF:-1 tvg-id="Sarib TV:ic_6188726-ch1" tvg-name="Rilski Sportist vs Shumen (Stream SD [en])" tvg-logo="" group-title="NTV | Basketball",Rilski Sportist vs Shumen (Stream SD [en])
+https://live.vivo155.com/live/sd-2-3946058.m3u8?txSecret=4c13e5d8f108692cbfdce62a522ce622&txTime=6B202940
+#EXTINF:-1 tvg-id="Sarib TV:ic_6150456-ch1" tvg-name="Zhou Yuelong vs Dylan Emery (Stream SD [en])" tvg-logo="" group-title="NTV | Snooker",Zhou Yuelong vs Dylan Emery (Stream SD [en])
+https://live.vivo155.com/live/sd-19-5433470.m3u8?txSecret=459f4f7e9f656299d3322c2c1f08637e&txTime=6B20293F
+#EXTINF:-1 tvg-id="Sarib TV:ic_6150455-ch1" tvg-name="Wu Yize vs Liu Hongyu (Stream SD [en])" tvg-logo="" group-title="NTV | Snooker",Wu Yize vs Liu Hongyu (Stream SD [en])
+https://live.vivo155.com/live/sd-19-5433471.m3u8?txSecret=5c12dd3e1cc805c45476690e1c108109&txTime=6B20293F
+#EXTINF:-1 tvg-id="Sarib TV:ic_6150467-ch1" tvg-name="Jak Jones vs Matthew Stevens (Stream SD [en])" tvg-logo="" group-title="NTV | Snooker",Jak Jones vs Matthew Stevens (Stream SD [en])
+https://live.vivo155.com/live/sd-19-5433472.m3u8?txSecret=dded48fb9bc6cb12cc72f08b3f94728d&txTime=6B20293F
+#EXTINF:-1 tvg-id="Sarib TV:ic_6150452-ch1" tvg-name="Barry Hawkins vs Liam Pullen (Stream SD [en])" tvg-logo="" group-title="NTV | Snooker",Barry Hawkins vs Liam Pullen (Stream SD [en])
+https://live.vivo155.com/live/sd-19-5433474.m3u8?txSecret=11a3bb8bb70cdda485bfb4c0a3cfb823&txTime=6B20293F
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257499-ch1" tvg-name="France vs Iraq (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",France vs Iraq (Stream SD [en])
+https://pull.wafrqa.com/live/tg-14/playlist.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257348-ch1" tvg-name="Stade Rennais FC vs Clermont Foot (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",Stade Rennais FC vs Clermont Foot (Stream SD [en])
+https://pull.wafrqa.com/live/gis-09/playlist.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257512-ch1" tvg-name="Cangzhou FC vs Chengdu FC (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",Cangzhou FC vs Chengdu FC (Stream SD [en])
+https://pull.wafrqa.com/live/tg-11/playlist.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257241-ch1" tvg-name="Bayern vs Paris Saint-Germain (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",Bayern vs Paris Saint-Germain (Stream SD [en])
+https://cdn.vpplayer.tech/agmipoal/hub/57211266-E74D-4CDA-BB6F-BB558DE49F93/index.ll.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257239-ch1" tvg-name="England (Elizabeth) vs Argentina (Sofía) (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",England (Elizabeth) vs Argentina (Sofía) (Stream SD [en])
+https://cdn.vpplayer.tech/agmipoal/hub/51F22180-17B7-4853-A618-D13748EFA62A/index.ll.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257425-ch1" tvg-name="Dep. La Guaira vs Caracas F.C. (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",Dep. La Guaira vs Caracas F.C. (Stream SD [en])
+https://cdn.vpplayer.tech/agmipoal/hub/03FDB39C-A23D-4DEE-AD2E-D12A4102BE45/index.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257424-ch1" tvg-name="Tigres vs CF Monterrey (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",Tigres vs CF Monterrey (Stream SD [en])
+https://cdn.vpplayer.tech/agmipoal/hub/5FA6E856-038D-49CA-9609-B26BDF4AA339/index.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257282-ch1" tvg-name="Rogcheng FC vs Beijing FC (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",Rogcheng FC vs Beijing FC (Stream SD [en])
+https://pull.wafrqa.com/live/tg-07/playlist.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257271-ch1" tvg-name="Girona FC vs Celtic Glasgow (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",Girona FC vs Celtic Glasgow (Stream SD [en])
+https://pull.wafrqa.com/live/tg-01/playlist.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257452-ch1" tvg-name="Genoa CFC vs Lombardia FC (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",Genoa CFC vs Lombardia FC (Stream SD [en])
+https://pull.wafrqa.com/live/gis-26/playlist.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257524-ch1" tvg-name="OL vs Angers SCO (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",OL vs Angers SCO (Stream SD [en])
+https://pull.wafrqa.com/live/gis-24/playlist.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257427-ch1" tvg-name="Chapecoense vs Athletico-PR (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",Chapecoense vs Athletico-PR (Stream SD [en])
+https://cdn.vpplayer.tech/agmipoal/hub/A0A4AFEB-8144-4881-8135-957E4380AC12/index.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257255-ch1" tvg-name="USA vs France (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",USA vs France (Stream SD [en])
+https://cdn.vpplayer.tech/agmipoal/hub/40C1D0DE-B4F2-4C99-A667-2C3BEA38EE98/index.ll.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257438-ch1" tvg-name="Real Madrid vs Chelsea FC (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",Real Madrid vs Chelsea FC (Stream SD [en])
+https://cdn.vpplayer.tech/agmipoal/hub/FED5D6EA-9F2E-4165-8847-DEAA690B3392/index.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257436-ch1" tvg-name="France vs Germany (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",France vs Germany (Stream SD [en])
+https://cdn.vpplayer.tech/agmipoal/hub/51C3C5A8-F48B-4EC2-B380-D7712418C29B/index.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257435-ch1" tvg-name="Vegalta Sendai vs Tokushima Vortis (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",Vegalta Sendai vs Tokushima Vortis (Stream SD [en])
+https://cdn.vpplayer.tech/agmipoal/hub/DE54F27E-0DAF-4D38-8389-0DAE11274390/index.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257517-ch1" tvg-name="Arsenal (Demi) vs Chelsea (Millie) (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",Arsenal (Demi) vs Chelsea (Millie) (Stream SD [en])
+https://cdn.vpplayer.tech/agmipoal/hub/1C838A9A-8C2C-4F64-8837-4737A9BED15C/index.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257551-ch1" tvg-name="OGC Nice (thomas) vs Olympique Lyon (Leo) (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",OGC Nice (thomas) vs Olympique Lyon (Leo) (Stream SD [en])
+https://cdn.vpplayer.tech/agmipoal/hub/906A4E41-94C3-4A41-943E-8B15331A0F22/index.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257201-ch1" tvg-name="Norway vs Saudi Arabia (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",Norway vs Saudi Arabia (Stream SD [en])
+https://pull.wafrqa.com/live/tg-04/playlist.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257383-ch1" tvg-name="Scotland vs Algeria (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",Scotland vs Algeria (Stream SD [en])
+https://pull.wafrqa.com/live/gis-08/playlist.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257477-ch1" tvg-name="Czech Republic vs Mexico (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",Czech Republic vs Mexico (Stream SD [en])
+https://pull.wafrqa.com/live/gis-27/playlist.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257402-ch1" tvg-name="Sheffield Utd vs West Ham United (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",Sheffield Utd vs West Ham United (Stream SD [en])
+https://pull.wafrqa.com/live/gis-01/playlist.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257300-ch1" tvg-name="Frankfurt vs VfL Wolfsburg (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",Frankfurt vs VfL Wolfsburg (Stream SD [en])
+https://pull.wafrqa.com/live/tg-02/playlist.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257311-ch1" tvg-name="FC Cincinnati vs Portland Timbers (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",FC Cincinnati vs Portland Timbers (Stream SD [en])
+https://pull.wafrqa.com/live/gis-04/playlist.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257397-ch1" tvg-name="Ipswich Town vs Nottingham Forest (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",Ipswich Town vs Nottingham Forest (Stream SD [en])
+https://pull.wafrqa.com/live/gis-06/playlist.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257476-ch1" tvg-name="Al Taawoun vs Al Tai (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",Al Taawoun vs Al Tai (Stream SD [en])
+https://pull.wafrqa.com/live/gis-34/playlist.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257464-ch1" tvg-name="Cádiz CF vs Sevilla FC (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",Cádiz CF vs Sevilla FC (Stream SD [en])
+https://pull.wafrqa.com/live/gis-31/playlist.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257384-ch1" tvg-name="Wuhan Three Towns vs SZ Peng City (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",Wuhan Three Towns vs SZ Peng City (Stream SD [en])
+https://pull.wafrqa.com/live/gis-11/playlist.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257465-ch1" tvg-name="FSV Mainz 05 vs Bayern Munich (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",FSV Mainz 05 vs Bayern Munich (Stream SD [en])
+https://pull.wafrqa.com/live/gis-17/playlist.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257545-ch1" tvg-name="Jeju United FC vs Incheon United FC (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",Jeju United FC vs Incheon United FC (Stream SD [en])
+https://pull.wafrqa.com/live/gis-29/playlist.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257448-ch1" tvg-name="Manchester City vs Man. United (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",Manchester City vs Man. United (Stream SD [en])
+https://cdn.vpplayer.tech/agmipoal/hub/18F0121A-3ED7-40EE-A0CF-895684A26A57/index.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257449-ch1" tvg-name="Real Madrid vs Atlético de Madrid (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",Real Madrid vs Atlético de Madrid (Stream SD [en])
+https://cdn.vpplayer.tech/agmipoal/hub/6A80C080-403A-41CF-84C7-11619814C2D8/index.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257264-ch1" tvg-name="Spain (Antonio) vs Germany (Thomas) (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",Spain (Antonio) vs Germany (Thomas) (Stream SD [en])
+https://cdn.vpplayer.tech/agmipoal/hub/9B3EE2F4-F86E-4345-B63B-684ABFC700DC/index.ll.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257457-ch1" tvg-name="Eintracht Frankfurt vs Wolfsburg (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",Eintracht Frankfurt vs Wolfsburg (Stream SD [en])
+https://cdn.vpplayer.tech/agmipoal/hub/64478FC4-908A-4451-86C3-B3E9DDC094A8/index.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257456-ch1" tvg-name="Galatasaray vs Sivasspor (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",Galatasaray vs Sivasspor (Stream SD [en])
+https://cdn.vpplayer.tech/agmipoal/hub/2B23CB04-0F4B-46D7-B720-09C63BCF94CE/index.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257550-ch1" tvg-name="Werder Bremen (Mavi) vs Hoffenheim (Strudl) (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",Werder Bremen (Mavi) vs Hoffenheim (Strudl) (Stream SD [en])
+https://cdn.vpplayer.tech/agmipoal/hub/A8A4E3E9-7FFE-4103-8D53-3296FF8619A5/index.ll.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257536-ch1" tvg-name="Werder Bremen (Tarek) vs Hoffenheim (Raze) (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",Werder Bremen (Tarek) vs Hoffenheim (Raze) (Stream SD [en])
+https://cdn.vpplayer.tech/agmipoal/hub/A2B87A80-EDCF-4A88-9762-47A5952C9D62/index.ll.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257463-ch1" tvg-name="Colón vs Fluminense (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",Colón vs Fluminense (Stream SD [en])
+https://cdn.vpplayer.tech/agmipoal/hub/80617305-4FBF-4301-B23E-71F5734F027A/index.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257420-ch1" tvg-name="Torino vs Cagliari (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",Torino vs Cagliari (Stream SD [en])
+https://pull.wafrqa.com/live/tg-06/playlist.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257490-ch1" tvg-name="Liverpool FC vs Newcastle United FC (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",Liverpool FC vs Newcastle United FC (Stream SD [en])
+https://pull.wafrqa.com/live/tg-12/playlist.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257329-ch1" tvg-name="Yokohama F Marinos vs Vissel Kobe (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",Yokohama F Marinos vs Vissel Kobe (Stream SD [en])
+https://pull.wafrqa.com/live/gis-21/playlist.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257330-ch1" tvg-name="Western United vs Newcastle Jets (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",Western United vs Newcastle Jets (Stream SD [en])
+https://pull.wafrqa.com/live/gis-14/playlist.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257567-ch1" tvg-name="UD Las Palmas vs RCD Espanyol (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",UD Las Palmas vs RCD Espanyol (Stream SD [en])
+https://pull.wafrqa.com/live/gis-22/playlist.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257409-ch1" tvg-name="Cuiabá vs Atlético Goianiense (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",Cuiabá vs Atlético Goianiense (Stream SD [en])
+https://pull.wafrqa.com/live/gis-25/playlist.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257288-ch1" tvg-name="Bayern (Carlos Navas) vs Arsenal (Amaya Liu) (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",Bayern (Carlos Navas) vs Arsenal (Amaya Liu) (Stream SD [en])
+https://cdn.vpplayer.tech/agmipoal/hub/BC21CFF1-C925-4916-BA03-3BED488603FD/index.ll.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257289-ch1" tvg-name="USA vs Argentina (Stream SD [en])" tvg-logo="" group-title="NTV | E-Soccer",USA vs Argentina (Stream SD [en])
+https://cdn.vpplayer.tech/agmipoal/hub/990206DF-C155-4572-BD68-F829F4E85B26/index.ll.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257155-ch1" tvg-name="Houston Rockets vs Utah Jazz (Stream SD [en])" tvg-logo="" group-title="NTV | E-Basketball",Houston Rockets vs Utah Jazz (Stream SD [en])
+https://pull.wafrqa.com/live/gis-02/playlist.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257445-ch1" tvg-name="New York Knicks (Conor) vs Los Angeles Lakers (Tatum) (Stream SD [en])" tvg-logo="" group-title="NTV | E-Basketball",New York Knicks (Conor) vs Los Angeles Lakers (Tatum) (Stream SD [en])
+https://cdn.vpplayer.tech/agmipoal/hub/80C8A59A-7D36-4A43-901F-96193260AC56/index.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257450-ch1" tvg-name="Brooklyn Nets (Jalen) vs Golden State Warriors (Bryce) (Stream SD [en])" tvg-logo="" group-title="NTV | E-Basketball",Brooklyn Nets (Jalen) vs Golden State Warriors (Bryce) (Stream SD [en])
+https://cdn.vpplayer.tech/agmipoal/hub/9909E3DA-BF92-43D7-A6F6-66288C6F2CB3/index.ll.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257086-ch1" tvg-name="Czech Republic vs Montenegro (Stream SD [en])" tvg-logo="" group-title="NTV | E-Basketball",Czech Republic vs Montenegro (Stream SD [en])
+https://cdn.vpplayer.tech/agmipoal/hub/DEEEC999-A99D-4373-AB40-523A9EFEB9E3/index.ll.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257115-ch1" tvg-name="Canada vs United States (Stream SD [en])" tvg-logo="" group-title="NTV | E-Basketball",Canada vs United States (Stream SD [en])
+https://cdn.vpplayer.tech/agmipoal/hub/565C9C03-4340-4734-AF9F-5B8B815B66A0/index.ll.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257117-ch1" tvg-name="Bursaspor vs Fenerbahçe Istanbul (Stream SD [en])" tvg-logo="" group-title="NTV | E-Basketball",Bursaspor vs Fenerbahçe Istanbul (Stream SD [en])
+https://cdn.vpplayer.tech/agmipoal/hub/72D29274-1EA3-4472-A3A7-0DCE60EFE3BD/index.ll.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257148-ch1" tvg-name="Los Angeles Clippers vs Miami Heat (Stream SD [en])" tvg-logo="" group-title="NTV | E-Basketball",Los Angeles Clippers vs Miami Heat (Stream SD [en])
+https://cdn.vpplayer.tech/agmipoal/hub/48B682B8-2B7B-4D2A-ACAC-F055CFBBBBCC/index.ll.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257135-ch1" tvg-name="Real Madrid vs Barca eSports (Stream SD [en])" tvg-logo="" group-title="NTV | E-Basketball",Real Madrid vs Barca eSports (Stream SD [en])
+https://cdn.vpplayer.tech/agmipoal/hub/3988D7F8-1043-4E22-81DB-390CC9967AB9/index.ll.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257074-ch1" tvg-name="Orlando Magic vs Washington Wizards (Stream SD [en])" tvg-logo="" group-title="NTV | E-Basketball",Orlando Magic vs Washington Wizards (Stream SD [en])
+https://pull.wafrqa.com/live/tg-03/playlist.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257149-ch1" tvg-name="Franca Basquetebol Clube vs Bauru Basket (Stream SD [en])" tvg-logo="" group-title="NTV | E-Basketball",Franca Basquetebol Clube vs Bauru Basket (Stream SD [en])
+https://cdn.vpplayer.tech/agmipoal/hub/2EDA1AE8-3797-49AD-9BB0-5FBB9A4C3954/index.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257145-ch1" tvg-name="Xinjiang vs Guangdong Southern Tigers (Stream SD [en])" tvg-logo="" group-title="NTV | E-Basketball",Xinjiang vs Guangdong Southern Tigers (Stream SD [en])
+https://cdn.vpplayer.tech/agmipoal/hub/2B1DE9C3-E59B-42BA-991F-AC20B8433191/index.ll.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257180-ch1" tvg-name="Galatasaray Nef vs Real Madrid (Stream SD [en])" tvg-logo="" group-title="NTV | E-Basketball",Galatasaray Nef vs Real Madrid (Stream SD [en])
+https://cdn.vpplayer.tech/agmipoal/hub/F155E253-C562-4626-8DED-5DE90EAF9CD5/index.m3u8
+#EXTINF:-1 tvg-id="Sarib TV:ic_6257113-ch1" tvg-name="NLEX Road Warriors vs San Miguel Beermen (Stream SD [en])" tvg-logo="" group-title="NTV | E-Basketball",NLEX Road Warriors vs San Miguel Beermen (Stream SD [en])
+https://cdn.vpplayer.tech/agmipoal/hub/525F0B20-EEE5-4E55-8444-47D610EBE059/index.ll.m3u8
