@@ -72,22 +72,24 @@ class PlaylistFormatTests(unittest.TestCase):
         })
         self.assertEqual(status["channels"], 1)
 
-    def test_sarib_source_only_emits_allowlisted_https_non_drm_channels(self):
+    def test_sarib_source_accepts_safe_public_https_and_rejects_secrets_or_drm(self):
         from backend import providers
         payload = {"channels": [
-            {"id": 1, "name": "Allowed", "group": "Sports", "logo": "https://img.example/a.png", "url": "https://streams.example/live.m3u8"},
-            {"id": 2, "name": "Not allowlisted", "url": "https://other.example/live.m3u8"},
-            {"id": 3, "name": "DRM", "url": "https://streams.example/live.mpd?drmLicense=abc"},
-            {"id": 4, "name": "Token URL", "url": "https://streams.example/live.m3u8?token=secret"},
-            {"id": 5, "name": "HTTP", "url": "http://streams.example/live.m3u8"},
+            {"id": 1, "name": "Public", "url": "https://streams.example/live.m3u8"},
+            {"id": 2, "name": "HTTP", "url": "http://streams.example/live.m3u8"},
+            {"id": 3, "name": "Token", "url": "https://streams.example/live.m3u8?token=secret"},
+            {"id": 4, "name": "Credentials", "url": "https://user:pass@streams.example/live.m3u8"},
+            {"id": 5, "name": "DRM", "url": "https://streams.example/live.mpd?drmLicense=abc"},
+            {"id": 6, "name": "Private IP", "url": "https://127.0.0.1/live.m3u8"},
+            {"id": 7, "name": "Player options", "url": "https://streams.example/live.m3u8|User-Agent=secret"},
         ]}
         response = type("Response", (), {"json": lambda self: payload, "raise_for_status": lambda self: None})()
-        with patch.dict(os.environ, {"SARIB_ALLOWED_STREAM_HOSTS": "streams.example"}), patch("backend.providers.requests.get", return_value=response):
+        with patch("backend.providers.requests.get", return_value=response):
             entries, status = providers.sarib_channels_entries()
         self.assertEqual(len(entries), 1)
         self.assertEqual(entries[0]["provider"], "Sarib TV")
         self.assertEqual(entries[0]["url"], "https://streams.example/live.m3u8")
-        self.assertEqual(status["rejected"], 4)
+        self.assertEqual(status["rejected"], 6)
 
     def test_generated_playlists_include_only_albasha_and_sarib(self):
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -102,7 +104,7 @@ class PlaylistFormatTests(unittest.TestCase):
             with (
                 patch.object(generator, "ROOT", root),
                 patch.object(generator, "albasha_live_entries", return_value=(albasha, {"status": "ok"})),
-                patch.object(generator, "sarib_channels_entries", return_value=([], {"status": "needs_allowlist"})),
+                patch.object(generator, "sarib_channels_entries", return_value=([], {"status": "no_approved_public_https_streams"})),
                 patch.object(generator, "refresh_sarib_metadata", return_value={"channels": 2, "categories": 1}),
             ):
                 generator.main()
