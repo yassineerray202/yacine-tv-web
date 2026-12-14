@@ -30,8 +30,9 @@ def build_lines(entries: list[dict], include_vlc_options: bool) -> list[str]:
         group = clean(item.get("group") or "Sarib TV")
         logo = clean(item.get("logo"))
         channel_id = clean(item.get("id") or name)
+        provider = clean(item.get("provider") or "Sarib TV")
         lines.append(
-            f'#EXTINF:-1 tvg-id="Sarib TV:{channel_id}" tvg-name="{name}" '
+            f'#EXTINF:-1 tvg-id="{provider}:{channel_id}" tvg-name="{name}" '
             f'tvg-logo="{logo}" group-title="{group}",{name}'
         )
         # The provider adapter intentionally emits no private player headers.
