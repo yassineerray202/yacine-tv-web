@@ -10,6 +10,8 @@ from __future__ import annotations
 import html
 import os
 import re
+import ipaddress
+from pathlib import Path
 from typing import Any
 from urllib.parse import quote, urljoin, urlparse
 
@@ -219,16 +221,43 @@ def syria_live_entries() -> tuple[list[dict[str, Any]], dict[str, Any]]:
                     "message": "Only directly published HLS/DASH URLs are included; signed or obfuscated player links are not decoded."}
 
 
-def sarib_channels_entries() -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """Refresh Sarib channel metadata and emit only explicitly allowlisted streams.
-
-    The source catalogue contains mixed third-party links, credential URLs and
-    DRM entries. A stream host must be explicitly approved via
-    SARIB_ALLOWED_STREAM_HOSTS (comma-separated hostnames) before publication.
-    """
-    import json
+def _sarib_public_stream_url(candidate: Any) -> str:
+    """Accept only public HTTPS media URLs without embedded credentials or DRM."""
     from urllib.parse import parse_qsl
 
+    raw = str(candidate or "").strip()
+    # Player-option suffixes can contain credentials or private headers: reject them.
+    if "|" in raw:
+        return ""
+    parsed = urlparse(raw)
+    host = (parsed.hostname or "").lower().rstrip(".")
+    forbidden = {
+        "token", "access_token", "auth", "authorization", "key", "api_key",
+        "username", "user", "password", "pass", "mac", "device_id",
+        "drm", "drmscheme", "drmlicense", "license", "licensekey",
+    }
+    query_keys = {key.lower() for key, _ in parse_qsl(parsed.query, keep_blank_values=True)}
+    try:
+        address = ipaddress.ip_address(host.strip("[]"))
+    except ValueError:
+        address = None
+    if (
+        parsed.scheme != "https" or not host or parsed.username or parsed.password
+        or query_keys.intersection(forbidden)
+        or "drm" in raw.lower() or "license" in raw.lower()
+        or (address is not None and not address.is_global)
+    ):
+        return ""
+    return raw
+
+
+def sarib_channels_entries() -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Refresh Sarib's catalogue and include only authorized, public HTTPS streams.
+
+    HTTP, embedded credentials, tokenized URLs, DRM, private IPs and player-option
+    strings are excluded. No host allowlist is needed for the user's authorized
+    public HTTPS catalogue entries.
+    """
     source = "https://raw.githubusercontent.com/azalkmzc-lab/sarib-TV-2/main/channels.json"
     response = requests.get(source, headers={"User-Agent": UA, "Accept": "application/json"}, timeout=TIMEOUT)
     response.raise_for_status()
@@ -237,7 +266,6 @@ def sarib_channels_entries() -> tuple[list[dict[str, Any]], dict[str, Any]]:
     if not isinstance(channels, list):
         raise ValueError("Sarib channels source did not return a channels array.")
 
-    allowed = {host.strip().lower().rstrip(".") for host in os.getenv("SARIB_ALLOWED_STREAM_HOSTS", "").split(",") if host.strip()}
     entries: list[dict[str, Any]] = []
     rejected = 0
     for item in channels:
@@ -245,20 +273,11 @@ def sarib_channels_entries() -> tuple[list[dict[str, Any]], dict[str, Any]]:
             rejected += 1
             continue
         candidates = item.get("urls") if isinstance(item.get("urls"), list) else []
-        candidates = [item.get("url"), *candidates]
         selected = ""
-        for candidate in candidates:
-            raw = str(candidate or "").split("|", 1)[0].strip()
-            parsed = urlparse(raw)
-            host = (parsed.hostname or "").lower().rstrip(".")
-            query_keys = {key.lower() for key, _ in parse_qsl(parsed.query, keep_blank_values=True)}
-            if (parsed.scheme != "https" or not host or parsed.username or parsed.password
-                    or not any(host == domain or host.endswith("." + domain) for domain in allowed)
-                    or query_keys.intersection({"token", "mac", "username", "password", "keys", "drmscheme", "drmlicense"})
-                    or "drm" in raw.lower()):
-                continue
-            selected = raw
-            break
+        for candidate in [item.get("url"), *candidates]:
+            selected = _sarib_public_stream_url(candidate)
+            if selected:
+                break
         if not selected:
             rejected += 1
             continue
@@ -267,14 +286,13 @@ def sarib_channels_entries() -> tuple[list[dict[str, Any]], dict[str, Any]]:
             "provider": "Sarib TV",
             "id": channel_id,
             "name": str(item.get("name") or "Sarib channel").strip(),
-            "group": str(item.get("group") or "Sarib TV").strip(),
+            "group": str(item.get("group") or item.get("group_title") or "Sarib TV").strip(),
             "logo": _safe_http_url(item.get("logo")),
             "url": selected,
             "headers": {},
         })
-    return entries, {"status": "ok" if entries else ("needs_allowlist" if not allowed else "no_approved_streams"),
+    return entries, {"status": "ok" if entries else "no_approved_public_https_streams",
                      "channels": len(entries), "rejected": rejected}
-
 
 def refresh_sarib_metadata(output_path: Path) -> dict[str, Any]:
     """Fetch the Sarib catalogue and store metadata only, never stream URLs."""
