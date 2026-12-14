@@ -246,7 +246,7 @@ def _sarib_public_stream_url(candidate: Any) -> str:
         or query_keys.intersection(forbidden)
         or "drm" in raw.lower() or "license" in raw.lower()
         or "clearkey" in raw.lower() or "widevine" in raw.lower()
-        or "playready" in raw.lower() or parsed.path.lower().endswith(".mpd")
+        or "playready" in raw.lower() or "keys=" in raw.lower() or ".mpd" in parsed.path.lower()
         or (address is not None and not address.is_global)
     ):
         return ""
