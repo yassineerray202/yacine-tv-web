@@ -19,7 +19,7 @@ BACKEND = ROOT / "backend"
 sys.path.insert(0, str(BACKEND))
 
 import main as yacine_api  # noqa: E402
-from providers import albasha_live_entries, syria_live_entries  # noqa: E402
+from providers import albasha_live_entries, sarib_channels_entries, syria_live_entries  # noqa: E402
 
 
 def clean(value: object, fallback: str = "") -> str:
@@ -167,6 +167,13 @@ def main() -> None:
     except Exception as exc:
         failures.append("ALBASHA TV: " + str(exc)[:240])
         print(f"ALBASHA TV unavailable: {failures[-1]}")
+    try:
+        sarib, status = sarib_channels_entries()
+        entries.extend(sarib)
+        print(f"Sarib TV: {len(sarib)} approved HTTPS streams ({status.get('status', 'unknown')})")
+    except Exception as exc:
+        failures.append("Sarib TV: " + str(exc)[:240])
+        print(f"Sarib TV unavailable: {failures[-1]}")
     try:
         syria, status = syria_live_entries()
         entries.extend(syria)
