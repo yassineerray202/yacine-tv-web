@@ -274,3 +274,31 @@ def sarib_channels_entries() -> tuple[list[dict[str, Any]], dict[str, Any]]:
         })
     return entries, {"status": "ok" if entries else ("needs_allowlist" if not allowed else "no_approved_streams"),
                      "channels": len(entries), "rejected": rejected}
+
+
+def refresh_sarib_metadata(output_path: Path) -> dict[str, Any]:
+    """Fetch the Sarib catalogue and store metadata only, never stream URLs."""
+    import json
+
+    source = "https://raw.githubusercontent.com/azalkmzc-lab/sarib-TV-2/main/channels.json"
+    response = requests.get(source, headers={"User-Agent": UA, "Accept": "application/json"}, timeout=TIMEOUT)
+    response.raise_for_status()
+    payload = response.json()
+    if not isinstance(payload, dict) or not isinstance(payload.get("channels"), list):
+        raise ValueError("Sarib source did not return a valid channels array")
+    categories = payload.get("categories", [])
+    safe_categories = []
+    if isinstance(categories, list):
+        for category in categories:
+            if not isinstance(category, dict):
+                continue
+            safe_categories.append({key: str(category.get(key) or "")[:300] for key in ("name", "title", "group", "logo") if category.get(key)})
+    safe_channels = []
+    for item in payload["channels"]:
+        if not isinstance(item, dict):
+            continue
+        # Deliberately omit url, urls, license, keys, cookies and headers.
+        safe_channels.append({key: str(item.get(key) or "")[:500] for key in ("id", "name", "group", "group_title", "logo", "category") if item.get(key) is not None})
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(json.dumps({"source": source, "categories": safe_categories, "channels": safe_channels}, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    return {"status": "ok", "channels": len(safe_channels), "categories": len(safe_categories)}
