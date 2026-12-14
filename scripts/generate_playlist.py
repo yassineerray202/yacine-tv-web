@@ -19,7 +19,7 @@ BACKEND = ROOT / "backend"
 sys.path.insert(0, str(BACKEND))
 
 import main as yacine_api  # noqa: E402
-from providers import albasha_live_entries, sarib_channels_entries, syria_live_entries  # noqa: E402
+from providers import albasha_live_entries, refresh_sarib_metadata, sarib_channels_entries, syria_live_entries  # noqa: E402
 
 
 def clean(value: object, fallback: str = "") -> str:
