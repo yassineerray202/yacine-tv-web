@@ -139,12 +139,12 @@ def main() -> None:
 
     output = ROOT / "public" / "playlist.m3u"
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text("\\n".join(build_lines(True)) + "\\n", encoding="utf-8")
+    output.write_text("\n".join(build_lines(True)) + "\n", encoding="utf-8")
     (ROOT / "public" / "smarters.m3u").write_text(
-        "\\n".join(build_lines(False)) + "\\n", encoding="utf-8"
+        "\n".join(build_lines(False)) + "\n", encoding="utf-8"
     )
     (ROOT / "public" / "ottplayer.m3u").write_text(
-        "\\n".join(build_lines(False)) + "\\n", encoding="utf-8"
+        "\n".join(build_lines(False)) + "\n", encoding="utf-8"
     )
     print(f"Published {len(unique)} ALBASHA/Sarib streams; Yacine TV and Syria Live are disabled.")
     if failures:
