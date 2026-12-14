@@ -47,6 +47,31 @@ def parse_m3u(path: Path):
 
 
 class PlaylistFormatTests(unittest.TestCase):
+    def test_albasha_provider_posts_o6_and_keeps_only_https(self):
+        from backend import providers
+        payload = [
+            {"id": 1, "name": "Sports HD", "group_title": "Sports",
+             "url": "https://cdn.example/live.m3u8", "logo": "https://img.example/logo.png",
+             "user_agent": "PlayerUA", "refrens": "https://albashatv.site/"},
+            {"id": 2, "name": "Legacy HTTP", "url": "http://192.0.2.10/live.ts"},
+            {"id": 3, "name": "DRM", "url": "https://cdn.example/drm.mpd", "drm": True},
+        ]
+        response = type("Response", (), {
+            "json": lambda self: payload,
+            "raise_for_status": lambda self: None,
+        })()
+        with patch("backend.providers.requests.post", return_value=response) as post:
+            entries, status = providers.albasha_live_entries()
+        post.assert_called_once()
+        self.assertEqual(post.call_args.kwargs["data"], {"method": "o6", "event": "view"})
+        self.assertEqual(len(entries), 1)
+        self.assertEqual(entries[0]["provider"], "ALBASHA TV")
+        self.assertEqual(entries[0]["group"], "Sports")
+        self.assertEqual(entries[0]["headers"], {
+            "User-Agent": "PlayerUA", "Referer": "https://albashatv.site/"
+        })
+        self.assertEqual(status["channels"], 1)
+
     def test_yacine_refresh_stops_after_shared_upstream_403(self):
         responses = [
             {"data": [{"id": "1", "name": "Sports"}]},
@@ -86,6 +111,7 @@ class PlaylistFormatTests(unittest.TestCase):
             with (
                 patch.object(generator, 'ROOT', root),
                 patch.object(generator, 'yacine_entries', return_value=yacine),
+                patch.object(generator, 'albasha_live_entries', return_value=([], {'status': 'test'})),
                 patch.object(generator, 'syria_live_entries', return_value=(other, {'status': 'test'})),
                 patch.dict(os.environ, {'PUBLIC_API_URL': ''}, clear=False),
             ):
