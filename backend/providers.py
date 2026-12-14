@@ -234,7 +234,7 @@ def _sarib_public_stream_url(candidate: Any) -> str:
     forbidden = {
         "token", "access_token", "auth", "authorization", "key", "api_key",
         "username", "user", "password", "pass", "mac", "device_id",
-        "drm", "drmscheme", "drmlicense", "license", "licensekey",
+        "drm", "drmscheme", "drmlicense", "license", "licensekey", "keys", "clearkey",
     }
     query_keys = {key.lower() for key, _ in parse_qsl(parsed.query, keep_blank_values=True)}
     try:
@@ -245,6 +245,8 @@ def _sarib_public_stream_url(candidate: Any) -> str:
         parsed.scheme != "https" or not host or parsed.username or parsed.password
         or query_keys.intersection(forbidden)
         or "drm" in raw.lower() or "license" in raw.lower()
+        or "clearkey" in raw.lower() or "widevine" in raw.lower()
+        or "playready" in raw.lower() or parsed.path.lower().endswith(".mpd")
         or (address is not None and not address.is_global)
     ):
         return ""
