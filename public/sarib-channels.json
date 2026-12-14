@@ -1,0 +1,265 @@
+{
+  "source": "https://raw.githubusercontent.com/azalkmzc-lab/sarib-TV-2/main/channels.json",
+  "categories": [
+    {
+      "name": "XTV Sport",
+      "logo": "https://prod-media.beinsports.com/image/1681434540853_62e93e43-2e3d-4189-96e7-be622ac1d4ca.jpg"
+    },
+    {
+      "name": "Play kids"
+    },
+    {
+      "name": "STARZ PLAY",
+      "logo": "https://www.eand.ae/en/c/devices/smart-tvs/starzplay-shahid-vip/overview/_jcr_content/root/container/container8837473431/container2131989153/teaser_8845565638.coreimg.png/1686146905138/starz-play-overview-img.png"
+    },
+    {
+      "name": "Movies",
+      "logo": "https://cdn.enabbaladi.net/arabic/wp-content/uploads/2019/04/Netflix.jpg"
+    },
+    {
+      "name": "8 Sport",
+      "logo": "https://pbs.twimg.com/profile_images/1763202599698759680/KMKU4U_X_400x400.jpg"
+    },
+    {
+      "name": "MBC",
+      "logo": "https://play-lh.googleusercontent.com/lSljikHgq5Esau8g1IoG3eCc-6kAZBlKlstKPLhwa5mzPqCYDqQ50iserfbYEf1qqYsmZFEKBwqe7zmr-jBwiwQ"
+    },
+    {
+      "name": "الكاس سبورت",
+      "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDY8bDLx1_FpZyZnPaMScF3SEd4Yrc-CXFNsEUjeiHN726vFtFZKcsUrM&s=10"
+    },
+    {
+      "name": "BOX"
+    },
+    {
+      "name": "الوان سبورت"
+    }
+  ],
+  "channels": [
+    {
+      "name": "Max kids",
+      "group": "Play kids",
+      "logo": ""
+    },
+    {
+      "name": "Star com",
+      "group": "STARZ PLAY",
+      "logo": "https://www.eand.ae/en/c/devices/smart-tvs/starzplay-shahid-vip/overview/_jcr_content/root/container/container8837473431/container2131989153/teaser_8845565638.coreimg.png/1686146905138/starz-play-overview-img.png"
+    },
+    {
+      "name": "Star children",
+      "group": "STARZ PLAY",
+      "logo": "https://www.eand.ae/en/c/devices/smart-tvs/starzplay-shahid-vip/overview/_jcr_content/root/container/container8837473431/container2131989153/teaser_8845565638.coreimg.png/1686146905138/starz-play-overview-img.png"
+    },
+    {
+      "name": "Netflix horror",
+      "group": "Movies",
+      "logo": "https://cdn.enabbaladi.net/arabic/wp-content/uploads/2019/04/Netflix.jpg"
+    },
+    {
+      "name": "XTV  Sport 1",
+      "group": "XTV Sport",
+      "logo": "https://prod-media.beinsports.com/image/1681434540853_62e93e43-2e3d-4189-96e7-be622ac1d4ca.jpg"
+    },
+    {
+      "name": "XTV Sport2",
+      "group": "XTV Sport",
+      "logo": "https://prod-media.beinsports.com/image/1681434540853_62e93e43-2e3d-4189-96e7-be622ac1d4ca.jpg"
+    },
+    {
+      "name": "Star Masr",
+      "group": "STARZ PLAY",
+      "logo": "https://www.eand.ae/en/c/devices/smart-tvs/starzplay-shahid-vip/overview/_jcr_content/root/container/container8837473431/container2131989153/teaser_8845565638.coreimg.png/1686146905138/starz-play-overview-img.png"
+    },
+    {
+      "name": "XTV Sport News",
+      "group": "XTV Sport",
+      "logo": "https://prod-media.beinsports.com/image/1681434540853_62e93e43-2e3d-4189-96e7-be622ac1d4ca.jpg"
+    },
+    {
+      "name": "ثمانية سبورت 1",
+      "group": "8 Sport",
+      "logo": "https://pbs.twimg.com/profile_images/1763202599698759680/KMKU4U_X_400x400.jpg"
+    },
+    {
+      "name": "MBC 1",
+      "group": "MBC",
+      "logo": "https://play-lh.googleusercontent.com/lSljikHgq5Esau8g1IoG3eCc-6kAZBlKlstKPLhwa5mzPqCYDqQ50iserfbYEf1qqYsmZFEKBwqe7zmr-jBwiwQ"
+    },
+    {
+      "name": "الكاس سبورت 1",
+      "group": "الكاس سبورت",
+      "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDY8bDLx1_FpZyZnPaMScF3SEd4Yrc-CXFNsEUjeiHN726vFtFZKcsUrM&s=10"
+    },
+    {
+      "name": "الكاس سبورت 2",
+      "group": "الكاس سبورت",
+      "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDY8bDLx1_FpZyZnPaMScF3SEd4Yrc-CXFNsEUjeiHN726vFtFZKcsUrM&s=10"
+    },
+    {
+      "name": "BOX 1",
+      "group": "BOX",
+      "logo": ""
+    },
+    {
+      "name": "الكاس سبورت 3",
+      "group": "الكاس سبورت",
+      "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDY8bDLx1_FpZyZnPaMScF3SEd4Yrc-CXFNsEUjeiHN726vFtFZKcsUrM&s=10"
+    },
+    {
+      "name": "الكاس سبورت 4",
+      "group": "الكاس سبورت",
+      "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDY8bDLx1_FpZyZnPaMScF3SEd4Yrc-CXFNsEUjeiHN726vFtFZKcsUrM&s=10"
+    },
+    {
+      "name": "الكاس سبورت 5",
+      "group": "الكاس سبورت",
+      "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDY8bDLx1_FpZyZnPaMScF3SEd4Yrc-CXFNsEUjeiHN726vFtFZKcsUrM&s=10"
+    },
+    {
+      "name": "الكاس سبورت 6",
+      "group": "الكاس سبورت",
+      "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDY8bDLx1_FpZyZnPaMScF3SEd4Yrc-CXFNsEUjeiHN726vFtFZKcsUrM&s=10"
+    },
+    {
+      "name": "الكاس سبورت 7",
+      "group": "الكاس سبورت",
+      "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDY8bDLx1_FpZyZnPaMScF3SEd4Yrc-CXFNsEUjeiHN726vFtFZKcsUrM&s=10"
+    },
+    {
+      "name": "XTV Sports 3",
+      "group": "XTV Sport",
+      "logo": "https://prod-media.beinsports.com/image/1681434540853_62e93e43-2e3d-4189-96e7-be622ac1d4ca.jpg"
+    },
+    {
+      "name": "XTV Sport 4",
+      "group": "XTV Sport",
+      "logo": "https://prod-media.beinsports.com/image/1681434540853_62e93e43-2e3d-4189-96e7-be622ac1d4ca.jpg"
+    },
+    {
+      "name": "XTV Sport 5",
+      "group": "XTV Sport",
+      "logo": "https://prod-media.beinsports.com/image/1681434540853_62e93e43-2e3d-4189-96e7-be622ac1d4ca.jpg"
+    },
+    {
+      "name": "Alliance Action",
+      "group": "Movies",
+      "logo": ""
+    },
+    {
+      "name": "Starz Entertainment",
+      "group": "Movies",
+      "logo": "https://www.eand.ae/en/c/devices/smart-tvs/starzplay-shahid-vip/overview/_jcr_content/root/container/container8837473431/container2131989153/teaser_8845565638.coreimg.png/1686146905138/starz-play-overview-img.png"
+    },
+    {
+      "name": "Stars horror",
+      "group": "Movies",
+      "logo": "https://www.eand.ae/en/c/devices/smart-tvs/starzplay-shahid-vip/overview/_jcr_content/root/container/container8837473431/container2131989153/teaser_8845565638.coreimg.png/1686146905138/starz-play-overview-img.png"
+    },
+    {
+      "name": "شاهد افلام",
+      "group": "Movies",
+      "logo": "https://static.srpcdigital.com/styles/1037xauto/public/2022/01/24/1642946841761624700.jpg.webp"
+    },
+    {
+      "name": "نتفلكس اطفال",
+      "group": "Movies",
+      "logo": "https://media.filfan.com/NewsPics/FilfanNew/large/401123_0.jfif"
+    },
+    {
+      "name": "Watch Tash",
+      "group": "Movies",
+      "logo": "https://static.srpcdigital.com/styles/1037xauto/public/2022/01/24/1642946841761624700.jpg.webp"
+    },
+    {
+      "name": "ثمانية سبورت 2",
+      "group": "8 Sport",
+      "logo": "https://pbs.twimg.com/profile_images/1763202599698759680/KMKU4U_X_400x400.jpg"
+    },
+    {
+      "name": "XTV Sport 4K",
+      "group": "XTV Sport",
+      "logo": "https://prod-media.beinsports.com/image/1681434540853_62e93e43-2e3d-4189-96e7-be622ac1d4ca.jpg"
+    },
+    {
+      "name": "Starz Movies",
+      "group": "STARZ PLAY",
+      "logo": "https://www.eand.ae/en/c/devices/smart-tvs/starzplay-shahid-vip/overview/_jcr_content/root/container/container8837473431/container2131989153/teaser_8845565638.coreimg.png/1686146905138/starz-play-overview-img.png"
+    },
+    {
+      "name": "STARZ PLAY SERVER",
+      "group": "STARZ PLAY",
+      "logo": "https://www.eand.ae/en/c/devices/smart-tvs/starzplay-shahid-vip/overview/_jcr_content/root/container/container8837473431/container2131989153/teaser_8845565638.coreimg.png/1686146905138/starz-play-overview-img.png"
+    },
+    {
+      "name": "Aflaflam",
+      "group": "Movies",
+      "logo": ""
+    },
+    {
+      "name": "تجربة بث2",
+      "group": "BOX",
+      "logo": ""
+    },
+    {
+      "name": "XTV Sport 6",
+      "group": "XTV Sport",
+      "logo": "https://prod-media.beinsports.com/image/1681434540853_62e93e43-2e3d-4189-96e7-be622ac1d4ca.jpg"
+    },
+    {
+      "name": "XTV Sports 7",
+      "group": "XTV Sport",
+      "logo": "https://prod-media.beinsports.com/image/1681434540853_62e93e43-2e3d-4189-96e7-be622ac1d4ca.jpg"
+    },
+    {
+      "name": "ثمانية سبورت 3",
+      "group": "8 Sport",
+      "logo": "https://pbs.twimg.com/profile_images/1763202599698759680/KMKU4U_X_400x400.jpg"
+    },
+    {
+      "name": "STC derma",
+      "group": "Movies",
+      "logo": ""
+    },
+    {
+      "name": "XTV Sport 8",
+      "group": "XTV Sport",
+      "logo": "https://prod-media.beinsports.com/image/1681434540853_62e93e43-2e3d-4189-96e7-be622ac1d4ca.jpg"
+    },
+    {
+      "name": "XTV Sport 9",
+      "group": "XTV Sport",
+      "logo": "https://prod-media.beinsports.com/image/1681434540853_62e93e43-2e3d-4189-96e7-be622ac1d4ca.jpg"
+    },
+    {
+      "name": "Film colors",
+      "group": "Movies",
+      "logo": ""
+    },
+    {
+      "name": "MBC action",
+      "group": "MBC",
+      "logo": ""
+    },
+    {
+      "name": "شاهد رعب",
+      "group": "Movies",
+      "logo": ""
+    },
+    {
+      "name": "مباريات",
+      "group": "XTV Sport",
+      "logo": ""
+    },
+    {
+      "name": "سبيستون",
+      "group": "Play kids",
+      "logo": ""
+    },
+    {
+      "name": "الوان سبورت",
+      "group": "الوان سبورت",
+      "logo": ""
+    }
+  ]
+}
