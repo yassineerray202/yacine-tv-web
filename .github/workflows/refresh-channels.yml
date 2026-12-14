@@ -37,6 +37,7 @@ jobs:
         env:
           YACINE_API_BASE_URL: ${{ vars.YACINE_API_BASE_URL }}
           YACINE_API_FALLBACKS: ${{ vars.YACINE_API_FALLBACKS }}
+          SARIB_ALLOWED_STREAM_HOSTS: ${{ vars.SARIB_ALLOWED_STREAM_HOSTS }}
         run: python scripts/generate_playlist.py
       - name: Commit refreshed playlists
         run: |
