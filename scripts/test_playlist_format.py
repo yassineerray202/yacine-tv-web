@@ -72,6 +72,23 @@ class PlaylistFormatTests(unittest.TestCase):
         })
         self.assertEqual(status["channels"], 1)
 
+    def test_sarib_source_only_emits_allowlisted_https_non_drm_channels(self):
+        from backend import providers
+        payload = {"channels": [
+            {"id": 1, "name": "Allowed", "group": "Sports", "logo": "https://img.example/a.png", "url": "https://streams.example/live.m3u8"},
+            {"id": 2, "name": "Not allowlisted", "url": "https://other.example/live.m3u8"},
+            {"id": 3, "name": "DRM", "url": "https://streams.example/live.mpd?drmLicense=abc"},
+            {"id": 4, "name": "Token URL", "url": "https://streams.example/live.m3u8?token=secret"},
+            {"id": 5, "name": "HTTP", "url": "http://streams.example/live.m3u8"},
+        ]}
+        response = type("Response", (), {"json": lambda self: payload, "raise_for_status": lambda self: None})()
+        with patch.dict(os.environ, {"SARIB_ALLOWED_STREAM_HOSTS": "streams.example"}), patch("backend.providers.requests.get", return_value=response):
+            entries, status = providers.sarib_channels_entries()
+        self.assertEqual(len(entries), 1)
+        self.assertEqual(entries[0]["provider"], "Sarib TV")
+        self.assertEqual(entries[0]["url"], "https://streams.example/live.m3u8")
+        self.assertEqual(status["rejected"], 4)
+
     def test_yacine_refresh_stops_after_shared_upstream_403(self):
         responses = [
             {"data": [{"id": "1", "name": "Sports"}]},
