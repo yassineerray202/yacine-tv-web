@@ -92,6 +92,34 @@ class PlaylistFormatTests(unittest.TestCase):
         self.assertEqual(entries[0]["url"], "https://streams.example/live.m3u8")
         self.assertEqual(status["rejected"], 7)
 
+    def test_ntv_source_extracts_live_hls_urls_from_json(self):
+        from backend import providers
+        payload = [{
+            "id": "event-1", "title": "Team A vs Team B", "category": "Football",
+            "live": True, "status": "live",
+            "sources": [{
+                "source": "falcon", "id": "event-1-ch1",
+                "url": "https://livelive24.com/test.html?url=https%3A%2F%2Fcdn.example%2Flive%2Findex.m3u8",
+                "channelName": "Stream HD [en]",
+            }],
+        }, {
+            "id": "event-2", "title": "Not live", "category": "Football",
+            "live": False, "status": "upcoming", "sources": [],
+        }]
+        response = type("Response", (), {
+            "json": lambda self: payload,
+            "raise_for_status": lambda self: None,
+        })()
+        with patch("backend.providers.requests.get", return_value=response) as get:
+            entries, status = providers.ntv_live_entries()
+        get.assert_called_once()
+        self.assertEqual(len(entries), 1)
+        self.assertEqual(entries[0]["provider"], "NTV Live")
+        self.assertEqual(entries[0]["name"], "Team A vs Team B (Stream HD [en])")
+        self.assertEqual(entries[0]["group"], "NTV | Football")
+        self.assertEqual(entries[0]["url"], "https://cdn.example/live/index.m3u8")
+        self.assertEqual(status["channels"], 1)
+
     def test_generated_playlists_use_only_sarib(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
@@ -108,21 +136,28 @@ class PlaylistFormatTests(unittest.TestCase):
             with (
                 patch.object(generator, "ROOT", root),
                 patch.object(generator, "sarib_channels_entries", return_value=(sarib, {"status": "ok"})),
+                patch.object(generator, "ntv_live_entries", return_value=([{
+                    "provider": "NTV Live", "id": "ntv-1", "name": "Live Match",
+                    "group": "NTV | Football", "logo": "",
+                    "url": "https://ntv.example/live.m3u8", "headers": {},
+                }], {"status": "ok"})),
                 patch.object(generator, "refresh_sarib_metadata", return_value={"channels": 2, "categories": 2}),
             ):
                 generator.main()
             paths = [root / "public" / name for name in ("playlist.m3u", "smarters.m3u", "ottplayer.m3u")]
             parsed = {path.name: parse_m3u(path) for path in paths}
             for name, entries in parsed.items():
-                self.assertEqual(len(entries), 2, name)
+                self.assertEqual(len(entries), 3, name)
                 self.assertIn("Sarib TV:sarib-1", entries[0][0])
                 self.assertEqual(entries[0][1], "https://origin.example/live/index.m3u8")
+                self.assertEqual(entries[2][1], "https://ntv.example/live.m3u8")
             smarters = (root / "public" / "smarters.m3u").read_text(encoding="utf-8")
             self.assertNotIn("#EXTVLCOPT:", smarters)
             all_text = (root / "public" / "playlist.m3u").read_text(encoding="utf-8")
             self.assertNotIn("ALBASHA", all_text)
             self.assertNotIn("Yacine TV", all_text)
             self.assertNotIn("Syria Live", all_text)
+            self.assertIn("NTV | Football", all_text)
 
 
 
